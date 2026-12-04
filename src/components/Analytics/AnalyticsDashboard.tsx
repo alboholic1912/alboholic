@@ -59,6 +59,12 @@ async function getJson<T>(url: string, signal: AbortSignal): Promise<T | { error
   return (await response.json()) as T | { error: string };
 }
 
+const BOT_LABEL: Record<string, string> = {
+  ua: "Bot",
+  datacenter: "Data centre",
+  unconfirmed: "Unconfirmed",
+};
+
 function pageHref(path: string, battle?: string | null) {
   return battle ? `/battles?battle=${encodeURIComponent(battle)}` : path;
 }
@@ -195,6 +201,9 @@ export default function AnalyticsDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(true);
   const [mapMode, setMapMode] = useState<"live" | "range">("range");
+  // Off: only views a person confirmed. On: crawlers, data-centre visits and unconfirmed views too.
+  const [includeBots, setIncludeBots] = useState(false);
+  const botsQuery = includeBots ? "&include_bots=1" : "";
   const [updatedAt, setUpdatedAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   // The server renders in UTC; the browser swaps in its own zone without a hydration mismatch.
@@ -207,7 +216,7 @@ export default function AnalyticsDashboard() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const url = `${DATA_URL}?range=${range}&tz=${encodeURIComponent(viewerTimeZone())}`;
+    const url = `${DATA_URL}?range=${range}&tz=${encodeURIComponent(viewerTimeZone())}${botsQuery}`;
     const load = async () => {
       try {
         const body = await getJson<ReportResponse>(url, controller.signal);
@@ -232,13 +241,14 @@ export default function AnalyticsDashboard() {
       controller.abort();
       window.clearInterval(timer);
     };
-  }, [range]);
+  }, [range, botsQuery]);
 
   useEffect(() => {
     const controller = new AbortController();
     const load = async () => {
       try {
-        const body = await getJson<LiveResponse>(LIVE_URL, controller.signal);
+        const url = botsQuery ? `${LIVE_URL}?${botsQuery.slice(1)}` : LIVE_URL;
+        const body = await getJson<LiveResponse>(url, controller.signal);
         if (!("error" in body)) setLive(body);
       } catch {
         // The next round tries again; the report panel shows connection problems.
@@ -257,12 +267,17 @@ export default function AnalyticsDashboard() {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, []);
+  }, [botsQuery]);
 
   const chooseRange = (next: Range) => {
     if (next === range) return;
     setPending(true);
     setRange(next);
+  };
+
+  const toggleBots = () => {
+    setPending(true);
+    setIncludeBots((on) => !on);
   };
 
   const overview = data?.overview;
@@ -333,11 +348,21 @@ export default function AnalyticsDashboard() {
             {pending && data ? <span className={styles.spinner} aria-hidden="true" /> : null}
             {updatedAt ? `Updated ${formatAgo(new Date(updatedAt).toISOString(), now)}` : pending ? "Loading…" : ""}
           </span>
+          <button
+            type="button"
+            className={includeBots ? styles.botToggleOn : styles.botToggle}
+            aria-pressed={includeBots}
+            onClick={toggleBots}
+            title="Bots are crawlers, link scanners and visits from cloud networks, plus views where nobody scrolled, tapped or stayed 2 seconds. They are left out unless this is on."
+          >
+            <span className={styles.botToggleBox} aria-hidden="true" />
+            Include bots
+          </button>
           <a
             className={styles.exportButton}
-            href={`${EXPORT_URL}?range=${range}&tz=${encodeURIComponent(timeZone)}`}
+            href={`${EXPORT_URL}?range=${range}&tz=${encodeURIComponent(timeZone)}${botsQuery}`}
             download
-            title={`Download the last ${RANGE_SHORT[range]} as a JSON file: the summary and every page view`}
+            title={`Download the last ${RANGE_SHORT[range]} as a JSON file: the summary and every page view${includeBots ? ", bots included" : ""}`}
           >
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
               <path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 11v2.5h11V11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -553,6 +578,9 @@ export default function AnalyticsDashboard() {
                         <div className={styles.feedMeta}>
                           {placeName(v.city, v.country)} · {v.source} · {v.device ?? "?"}
                           {v.browser ? `, ${v.browser}` : ""}
+                          {includeBots && v.botReason && (
+                            <span className={styles.botTag}>{BOT_LABEL[v.botReason] ?? v.botReason}</span>
+                          )}
                         </div>
                       </div>
                       <div className={styles.feedStats}>

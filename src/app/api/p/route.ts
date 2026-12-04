@@ -1,6 +1,7 @@
 import { after, type NextRequest } from "next/server";
 import { createPublicClient } from "@/lib/supabase/public";
-import { classifySource, isBot, parseUserAgent } from "@/lib/analytics/classify";
+import { classifySource, parseUserAgent } from "@/lib/analytics/classify";
+import { botReason } from "@/lib/analytics/datacenter";
 
 /**
  * Receives page views from src/components/SiteAnalytics/PageTracker.tsx and passes them to the
@@ -9,6 +10,11 @@ import { classifySource, isBot, parseUserAgent } from "@/lib/analytics/classify"
  *
  * The reply is sent at once; the database write happens afterwards, so a slow write never
  * holds up the reader's browser.
+ *
+ * Bots are recorded too, marked as such, so nothing is thrown away: a browser that says it is
+ * a crawler or script (or sends no user agent), and any visit from a cloud or hosting network.
+ * Every other view starts unconfirmed until the page reports that a person interacted with it
+ * (the "c" message, repeated on later pings in case it arrived before the view was saved).
  */
 
 type ViewMessage = {
@@ -22,7 +28,10 @@ type ViewMessage = {
   touch?: boolean;
 };
 
-type PingMessage = { t: "p"; id: string; s: number; d: number };
+/** `c` is set once the reader has interacted, so a lost confirmation is made up for. */
+type PingMessage = { t: "p"; id: string; s: number; d: number; c?: boolean };
+
+type ConfirmMessage = { t: "c"; id: string };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STUDIO_PATH = "/kalaja-cabb0da6";
@@ -72,12 +81,16 @@ function shouldSkip(request: NextRequest): boolean {
   return false;
 }
 
+function clientIp(request: NextRequest): string {
+  return request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+}
+
 export async function POST(request: NextRequest) {
   const done = new Response(null, { status: 204 });
+  if (shouldSkip(request)) return done;
   const userAgent = request.headers.get("user-agent") ?? "";
-  if (isBot(userAgent) || shouldSkip(request)) return done;
 
-  let message: ViewMessage | PingMessage;
+  let message: ViewMessage | PingMessage | ConfirmMessage;
   try {
     message = JSON.parse(await request.text());
   } catch {
@@ -89,15 +102,26 @@ export async function POST(request: NextRequest) {
 
   const supabase = createPublicClient();
 
+  if (message.t === "c") {
+    const { id } = message;
+    after(async () => {
+      const { error } = await supabase.rpc("analytics_confirm_view", { p_id: id });
+      if (error) console.error("[analytics] confirm failed:", error.message);
+    });
+    return done;
+  }
+
   if (message.t === "p") {
     const { id } = message;
     const seconds = num(message.s);
     const scroll = num(message.d);
+    const confirmed = message.c === true;
     after(async () => {
       const { error } = await supabase.rpc("analytics_record_ping", {
         p_id: id,
         p_seconds: seconds,
         p_scroll: scroll,
+        p_confirmed: confirmed,
       });
       if (error) console.error("[analytics] ping failed:", error.message);
     });
@@ -109,7 +133,8 @@ export async function POST(request: NextRequest) {
   const path = str(message.path, 300);
   if (!path || !path.startsWith("/") || path.startsWith(STUDIO_PATH)) return done;
 
-  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+  const ip = clientIp(request);
+  const bot = botReason(userAgent, ip);
   const { device, browser, os } = parseUserAgent(userAgent, message.touch === true);
   const { source, referrerHost } = classifySource({
     referrer: str(message.ref, 500) ?? "",
@@ -136,6 +161,8 @@ export async function POST(request: NextRequest) {
     p_device: device,
     p_browser: browser,
     p_os: os,
+    p_is_bot: bot !== null,
+    p_bot_reason: bot,
   };
 
   after(async () => {

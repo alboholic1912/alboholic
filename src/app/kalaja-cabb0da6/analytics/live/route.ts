@@ -1,11 +1,17 @@
+import type { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { labelsFor } from "@/lib/analytics/labels";
-import type { Live, LiveResponse } from "@/lib/analytics/types";
+import { includeBotsParam, type Live, type LiveResponse } from "@/lib/analytics/types";
 
-/** Who is on the site right now and the latest page views. The Analytics page asks every few seconds. */
-export async function GET() {
+/**
+ * Who is on the site right now and the latest page views. The Analytics page asks every few
+ * seconds. Bots and unconfirmed views are left out unless ?include_bots=1.
+ */
+export async function GET(request: NextRequest) {
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("analytics_live");
+  const { data, error } = await supabase.rpc("analytics_live", {
+    p_include_bots: includeBotsParam(request.nextUrl.searchParams),
+  });
 
   if (error) {
     const body: LiveResponse = { error: error.message };

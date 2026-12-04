@@ -1,22 +1,31 @@
 import type { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { labelsFor } from "@/lib/analytics/labels";
-import { RANGES, type Overview, type Range, type Report, type ReportResponse } from "@/lib/analytics/types";
+import {
+  RANGES,
+  includeBotsParam,
+  type Overview,
+  type Range,
+  type Report,
+  type ReportResponse,
+} from "@/lib/analytics/types";
 
 /**
  * The numbers behind the Analytics page for one range (?range=24h|7d|30d), with days and
- * hours in the viewer's time zone (?tz=Europe/Tirane). The report functions refuse anyone
+ * hours in the viewer's time zone (?tz=Europe/Tirane). Bots and unconfirmed views are left out
+ * unless ?include_bots=1. The report functions refuse anyone
  * who isn't an admin, and the proxy sends signed-out visitors to the login page first.
  */
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const range: Range = RANGES.includes(params.get("range") as Range) ? (params.get("range") as Range) : "7d";
   const tz = (params.get("tz") ?? "UTC").slice(0, 64);
+  const includeBots = includeBotsParam(params);
 
   const supabase = await createClient();
   const [overview, report] = await Promise.all([
-    supabase.rpc("analytics_overview", { p_tz: tz }),
-    supabase.rpc("analytics_report", { p_range: range, p_tz: tz }),
+    supabase.rpc("analytics_overview", { p_tz: tz, p_include_bots: includeBots }),
+    supabase.rpc("analytics_report", { p_range: range, p_tz: tz, p_include_bots: includeBots }),
   ]);
 
   const error = overview.error ?? report.error;

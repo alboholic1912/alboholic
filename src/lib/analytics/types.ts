@@ -79,6 +79,11 @@ export interface RecentView {
   scroll: number;
   at: string;
   lastSeen: string;
+  /** A crawler or script by its user agent, or a visit from a cloud or hosting network. */
+  isBot: boolean;
+  botReason: "ua" | "datacenter" | "unconfirmed" | null;
+  /** The page reported a person: 2 seconds on screen, or a scroll, pointer, touch or key press. */
+  confirmed: boolean;
 }
 
 export interface Live {
@@ -87,6 +92,11 @@ export interface Live {
   recent: RecentView[];
   /** Page views per minute over the last 30 minutes, oldest first. */
   perMinute: number[];
+}
+
+/** `?include_bots=1` on the Studio's data, live and export routes. Bots are left out otherwise. */
+export function includeBotsParam(params: URLSearchParams): boolean {
+  return params.get("include_bots") === "1";
 }
 
 /** Readable names for page addresses ("/stories/x") and battles ("battle:x"). */

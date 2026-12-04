@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { OPT_OUT_KEY } from "@/components/SiteAnalytics/PageTracker";
+import { IGNORE_KEY, OPT_OUT_KEY } from "@/components/SiteAnalytics/PageTracker";
 import styles from "./AnalyticsOptOut.module.css";
 
 type Choice = "counted" | "not-counted" | "blocked" | "unknown";
@@ -19,7 +19,8 @@ function subscribe(listener: () => void) {
 
 function readChoice(): Choice {
   try {
-    return window.localStorage.getItem(OPT_OUT_KEY) === "1" ? "not-counted" : "counted";
+    const storage = window.localStorage;
+    return storage.getItem(OPT_OUT_KEY) === "1" || storage.getItem(IGNORE_KEY) === "1" ? "not-counted" : "counted";
   } catch {
     return "blocked";
   }
@@ -37,7 +38,11 @@ export default function AnalyticsOptOut() {
   const toggle = () => {
     try {
       if (choice === "counted") window.localStorage.setItem(OPT_OUT_KEY, "1");
-      else window.localStorage.removeItem(OPT_OUT_KEY);
+      else {
+        // Either switch (this page's, or ?alb_ignore=1) is turned off.
+        window.localStorage.removeItem(OPT_OUT_KEY);
+        window.localStorage.removeItem(IGNORE_KEY);
+      }
       for (const listener of listeners) listener();
     } catch {
       setSaveFailed(true);

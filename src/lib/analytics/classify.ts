@@ -3,12 +3,20 @@
  * the plain labels the Analytics page groups by. Nothing here identifies a person.
  */
 
-/** Crawlers, link previews and uptime checkers. Their visits are dropped, not counted. */
+/**
+ * Crawlers, link previews, test browsers and uptime checkers that say what they are. Their visits
+ * are stored, marked as bots, and left out of the numbers.
+ */
 const BOT =
-  /bot|crawl|spider|slurp|archiver|preview|facebookexternalhit|meta-externalagent|embedly|whatsapp\/|telegram|discord|skype|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl\/|wget|python|httpclient|axios|node-fetch|undici|go-http|java\/|okhttp|scrapy|vercel/i;
+  /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|facebot|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|embedly|preview|headless|phantom|puppeteer|playwright|selenium|python|curl|wget|go-http|axios|node-fetch|java\/|okhttp|uptime|monitor|pingdom|lighthouse/i;
 
-export function isBot(userAgent: string): boolean {
-  return userAgent.trim() === "" || BOT.test(userAgent);
+/** Also caught by the filter before this one, so kept. */
+const BOT_EXTRA = /archiver|skype|pagespeed|gtmetrix|httpclient|undici|scrapy|vercel/i;
+
+/** True for an empty or missing user agent too: every real browser sends one. */
+export function isBot(userAgent: string | null | undefined): boolean {
+  if (!userAgent || userAgent.trim() === "") return true;
+  return BOT.test(userAgent) || BOT_EXTRA.test(userAgent);
 }
 
 export interface DeviceInfo {

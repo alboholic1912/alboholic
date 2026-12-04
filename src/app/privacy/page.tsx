@@ -41,7 +41,10 @@ export default function PrivacyPage() {
           approximate location (country, region and town) worked out from your IP address. Your IP address itself is
           never stored: it is combined with your browser details and a random secret that is replaced every day, and
           only the scrambled result is kept. That lets us count several pages on the same day as one visitor, but you
-          can&rsquo;t be recognised on another day, and the result can&rsquo;t be turned back into your address. No
+          can&rsquo;t be recognised on another day, and the result can&rsquo;t be turned back into your address. To
+          leave out automated visits, your IP address is also checked, on our own server, against a list of cloud and
+          hosting networks (where crawlers run, not home or mobile connections), and the page reports once that someone
+          scrolled, tapped, clicked, typed or kept it on screen for two seconds. Only the yes-or-no results are kept. No
           cookies are set and nothing is stored on your device for this. We only look at the results as totals and
           lists in our private editing area, never to identify anyone. You can turn it off for your browser on the{" "}
           <Link href="/analytics-opt-out">visitor counting page</Link>. While we switch over, Vercel Web Analytics also

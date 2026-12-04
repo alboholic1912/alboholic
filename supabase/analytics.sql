@@ -9,6 +9,17 @@
 --     can turn the code back into an address once the day's secret is deleted.
 --   * Location is the town Vercel's network guesses from the address (city-level, never a
 --     street), rounded to about a kilometre.
+--
+-- Bots are kept, marked, and left out of every number unless the Studio asks for them
+-- (p_include_bots). A view is counted only when is_bot is false and confirmed is true:
+--   * is_bot / bot_reason 'ua': the browser said it is a crawler, previewer or script, or sent
+--     no user agent at all (src/lib/analytics/classify.ts).
+--   * is_bot / bot_reason 'datacenter': the address belongs to a cloud or hosting network
+--     (src/lib/analytics/datacenter.ts). Readers browse from home and mobile networks.
+--   * confirmed: the reader did something a link scanner doesn't: kept the page on screen
+--     for 2 seconds, scrolled, touched, clicked or typed. Until then bot_reason is
+--     'unconfirmed'. Link scanners that pretend to be phones never get this far.
+-- Rows from before this existed are sorted by supabase/analytics_bots_backfill.sql.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -50,6 +61,36 @@ create index if not exists page_views_created_at_idx on public.page_views (creat
 create index if not exists page_views_last_seen_at_idx on public.page_views (last_seen_at);
 create index if not exists page_views_visitor_idx on public.page_views (visitor, created_at);
 
+-- When the bot columns were added, so the backfill knows which rows came before them.
+create table if not exists public.analytics_migrations (
+  name text primary key,
+  ran_at timestamptz not null default now()
+);
+
+alter table public.analytics_migrations enable row level security;
+
+-- Bot flags (see the top of this file). Rows that existed before stay counted (confirmed
+-- true) until supabase/analytics_bots_backfill.sql sorts them; new rows start unconfirmed.
+do $$
+begin
+  if not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'page_views' and column_name = 'confirmed'
+  ) then
+    alter table public.page_views
+      add column is_bot boolean not null default false,
+      add column bot_reason text,
+      add column confirmed boolean not null default true;
+    alter table public.page_views alter column confirmed set default false;
+    insert into public.analytics_migrations (name) values ('bot_flags') on conflict (name) do nothing;
+  end if;
+end;
+$$;
+
+alter table public.page_views drop constraint if exists page_views_bot_reason_check;
+alter table public.page_views add constraint page_views_bot_reason_check
+  check (bot_reason in ('ua', 'datacenter', 'unconfirmed'));
+
 alter table public.page_views enable row level security;
 
 -- Only admins can read or clear the log. Readers write through the functions below.
@@ -74,6 +115,12 @@ alter table public.analytics_salts enable row level security;
 -- Recording (called by the site's /api/p route with the public key)
 -- ---------------------------------------------------------------------------
 
+-- Older versions, before the bot flags.
+drop function if exists public.analytics_record_view(
+  uuid, text, text, text, text, text, text, text, text, text, text, real, real, text, text, text
+);
+drop function if exists public.analytics_record_ping(uuid, integer, integer);
+
 create or replace function public.analytics_record_view(
   p_id uuid,
   p_ip text,
@@ -90,7 +137,9 @@ create or replace function public.analytics_record_view(
   p_lng real,
   p_device text,
   p_browser text,
-  p_os text
+  p_os text,
+  p_is_bot boolean default false,
+  p_bot_reason text default null
 )
 returns void
 language plpgsql
@@ -139,7 +188,8 @@ begin
 
   insert into public.page_views (
     id, visitor, path, battle, source, referrer, utm_campaign,
-    country, region, city, lat, lng, device, browser, os
+    country, region, city, lat, lng, device, browser, os,
+    is_bot, bot_reason, confirmed
   )
   values (
     p_id,
@@ -156,14 +206,29 @@ begin
     case when p_lng between -180 and 180 then round(p_lng::numeric, 2)::real end,
     left(nullif(p_device, ''), 20),
     left(nullif(p_browser, ''), 40),
-    left(nullif(p_os, ''), 40)
+    left(nullif(p_os, ''), 40),
+    coalesce(p_is_bot, false),
+    case
+      when not coalesce(p_is_bot, false) then 'unconfirmed'
+      when p_bot_reason = 'datacenter' then 'datacenter'
+      else 'ua'
+    end,
+    false
   )
   on conflict (id) do nothing;
 end;
 $$;
 
 -- Time spent and scroll depth only ever go up, and only on a view from the last few hours.
-create or replace function public.analytics_record_ping(p_id uuid, p_seconds integer, p_scroll integer)
+-- Once the reader has interacted, the page says so on every ping (p_confirmed), in case the
+-- confirmation itself arrived before the view was saved. Seconds alone don't confirm: they
+-- are rounded, so 1.5 seconds would pass for 2.
+create or replace function public.analytics_record_ping(
+  p_id uuid,
+  p_seconds integer,
+  p_scroll integer,
+  p_confirmed boolean default false
+)
 returns void
 language sql
 security definer
@@ -173,20 +238,46 @@ as $$
   set
     seconds = greatest(seconds, least(greatest(coalesce(p_seconds, 0), 0), 14400)),
     scroll = greatest(scroll, least(greatest(coalesce(p_scroll, 0), 0), 100)),
-    last_seen_at = now()
+    last_seen_at = now(),
+    confirmed = confirmed or coalesce(p_confirmed, false),
+    bot_reason = case
+      when is_bot then bot_reason
+      when confirmed or coalesce(p_confirmed, false) then null
+      else bot_reason
+    end
   where id = p_id
     and created_at > now() - interval '6 hours';
 $$;
 
+-- The page's "a person is here" signal: sent once, on the first scroll, touch, click or key
+-- press, or after 2 seconds on screen. A bot's view stays a bot's view.
+create or replace function public.analytics_confirm_view(p_id uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.page_views
+  set
+    confirmed = true,
+    bot_reason = case when is_bot then bot_reason end
+  where id = p_id
+    and not confirmed
+    and created_at > now() - interval '6 hours';
+$$;
+
 revoke all on function public.analytics_record_view(
-  uuid, text, text, text, text, text, text, text, text, text, text, real, real, text, text, text
+  uuid, text, text, text, text, text, text, text, text, text, text, real, real, text, text, text, boolean, text
 ) from public;
 grant execute on function public.analytics_record_view(
-  uuid, text, text, text, text, text, text, text, text, text, text, real, real, text, text, text
+  uuid, text, text, text, text, text, text, text, text, text, text, real, real, text, text, text, boolean, text
 ) to anon, authenticated;
 
-revoke all on function public.analytics_record_ping(uuid, integer, integer) from public;
-grant execute on function public.analytics_record_ping(uuid, integer, integer) to anon, authenticated;
+revoke all on function public.analytics_record_ping(uuid, integer, integer, boolean) from public;
+grant execute on function public.analytics_record_ping(uuid, integer, integer, boolean) to anon, authenticated;
+
+revoke all on function public.analytics_confirm_view(uuid) from public;
+grant execute on function public.analytics_confirm_view(uuid) to anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Reports (Studio only)
@@ -216,9 +307,15 @@ as $$
   select coalesce((select name from pg_catalog.pg_timezone_names where name = p_tz limit 1), 'UTC');
 $$;
 
+-- Older versions, before bots could be left out.
+drop function if exists public.analytics_overview(text);
+drop function if exists public.analytics_report(text, text);
+drop function if exists public.analytics_live();
+
 -- Visitors and page views for the last 24 hours, 7 days and 30 days, each with the period
--- before it for comparison, plus who is on the site right now.
-create or replace function public.analytics_overview(p_tz text)
+-- before it for comparison, plus who is on the site right now. Bots and unconfirmed views
+-- are left out unless p_include_bots.
+create or replace function public.analytics_overview(p_tz text, p_include_bots boolean default false)
 returns jsonb
 language plpgsql
 stable
@@ -250,19 +347,29 @@ begin
         )
         from public.page_views
         where created_at >= v_prev
+          and (p_include_bots or (not is_bot and confirmed))
       )
     );
   end loop;
 
   return v_result || jsonb_build_object(
     'live',
-    (select count(distinct visitor) from public.page_views where last_seen_at > now() - interval '1 minute')
+    (
+      select count(distinct visitor) from public.page_views
+      where last_seen_at > now() - interval '1 minute'
+        and (p_include_bots or (not is_bot and confirmed))
+    )
   );
 end;
 $$;
 
--- Everything the Analytics page shows for one range.
-create or replace function public.analytics_report(p_range text, p_tz text)
+-- Everything the Analytics page shows for one range. Every number comes from the `views`
+-- and `prev_visits` lists below, so leaving bots out there leaves them out everywhere.
+create or replace function public.analytics_report(
+  p_range text,
+  p_tz text,
+  p_include_bots boolean default false
+)
 returns jsonb
 language plpgsql
 stable
@@ -292,6 +399,7 @@ begin
       select *, date_trunc(v_unit, created_at at time zone v_tz) as bucket
       from public.page_views
       where created_at >= v_since
+        and (p_include_bots or (not is_bot and confirmed))
     ),
     -- One row per reader per day: their first page decides where they came from.
     visits as (
@@ -308,6 +416,7 @@ begin
       select visitor, count(*) as views, sum(seconds) as seconds
       from public.page_views
       where created_at >= v_prev and created_at < v_since
+        and (p_include_bots or (not is_bot and confirmed))
       group by visitor
     ),
     buckets as (
@@ -454,8 +563,9 @@ begin
 end;
 $$;
 
--- Who is on the site right now, and the latest page views as they happen.
-create or replace function public.analytics_live()
+-- Who is on the site right now, and the latest page views as they happen. A new reader
+-- appears once their view is confirmed (2 seconds at most), unless p_include_bots.
+create or replace function public.analytics_live(p_include_bots boolean default false)
 returns jsonb
 language plpgsql
 stable
@@ -477,6 +587,7 @@ begin
           seconds, scroll, created_at as "startedAt", last_seen_at as "lastSeen"
         from public.page_views
         where last_seen_at > now() - interval '1 minute'
+          and (p_include_bots or (not is_bot and confirmed))
         order by visitor, last_seen_at desc
       ) o
     ),
@@ -485,8 +596,10 @@ begin
       from (
         select
           id, path, battle, source, city, country, device, browser, os, seconds, scroll,
-          created_at as "at", last_seen_at as "lastSeen"
+          created_at as "at", last_seen_at as "lastSeen",
+          is_bot as "isBot", bot_reason as "botReason", confirmed
         from public.page_views
+        where p_include_bots or (not is_bot and confirmed)
         order by created_at desc
         limit 30
       ) r
@@ -503,6 +616,7 @@ begin
         select date_trunc('minute', created_at) as minute, count(*) as views
         from public.page_views
         where created_at > now() - interval '30 minutes'
+          and (p_include_bots or (not is_bot and confirmed))
         group by 1
       ) c using (minute)
     )
@@ -512,9 +626,9 @@ $$;
 
 revoke all on function public.analytics_range_start(text, text) from public;
 revoke all on function public.analytics_safe_tz(text) from public;
-revoke all on function public.analytics_overview(text) from public;
-revoke all on function public.analytics_report(text, text) from public;
-revoke all on function public.analytics_live() from public;
-grant execute on function public.analytics_overview(text) to authenticated;
-grant execute on function public.analytics_report(text, text) to authenticated;
-grant execute on function public.analytics_live() to authenticated;
+revoke all on function public.analytics_overview(text, boolean) from public;
+revoke all on function public.analytics_report(text, text, boolean) from public;
+revoke all on function public.analytics_live(boolean) from public;
+grant execute on function public.analytics_overview(text, boolean) to authenticated;
+grant execute on function public.analytics_report(text, text, boolean) to authenticated;
+grant execute on function public.analytics_live(boolean) to authenticated;
