@@ -212,6 +212,38 @@
   outline-offset: 2px;
 }
 
+.filterSide {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--panel);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.exportButton:hover {
+  color: var(--color-text);
+  border-color: rgba(239, 64, 69, 0.45);
+}
+
+.exportButton:focus-visible {
+  outline: 2px solid var(--reagent);
+  outline-offset: 2px;
+}
+
 .updated {
   display: inline-flex;
   align-items: center;

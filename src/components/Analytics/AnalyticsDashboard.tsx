@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Labels, Live, LiveResponse, Overview, Range, Report, ReportResponse } from "@/lib/analytics/types";
 import { RANGES } from "@/lib/analytics/types";
 import TrafficChart from "./TrafficChart";
@@ -21,6 +21,7 @@ import styles from "./analytics.module.css";
 
 const DATA_URL = "/kalaja-cabb0da6/analytics/data";
 const LIVE_URL = "/kalaja-cabb0da6/analytics/live";
+const EXPORT_URL = "/kalaja-cabb0da6/analytics/export";
 const REPORT_EVERY_MS = 60_000;
 const LIVE_EVERY_MS = 8_000;
 
@@ -46,6 +47,8 @@ function viewerTimeZone(): string {
     return "UTC";
   }
 }
+
+const noSubscribe = () => () => {};
 
 /** Fetches JSON from a Studio route; a signed-out session comes back as the login page instead. */
 async function getJson<T>(url: string, signal: AbortSignal): Promise<T | { error: string }> {
@@ -194,6 +197,8 @@ export default function AnalyticsDashboard() {
   const [mapMode, setMapMode] = useState<"live" | "range">("range");
   const [updatedAt, setUpdatedAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  // The server renders in UTC; the browser swaps in its own zone without a hydration mismatch.
+  const timeZone = useSyncExternalStore(noSubscribe, viewerTimeZone, () => "UTC");
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
@@ -323,10 +328,23 @@ export default function AnalyticsDashboard() {
             </button>
           ))}
         </div>
-        <span className={styles.updated}>
-          {pending && data ? <span className={styles.spinner} aria-hidden="true" /> : null}
-          {updatedAt ? `Updated ${formatAgo(new Date(updatedAt).toISOString(), now)}` : pending ? "Loading…" : ""}
-        </span>
+        <div className={styles.filterSide}>
+          <span className={styles.updated}>
+            {pending && data ? <span className={styles.spinner} aria-hidden="true" /> : null}
+            {updatedAt ? `Updated ${formatAgo(new Date(updatedAt).toISOString(), now)}` : pending ? "Loading…" : ""}
+          </span>
+          <a
+            className={styles.exportButton}
+            href={`${EXPORT_URL}?range=${range}&tz=${encodeURIComponent(timeZone)}`}
+            download
+            title={`Download the last ${RANGE_SHORT[range]} as a JSON file: the summary and every page view`}
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 11v2.5h11V11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Export {RANGE_SHORT[range]}
+          </a>
+        </div>
       </div>
 
       {error && (
