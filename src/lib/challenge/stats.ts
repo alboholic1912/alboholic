@@ -1,43 +1,20 @@
 /**
- * What this browser remembers about its own quizzes: the quiz in progress, so a reload or a
- * detour can resume it, a personal record (quizzes played, best score, streak) and the name last
- * used on the leaderboard. Kept only in this browser; the leaderboard never relies on it.
- * Browser only.
+ * What this browser remembers about the Challenge: the quiz in progress, so a reload or a detour
+ * can resume it, and the name last used on the leaderboard. Kept only in this browser; the
+ * leaderboard never relies on it. Browser only.
  */
 
-import type { QuizResults } from "./quiz";
+// The quiz in progress moved to a new key when every quiz was cleared from the database
+// (December 2026), so a quiz from before then isn't offered for resuming. The personal record
+// that used to be kept here was dropped at the same time: the leaderboard shows how players stand.
+const ACTIVE_KEY = "alboholic-challenge-active-2";
+const RETIRED_KEYS = ["alboholic-challenge-active", "alboholic-challenge-record"];
 
-const ACTIVE_KEY = "alboholic-challenge-active";
-const RECORD_KEY = "alboholic-challenge-record";
-const RECENT_LIMIT = 10;
-
-export interface PlayedQuiz {
-  session: string;
-  score: number;
-  correct: number;
-  total: number;
-  finishedAt: string;
-}
-
-export interface PersonalRecord {
-  played: number;
-  best: number;
-  correct: number;
-  questions: number;
-  /** Days in a row with a finished quiz, counted in the visitor's own time zone. */
-  streak: number;
-  /** The last day (YYYY-MM-DD, local) a quiz was finished. */
-  lastDay: string | null;
-  recent: PlayedQuiz[];
-}
-
-const EMPTY: PersonalRecord = { played: 0, best: 0, correct: 0, questions: 0, streak: 0, lastDay: null, recent: [] };
-
-// Pages showing the record or the quiz in progress re-read them when they change: here, or in
-// another tab (the browser's storage event).
+// Pages showing the quiz in progress re-read it when it changes: here, or in another tab (the
+// browser's storage event).
 const listeners = new Set<() => void>();
 
-export function subscribeToRecord(listener: () => void): () => void {
+export function subscribeToActiveQuiz(listener: () => void): () => void {
   listeners.add(listener);
   window.addEventListener("storage", listener);
   return () => {
@@ -50,81 +27,19 @@ function changed() {
   for (const listener of listeners) listener();
 }
 
+let retiredCleared = false;
+
 function storage(): Storage | null {
   try {
-    return window.localStorage;
+    const local = window.localStorage;
+    if (!retiredCleared) {
+      retiredCleared = true;
+      for (const key of RETIRED_KEYS) local.removeItem(key);
+    }
+    return local;
   } catch {
     return null;
   }
-}
-
-function localDay(date: Date): string {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
-function dayBefore(day: string): string {
-  const [y, m, d] = day.split("-").map(Number);
-  return localDay(new Date(y, m - 1, d - 1));
-}
-
-/** The record as stored, unparsed: a stable value for useSyncExternalStore. */
-export function readRecordText(): string {
-  try {
-    return storage()?.getItem(RECORD_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-export function readRecord(text: string = readRecordText()): PersonalRecord {
-  try {
-    const saved = JSON.parse(text || "null") as Partial<PersonalRecord> | null;
-    if (!saved || typeof saved !== "object") return EMPTY;
-    const record = { ...EMPTY, ...saved, recent: Array.isArray(saved.recent) ? saved.recent : [] };
-    // A streak only counts while it is still alive: a quiz today or yesterday.
-    const today = localDay(new Date());
-    if (record.lastDay !== today && record.lastDay !== dayBefore(today)) record.streak = 0;
-    return record;
-  } catch {
-    return EMPTY;
-  }
-}
-
-/** Adds a finished quiz to the record, once. */
-export function recordResult(results: QuizResults): PersonalRecord {
-  const record = readRecord();
-  if (record.recent.some((quiz) => quiz.session === results.session)) return record;
-
-  const today = localDay(new Date());
-  const streak = record.lastDay === today ? Math.max(record.streak, 1) : record.lastDay === dayBefore(today) ? record.streak + 1 : 1;
-
-  const next: PersonalRecord = {
-    played: record.played + 1,
-    best: Math.max(record.best, results.score),
-    correct: record.correct + results.correct_count,
-    questions: record.questions + results.total,
-    streak,
-    lastDay: today,
-    recent: [
-      {
-        session: results.session,
-        score: results.score,
-        correct: results.correct_count,
-        total: results.total,
-        finishedAt: results.finished_at,
-      },
-      ...record.recent,
-    ].slice(0, RECENT_LIMIT),
-  };
-
-  try {
-    storage()?.setItem(RECORD_KEY, JSON.stringify(next));
-  } catch {
-    // Storage full or blocked: the record just isn't kept.
-  }
-  changed();
-  return next;
 }
 
 /** The quiz this browser is in the middle of, if any. */

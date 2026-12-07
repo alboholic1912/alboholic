@@ -3,7 +3,6 @@ import EagleMark from "@/components/EagleMark/EagleMark";
 import { ArrowIcon } from "@/components/BattleMap/icons";
 import { DIFFICULTY_POINTS, QUESTION_TIME_LIMIT_MS, QUIZ_LENGTH, QUIZ_MIX, type Overview } from "@/lib/challenge/quiz";
 import { DIFFICULTIES, DIFFICULTY_LABELS } from "@/lib/challenge/types";
-import type { PersonalRecord } from "@/lib/challenge/stats";
 import { DifficultyPips } from "./Difficulty";
 import Leaderboard from "./Leaderboard";
 import styles from "./Landing.module.css";
@@ -20,7 +19,6 @@ export default function Landing({
   overview,
   starting,
   error,
-  record,
 }: {
   onStart: () => void;
   /** Set when this browser has a quiz in progress. */
@@ -30,8 +28,6 @@ export default function Landing({
   /** Which button is waiting on the database, if any. */
   starting: "quiz" | null;
   error: string | null;
-  /** This browser's own record; null until the page has read it. */
-  record: PersonalRecord | null;
 }) {
   return (
     <>
@@ -107,8 +103,6 @@ export default function Landing({
         </div>
       </section>
 
-      {record && record.played > 0 && <YourRecord record={record} />}
-
       <section className={`container ${styles.section}`} aria-labelledby="how-it-works">
         <h2 id="how-it-works" className={styles.heading}>
           How it works
@@ -152,37 +146,5 @@ export default function Landing({
         </ol>
       </section>
     </>
-  );
-}
-
-function YourRecord({ record }: { record: PersonalRecord }) {
-  const accuracy = record.questions > 0 ? Math.round((100 * record.correct) / record.questions) : 0;
-  return (
-    <section className={`container ${styles.section}`} aria-labelledby="your-record">
-      <div className={styles.headingRow}>
-        <h2 id="your-record" className={styles.heading}>
-          Your record
-        </h2>
-        <span className={styles.note}>Kept in this browser only</span>
-      </div>
-      <dl className={styles.record}>
-        <div>
-          <dt>Quizzes played</dt>
-          <dd>{record.played.toLocaleString("en")}</dd>
-        </div>
-        <div>
-          <dt>Best score</dt>
-          <dd className={styles.gold}>{record.best.toLocaleString("en")}</dd>
-        </div>
-        <div>
-          <dt>Accuracy</dt>
-          <dd>{accuracy}%</dd>
-        </div>
-        <div>
-          <dt>Day streak</dt>
-          <dd>{record.streak}</dd>
-        </div>
-      </dl>
-    </section>
   );
 }

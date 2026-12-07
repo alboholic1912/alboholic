@@ -124,18 +124,6 @@
   color: var(--color-text-dim);
 }
 
-.best {
-  margin-top: var(--space-2);
-  padding: 4px var(--space-3);
-  border: 1px solid var(--gold-line);
-  border-radius: 999px;
-  background: var(--gold-soft);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-}
 
 .stats {
   display: grid;
@@ -259,10 +247,6 @@
   outline-offset: 3px;
 }
 
-.recordLine {
-  font-size: 13px;
-  color: var(--color-text-dim);
-}
 
 .section {
   max-width: 900px;

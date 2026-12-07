@@ -1,17 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChallengeRequestError, fetchOverview, fetchQuestion, fetchResults, startQuiz } from "@/lib/challenge/client";
 import type { Overview, QuizResults } from "@/lib/challenge/quiz";
-import {
-  clearActiveQuiz,
-  readActiveQuiz,
-  readRecord,
-  readRecordText,
-  recordResult,
-  saveActiveQuiz,
-  subscribeToRecord,
-} from "@/lib/challenge/stats";
+import { clearActiveQuiz, readActiveQuiz, saveActiveQuiz, subscribeToActiveQuiz } from "@/lib/challenge/stats";
 import Landing from "./Landing";
 import { messageFor } from "./messages";
 import Quiz, { type QuestionState } from "./Quiz";
@@ -27,7 +19,7 @@ import styles from "./Challenge.module.css";
 type View =
   | { kind: "landing" }
   | { kind: "quiz"; quiz: QuestionState }
-  | { kind: "results"; session: string; results: QuizResults | null; failed: boolean; newBest: boolean };
+  | { kind: "results"; session: string; results: QuizResults | null; failed: boolean };
 
 export default function Challenge() {
   const [view, setView] = useState<View>({ kind: "landing" });
@@ -36,9 +28,7 @@ export default function Challenge() {
   const [error, setError] = useState<string | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
   // Kept in this browser, so unknown on the server: the first render shows neither.
-  const resumable = useSyncExternalStore(subscribeToRecord, readActiveQuiz, () => null);
-  const recordText = useSyncExternalStore(subscribeToRecord, readRecordText, () => null);
-  const record = useMemo(() => (recordText === null ? null : readRecord(recordText)), [recordText]);
+  const resumable = useSyncExternalStore(subscribeToActiveQuiz, readActiveQuiz, () => null);
 
   // Each step starts at the top of the page (not on arrival, so a link to a section lands there).
   const shownKind = useRef(view.kind);
@@ -100,21 +90,13 @@ export default function Challenge() {
   }
 
   async function finish(session: string) {
-    setView({ kind: "results", session, results: null, failed: false, newBest: false });
+    setView({ kind: "results", session, results: null, failed: false });
     try {
       const results = await fetchResults(session);
-      const previousBest = readRecord().best;
-      const updated = recordResult(results);
       if (readActiveQuiz() === session) clearActiveQuiz();
-      setView({
-        kind: "results",
-        session,
-        results,
-        failed: false,
-        newBest: updated.played > 1 && results.score > previousBest,
-      });
+      setView({ kind: "results", session, results, failed: false });
     } catch {
-      setView({ kind: "results", session, results: null, failed: true, newBest: false });
+      setView({ kind: "results", session, results: null, failed: true });
     }
   }
 
@@ -132,7 +114,6 @@ export default function Challenge() {
           overview={overview}
           starting={starting}
           error={error}
-          record={record}
         />
       )}
       {view.kind === "quiz" && (
@@ -142,8 +123,6 @@ export default function Challenge() {
         <Results
           results={view.results}
           failed={view.failed}
-          newBest={view.newBest}
-          record={record}
           onRetry={() => finish(view.session)}
           onPlayAgain={start}
           onHome={home}

@@ -6,7 +6,6 @@ import { copyText } from "@/components/ShareButton/copyText";
 import { markExplored } from "@/lib/challenge/client";
 import type { QuizResults, ResultQuestion, SourceLink } from "@/lib/challenge/quiz";
 import { DIFFICULTY_LABELS } from "@/lib/challenge/types";
-import type { PersonalRecord } from "@/lib/challenge/stats";
 import DifficultyBadge, { DifficultyPips } from "./Difficulty";
 import SourceCard from "./SourceCard";
 import SubmitScore from "./SubmitScore";
@@ -46,8 +45,6 @@ function furtherReading(questions: ResultQuestion[], limit: number): SourceLink[
 export default function Results({
   results,
   failed,
-  newBest,
-  record,
   onRetry,
   onPlayAgain,
   onHome,
@@ -56,8 +53,6 @@ export default function Results({
   /** Null while loading, or if loading failed. */
   results: QuizResults | null;
   failed: boolean;
-  newBest: boolean;
-  record: PersonalRecord | null;
   onRetry: () => void;
   onPlayAgain: () => void;
   onHome: () => void;
@@ -85,8 +80,6 @@ export default function Results({
   return (
     <ResultsView
       results={results}
-      newBest={newBest}
-      record={record}
       onPlayAgain={onPlayAgain}
       onHome={onHome}
       starting={starting}
@@ -96,15 +89,11 @@ export default function Results({
 
 function ResultsView({
   results,
-  newBest,
-  record,
   onPlayAgain,
   onHome,
   starting,
 }: {
   results: QuizResults;
-  newBest: boolean;
-  record: PersonalRecord | null;
   onPlayAgain: () => void;
   onHome: () => void;
   starting: boolean;
@@ -137,7 +126,6 @@ function ResultsView({
             <span className={styles.scoreLabel}>
               points <span className={styles.scoreMax}>of {results.max_score.toLocaleString("en")} possible</span>
             </span>
-            {newBest && <span className={styles.best}>New personal best</span>}
           </div>
 
           <dl className={styles.stats}>
@@ -174,12 +162,6 @@ function ResultsView({
               Challenge home
             </button>
           </div>
-          {record && record.played > 1 && (
-            <p className={styles.recordLine}>
-              {record.played} quizzes played · best {record.best.toLocaleString("en")}
-              {record.streak > 1 && ` · ${record.streak}-day streak`}
-            </p>
-          )}
         </div>
       </section>
 
