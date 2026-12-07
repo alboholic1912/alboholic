@@ -6,10 +6,22 @@ import ShareSheet from "./ShareSheet";
 import styles from "./ShareButton.module.css";
 
 /**
- * What the Instagram pictures are of: see src/app/instagram-story (the Story) and
- * src/app/instagram-picture (posts and reels).
+ * What the Instagram pictures are of: a page (see src/app/instagram-story for the Story and
+ * src/app/instagram-picture for posts and reels), or the Challenge (src/app/challenge/picture).
  */
-export type StoryCard = { kind: "story" | "person" | "battle"; slug: string };
+export type StoryCard = { kind: "story" | "person" | "battle"; slug: string } | { kind: "challenge" };
+
+function pictureSrcs(card: StoryCard) {
+  if (card.kind === "challenge") {
+    return { story: "/challenge/picture/story", post: "/challenge/picture/post", reel: "/challenge/picture/reel" };
+  }
+  const slug = encodeURIComponent(card.slug);
+  return {
+    story: `/instagram-story/${card.kind}/${slug}`,
+    post: `/instagram-picture/post/${card.kind}/${slug}`,
+    reel: `/instagram-picture/reel/${card.kind}/${slug}`,
+  };
+}
 
 /**
  * Shares a page. With `card`, it opens the share options: a ready-made Instagram Story
@@ -81,12 +93,8 @@ export default function ShareButton({
           onClose={() => setSheetOpen(false)}
           url={new URL(path, window.location.origin).toString()}
           title={title}
-          pictureSrcs={{
-            story: `/instagram-story/${card.kind}/${encodeURIComponent(card.slug)}`,
-            post: `/instagram-picture/post/${card.kind}/${encodeURIComponent(card.slug)}`,
-            reel: `/instagram-picture/reel/${card.kind}/${encodeURIComponent(card.slug)}`,
-          }}
-          fileName={`alboholic-${card.slug}`}
+          pictureSrcs={pictureSrcs(card)}
+          fileName={`alboholic-${card.kind === "challenge" ? "challenge" : card.slug}`}
         />
       )}
     </>

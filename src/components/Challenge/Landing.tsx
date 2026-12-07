@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EagleMark from "@/components/EagleMark/EagleMark";
+import ShareButton from "@/components/ShareButton/ShareButton";
 import { ArrowIcon } from "@/components/BattleMap/icons";
 import { DIFFICULTY_POINTS, QUESTION_TIME_LIMIT_MS, QUIZ_LENGTH, QUIZ_MIX, type Overview } from "@/lib/challenge/quiz";
 import { DIFFICULTIES, DIFFICULTY_LABELS } from "@/lib/challenge/types";
@@ -60,6 +61,12 @@ export default function Landing({
                 Continue your quiz
               </button>
             )}
+            <ShareButton
+              path="/challenge"
+              title="Alboholic Challenge: how well do you know Albanian history?"
+              card={{ kind: "challenge" }}
+              className={styles.share}
+            />
           </div>
           {error && (
             <p className={styles.error} role="alert">

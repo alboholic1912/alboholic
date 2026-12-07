@@ -159,6 +159,21 @@
   background: var(--gold-soft);
 }
 
+/* The Share button, sized and coloured to sit beside the quiz buttons. */
+.share {
+  min-height: 56px;
+  padding: 0 var(--space-5);
+  border-color: var(--gold-line);
+  background: rgba(5, 3, 3, 0.4);
+  color: var(--gold-bright);
+  font-size: 14px;
+}
+
+.share:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
 .primary:focus-visible,
 .secondary:focus-visible {
   outline: 2px solid var(--gold);
