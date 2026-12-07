@@ -91,7 +91,6 @@ export default async function LeaderboardStudioPage({ searchParams }: PageProps<
             <thead>
               <tr>
                 <th scope="col">{removed ? "Result" : "Name"}</th>
-                <th scope="col">Quiz</th>
                 <th scope="col" className={styles.num}>
                   Score
                 </th>
@@ -106,7 +105,6 @@ export default async function LeaderboardStudioPage({ searchParams }: PageProps<
               {entries.map((entry) => (
                 <tr key={entry.id}>
                   <td className={styles.entryName}>{entry.display_name ?? "Name cleared"}</td>
-                  <td>{entry.mode === "daily" && entry.day ? `Daily · ${entry.day}` : "Quiz"}</td>
                   <td className={styles.num}>{entry.score.toLocaleString("en")}</td>
                   <td className={styles.num}>
                     {entry.correct_count}/{entry.question_count}

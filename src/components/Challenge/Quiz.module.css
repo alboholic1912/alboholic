@@ -72,10 +72,6 @@
   color: var(--color-text);
 }
 
-.daily {
-  color: var(--gold);
-}
-
 .progress {
   list-style: none;
   display: grid;

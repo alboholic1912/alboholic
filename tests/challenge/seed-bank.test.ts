@@ -4,7 +4,6 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { duplicateOf, type BankEntry } from "@/lib/challenge/validate";
 import {
   answer,
-  dailyStart,
   db,
   leaderboard,
   openChallengeDb,
@@ -19,7 +18,7 @@ import {
 
 /**
  * The real first question bank, supabase/challenge_seed.sql, played through the engine: what it
- * holds, and that quizzes and Daily Challenges drawn from it keep their shape and their spread.
+ * holds, and that quizzes drawn from it keep their shape and their spread.
  */
 
 const SEED_SQL = readFileSync(resolve(__dirname, "../../supabase/challenge_seed.sql"), "utf8");
@@ -232,34 +231,5 @@ describe("a whole quiz on the seeded bank", () => {
     const board = await leaderboard("alltime", visitor);
     expect(board.me).toMatchObject({ name: "Seed Tester", score: expected, correct: 7, is_me: true });
     expect(JSON.stringify(board)).not.toContain(visitor);
-  });
-});
-
-describe("the Daily Challenge on the seeded bank", () => {
-  it("is the same ten questions, in the same order, for everyone, with the usual spread", async () => {
-    const first = await quizRows(sessionOf(await dailyStart(uuid(), "198.51.100.10")));
-    const lookup = byId();
-    for (let i = 0; i < 5; i++) {
-      const other = await quizRows(sessionOf(await dailyStart(uuid(), `198.51.100.${20 + i}`)));
-      expect(other.map((row) => row.id)).toEqual(first.map((row) => row.id));
-    }
-    expect(first.map((row) => row.difficulty)).toEqual(LEVEL_ORDER);
-    expect(new Set(first.map((row) => row.topic)).size).toBe(10);
-    expect(new Set(first.map((row) => lookup.get(row.id)!.historical_period)).size).toBeGreaterThanOrEqual(4);
-  });
-
-  it("chooses a different set on each of the next days", async () => {
-    const days: string[][] = [];
-    for (let offset = 1; offset <= 5; offset++) {
-      await db.query("select public.challenge_daily_ensure(public.challenge_today() + $1::int)", [offset]);
-      const { rows } = await db.query<{ id: string }>(
-        "select question_id as id from public.challenge_daily_questions where day = public.challenge_today() + $1::int order by position",
-        [offset],
-      );
-      expect(rows).toHaveLength(10);
-      days.push(rows.map((row) => row.id));
-    }
-    const all = days.flat();
-    expect(new Set(all).size).toBe(all.length);
   });
 });

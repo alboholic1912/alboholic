@@ -4,7 +4,6 @@ import { ArrowIcon } from "@/components/BattleMap/icons";
 import { DIFFICULTY_POINTS, QUESTION_TIME_LIMIT_MS, QUIZ_LENGTH, QUIZ_MIX, type Overview } from "@/lib/challenge/quiz";
 import { DIFFICULTIES, DIFFICULTY_LABELS } from "@/lib/challenge/types";
 import type { PersonalRecord } from "@/lib/challenge/stats";
-import DailyCard from "./DailyCard";
 import { DifficultyPips } from "./Difficulty";
 import Leaderboard from "./Leaderboard";
 import styles from "./Landing.module.css";
@@ -12,38 +11,25 @@ import styles from "./Landing.module.css";
 const SECONDS = QUESTION_TIME_LIMIT_MS / 1000;
 
 /**
- * The Challenge's front page: what it is, the button that starts a quiz, today's Daily Challenge,
- * the leaderboard and how it all works.
+ * The Challenge's front page: what it is, the button that starts a quiz, the leaderboard and how
+ * it all works.
  */
 export default function Landing({
   onStart,
   onResume,
-  onPlayDaily,
-  onSeeResult,
-  onNewDay,
   overview,
-  overviewFailed,
   starting,
   error,
-  dailyError,
   record,
 }: {
   onStart: () => void;
   /** Set when this browser has a quiz in progress. */
   onResume?: () => void;
-  onPlayDaily: () => void;
-  /** Opens a finished quiz's results. */
-  onSeeResult: (session: string) => void;
-  /** The day turned while the page was open: load the new Daily Challenge. */
-  onNewDay: () => void;
   /** Null while loading, or if loading failed. */
   overview: Overview | null;
-  overviewFailed: boolean;
   /** Which button is waiting on the database, if any. */
-  starting: "quiz" | "daily" | null;
+  starting: "quiz" | null;
   error: string | null;
-  /** Why today's Daily Challenge didn't open. */
-  dailyError: string | null;
   /** This browser's own record; null until the page has read it. */
   record: PersonalRecord | null;
 }) {
@@ -84,9 +70,6 @@ export default function Landing({
               {error}
             </p>
           )}
-          <a href="#daily" className={styles.dailyLink}>
-            Or play today&rsquo;s Daily Challenge
-          </a>
 
           <ul className={styles.facts}>
             <li>
@@ -105,16 +88,7 @@ export default function Landing({
         </div>
       </section>
 
-      <section id="daily" className={`container ${styles.section} ${styles.duo}`} aria-label="Daily Challenge and leaderboard">
-        <DailyCard
-          daily={overview?.daily ?? null}
-          failed={overviewFailed}
-          starting={starting}
-          error={dailyError}
-          onPlay={onPlayDaily}
-          onSeeResult={onSeeResult}
-          onNewDay={onNewDay}
-        />
+      <section id="leaderboard" className={`container ${styles.section} ${styles.boardSection}`} aria-label="Leaderboard">
         <div>
           <div className={styles.headingRow}>
             <h2 className={styles.heading}>Leaderboard</h2>
@@ -123,7 +97,7 @@ export default function Landing({
               <ArrowIcon size={14} />
             </Link>
           </div>
-          <Leaderboard limit={5} compact onPlayDaily={onPlayDaily} onTakeQuiz={onStart} />
+          <Leaderboard limit={5} compact onTakeQuiz={onStart} />
           {overview && overview.quizzes_played > 0 && (
             <p className={styles.note}>
               {overview.quizzes_played.toLocaleString("en")} {overview.quizzes_played === 1 ? "quiz" : "quizzes"} played on

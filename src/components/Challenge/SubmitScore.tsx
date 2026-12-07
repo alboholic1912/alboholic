@@ -8,10 +8,9 @@ import { readSavedName, saveName } from "@/lib/challenge/stats";
 import { submitMessageFor } from "./messages";
 import styles from "./SubmitScore.module.css";
 
-/** "#3 in today's challenge · #12 this week · #40 all time" */
+/** "#12 this week · #40 all time" */
 function placementParts(placement: Placement): string[] {
   const parts: string[] = [];
-  if (placement.daily) parts.push(`#${placement.daily} in today’s challenge`);
   if (placement.weekly) parts.push(`#${placement.weekly} this week`);
   if (placement.alltime) parts.push(`#${placement.alltime} all time`);
   return parts;
@@ -33,8 +32,6 @@ export default function SubmitScore({ results }: { results: QuizResults }) {
       : null,
   );
 
-  const board = results.mode === "daily" ? "daily" : "weekly";
-
   if (entry) {
     const parts = placementParts(entry.placement);
     return (
@@ -43,7 +40,7 @@ export default function SubmitScore({ results }: { results: QuizResults }) {
           On the leaderboard as <strong>{entry.name}</strong>
         </p>
         {parts.length > 0 && <p className={styles.places}>{parts.join(" · ")}</p>}
-        <Link href={`/challenge/leaderboard?board=${board}`} className={styles.link}>
+        <Link href={`/challenge/leaderboard?board=weekly`} className={styles.link}>
           See the leaderboard
         </Link>
       </section>

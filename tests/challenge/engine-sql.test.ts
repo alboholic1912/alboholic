@@ -179,7 +179,7 @@ describe("what the public key can reach", () => {
   it("reads no table directly", async () => {
     await db.exec("set role anon");
     try {
-      for (const table of ["challenge_questions", "challenge_sessions", "challenge_session_questions", "challenge_daily"]) {
+      for (const table of ["challenge_questions", "challenge_sessions", "challenge_session_questions"]) {
         const { rows } = await db.query<{ n: number }>(`select count(*)::int as n from public.${table}`);
         expect(rows[0].n).toBe(0);
       }

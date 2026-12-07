@@ -4,8 +4,8 @@ import { isBoard, isChallengeError, type Board, type ChallengeError } from "@/li
 
 /**
  * ALBOHOLIC CHALLENGE's only way to the database, used by src/lib/challenge/client.ts. Every
- * decision (the questions, the answer order, right or wrong, the time, the points, the Daily
- * Challenge and the leaderboards) is made by the database functions in supabase/challenge.sql.
+ * decision (the questions, the answer order, right or wrong, the time, the points and the
+ * leaderboards) is made by the database functions in supabase/challenge.sql.
  * This route checks the message's shape, adds
  * the visitor's address for the flood limit, and passes the reply on. Never cached.
  */
@@ -14,7 +14,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_BODY = 2_000;
 
 type Message =
-  | { action: "start" | "daily" | "overview"; visitor: string }
+  | { action: "start" | "overview"; visitor: string }
   | { action: "board"; visitor: string; board: Board; limit: number }
   | { action: "submit"; visitor: string; session: string; name: string }
   | { action: "question" | "results"; visitor: string; session: string }
@@ -56,7 +56,6 @@ function parseMessage(value: unknown): Message | null {
 
   switch (m.action) {
     case "start":
-    case "daily":
     case "overview":
       return { action: m.action, visitor };
     case "board": {
@@ -124,8 +123,6 @@ export async function POST(request: NextRequest) {
     switch (message.action) {
       case "start":
         return supabase.rpc("challenge_start", { p_visitor: message.visitor, p_ip: clientIp(request) });
-      case "daily":
-        return supabase.rpc("challenge_daily_start", { p_visitor: message.visitor, p_ip: clientIp(request) });
       case "overview":
         return supabase.rpc("challenge_overview", { p_visitor: message.visitor });
       case "board":

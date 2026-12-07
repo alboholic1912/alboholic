@@ -4,7 +4,7 @@
  * for showing them, and must match.
  */
 
-import type { ChallengeMode, Difficulty, QuestionSourceType } from "./types";
+import type { Difficulty, QuestionSourceType } from "./types";
 
 export const QUIZ_LENGTH = 10;
 
@@ -57,9 +57,6 @@ export function sourceHref(source: Pick<SourceLink, "type" | "slug">): string {
 /** Where a quiz stands. Sent with every reply. */
 export interface QuizProgress {
   session: string;
-  mode: ChallengeMode;
-  /** The Daily Challenge's date (YYYY-MM-DD); null for an ordinary quiz. */
-  day: string | null;
   /** Questions in the quiz: 10, fewer only if the bank runs short. */
   total: number;
   answered: number;
@@ -136,8 +133,6 @@ export interface QuizResults extends QuizProgress {
   can_submit: boolean;
   /** Where the visitor stands on the boards, once the result is on them. */
   placement: Placement | null;
-  /** When the next Daily Challenge begins. */
-  next_day: string;
   /** The most the quiz could have scored: every answer right, at once. */
   max_score: number;
   by_difficulty: DifficultyResult[];
@@ -145,14 +140,13 @@ export interface QuizResults extends QuizProgress {
 }
 
 /**
- * The leaderboards ("Daily Challenge and leaderboards" in supabase/challenge.sql). Each lists every
+ * The leaderboards ("Leaderboards" in supabase/challenge.sql). Each lists every
  * browser once, with its best result there, ranked by score and then by time.
  */
-export const BOARDS = ["daily", "weekly", "alltime"] as const;
+export const BOARDS = ["weekly", "alltime"] as const;
 export type Board = (typeof BOARDS)[number];
 
 export const BOARD_LABELS: Record<Board, string> = {
-  daily: "Today's challenge",
   weekly: "This week",
   alltime: "All time",
 };
@@ -179,8 +173,6 @@ export interface BoardEntry {
 
 export interface Leaderboard {
   board: Board;
-  /** Today's date (YYYY-MM-DD, Albanian time) for the daily board. */
-  day: string | null;
   /** When the week began, for the weekly board. */
   since: string | null;
   /** How many browsers are on the board. */
@@ -192,7 +184,6 @@ export interface Leaderboard {
 
 /** The visitor's rank on each board a result counts for (by their best result there), or null. */
 export interface Placement {
-  daily: number | null;
   weekly: number | null;
   alltime: number | null;
 }
@@ -204,30 +195,8 @@ export interface SubmitReply {
   placement: Placement;
 }
 
-/** The visitor's own go at today's Daily Challenge. */
-export interface DailyAttempt {
-  session: string;
-  status: "playing" | "finished";
-  answered: number;
-  total: number;
-  score: number;
-  correct_count: number;
-  submitted: boolean;
-}
-
 /** What the Challenge's front page shows from the database. */
 export interface Overview {
-  daily: {
-    /** Today, YYYY-MM-DD, Albanian time. */
-    day: string;
-    /** When the next Daily Challenge begins: midnight in Tirana. */
-    next_day: string;
-    /** Questions in today's challenge, once someone has opened it. */
-    total: number | null;
-    /** How many have finished it. */
-    players: number;
-    mine: DailyAttempt | null;
-  };
   /** Quizzes finished on the site, all time. */
   quizzes_played: number;
 }

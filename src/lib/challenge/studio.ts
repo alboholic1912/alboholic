@@ -232,8 +232,6 @@ export async function listTopics(): Promise<string[]> {
 
 export interface BoardEntry {
   id: string;
-  mode: "standard" | "daily";
-  day: string | null;
   display_name: string | null;
   score: number;
   correct_count: number;
@@ -258,7 +256,7 @@ export async function listBoardEntries({
   const from = (page - 1) * ENTRIES_PER_PAGE;
   const base = supabase
     .from("challenge_sessions")
-    .select("id, mode, day, display_name, score, correct_count, question_count, finished_at, submitted_at, removed_at", {
+    .select("id, display_name, score, correct_count, question_count, finished_at, submitted_at, removed_at", {
       count: "exact",
     })
     .not(removed ? "removed_at" : "submitted_at", "is", null);

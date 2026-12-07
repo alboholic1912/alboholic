@@ -174,7 +174,6 @@ export default function Quiz({
 
         <div className={styles.progressRow}>
           <p className={styles.count}>
-            {quiz.mode === "daily" && <span className={styles.daily}>Daily Challenge · </span>}
             Question <strong>{position}</strong>
             <span aria-hidden="true"> / </span>
             <span className="visually-hidden"> of </span>

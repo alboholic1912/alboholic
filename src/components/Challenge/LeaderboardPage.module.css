@@ -49,8 +49,7 @@
   margin-top: var(--space-1);
 }
 
-.primary,
-.secondary {
+.primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -74,19 +73,7 @@
   filter: brightness(1.08);
 }
 
-.secondary {
-  border: 1px solid var(--gold-line);
-  background: rgba(5, 3, 3, 0.4);
-  color: var(--gold-bright);
-}
-
-.secondary:hover {
-  border-color: var(--gold);
-  background: var(--gold-soft);
-}
-
-.primary:focus-visible,
-.secondary:focus-visible {
+.primary:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }

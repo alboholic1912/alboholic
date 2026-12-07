@@ -7,11 +7,9 @@ import { markExplored } from "@/lib/challenge/client";
 import type { QuizResults, ResultQuestion, SourceLink } from "@/lib/challenge/quiz";
 import { DIFFICULTY_LABELS } from "@/lib/challenge/types";
 import type { PersonalRecord } from "@/lib/challenge/stats";
-import Countdown from "./Countdown";
 import DifficultyBadge, { DifficultyPips } from "./Difficulty";
 import SourceCard from "./SourceCard";
 import SubmitScore from "./SubmitScore";
-import { formatDay } from "./time";
 import styles from "./Results.module.css";
 
 /** What the score says, by the share of right answers. */
@@ -117,7 +115,6 @@ function ResultsView({
   const missed = results.questions.filter((question) => !question.is_correct);
   const reviewed = showAll || missed.length === 0 ? results.questions : missed;
   const reading = furtherReading(results.questions, 6);
-  const daily = results.mode === "daily";
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
@@ -128,7 +125,7 @@ function ResultsView({
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <span className={styles.eyebrow}>
-            {daily && results.day ? `Daily Challenge · ${formatDay(results.day, false)}` : "Your result"}
+            Your result
           </span>
           <h1 ref={headingRef} tabIndex={-1} className={styles.title}>
             {title}
@@ -169,7 +166,7 @@ function ResultsView({
 
           <div className={styles.actions}>
             <button type="button" className={styles.primary} onClick={onPlayAgain} disabled={starting} aria-busy={starting}>
-              {starting ? "Preparing your quiz…" : daily ? "Take a quiz" : "Play again"}
+              {starting ? "Preparing your quiz…" : "Play again"}
               {!starting && <ArrowIcon size={18} />}
             </button>
             <ShareResult results={results} />
@@ -181,11 +178,6 @@ function ResultsView({
             <p className={styles.recordLine}>
               {record.played} quizzes played · best {record.best.toLocaleString("en")}
               {record.streak > 1 && ` · ${record.streak}-day streak`}
-            </p>
-          )}
-          {daily && (
-            <p className={styles.recordLine}>
-              The next Daily Challenge begins in <Countdown to={results.next_day} />.
             </p>
           )}
         </div>
@@ -317,8 +309,7 @@ function ShareResult({ results }: { results: QuizResults }) {
 
   async function share() {
     const url = new URL("/challenge", window.location.origin).toString();
-    const where = results.mode === "daily" ? "today’s Alboholic Daily Challenge" : "the Alboholic Challenge";
-    const text = `I scored ${results.score.toLocaleString("en")} points on ${where}, with ${results.correct_count} of ${results.total} right. How well do you know Albanian history?`;
+    const text = `I scored ${results.score.toLocaleString("en")} points on the Alboholic Challenge, with ${results.correct_count} of ${results.total} right. How well do you know Albanian history?`;
 
     if (window.matchMedia("(pointer: coarse)").matches && typeof navigator.share === "function") {
       try {

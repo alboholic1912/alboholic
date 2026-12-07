@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ChallengeRequestError, fetchOverview, fetchQuestion, fetchResults, startDaily, startQuiz } from "@/lib/challenge/client";
+import { ChallengeRequestError, fetchOverview, fetchQuestion, fetchResults, startQuiz } from "@/lib/challenge/client";
 import type { Overview, QuizResults } from "@/lib/challenge/quiz";
 import {
   clearActiveQuiz,
@@ -32,18 +32,15 @@ type View =
 export default function Challenge() {
   const [view, setView] = useState<View>({ kind: "landing" });
   // Which button is waiting on the database, if any.
-  const [starting, setStarting] = useState<"quiz" | "daily" | null>(null);
+  const [starting, setStarting] = useState<"quiz" | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [dailyError, setDailyError] = useState<string | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
-  const [overviewFailed, setOverviewFailed] = useState(false);
-  const [overviewRequest, setOverviewRequest] = useState(0);
   // Kept in this browser, so unknown on the server: the first render shows neither.
   const resumable = useSyncExternalStore(subscribeToRecord, readActiveQuiz, () => null);
   const recordText = useSyncExternalStore(subscribeToRecord, readRecordText, () => null);
   const record = useMemo(() => (recordText === null ? null : readRecord(recordText)), [recordText]);
 
-  // Each step starts at the top of the page. Not on arrival, so a link to /challenge#daily lands there.
+  // Each step starts at the top of the page (not on arrival, so a link to a section lands there).
   const shownKind = useRef(view.kind);
   useEffect(() => {
     if (shownKind.current === view.kind) return;
@@ -52,30 +49,25 @@ export default function Challenge() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [view.kind]);
 
-  // Today's Daily Challenge, read afresh each time the front page shows.
+  // The front page's numbers, read afresh each time it shows.
   useEffect(() => {
     if (view.kind !== "landing") return;
     let current = true;
     fetchOverview().then(
       (next) => {
-        if (!current) return;
-        setOverview(next);
-        setOverviewFailed(false);
+        if (current) setOverview(next);
       },
-      () => {
-        if (current) setOverviewFailed(true);
-      },
+      () => undefined,
     );
     return () => {
       current = false;
     };
-  }, [view.kind, overviewRequest]);
+  }, [view.kind]);
 
   async function start() {
     if (starting) return;
     setStarting("quiz");
     setError(null);
-    setDailyError(null);
     try {
       const state = await startQuiz();
       if (state.state !== "question") throw new ChallengeRequestError("unavailable");
@@ -89,30 +81,10 @@ export default function Challenge() {
     }
   }
 
-  // Today's Daily Challenge: a new one, the one under way, or the result if it is done. It is not
-  // kept as "your quiz in progress": the Daily Challenge card already offers to carry on.
-  async function playDaily() {
-    if (starting) return;
-    setStarting("daily");
-    setError(null);
-    setDailyError(null);
-    try {
-      const state = await startDaily();
-      if (state.state === "question") setView({ kind: "quiz", quiz: state });
-      else await finish(state.session);
-    } catch (failure) {
-      setDailyError(messageFor(failure));
-      setView({ kind: "landing" });
-    } finally {
-      setStarting(null);
-    }
-  }
-
   async function resume() {
     if (!resumable || starting) return;
     setStarting("quiz");
     setError(null);
-    setDailyError(null);
     try {
       const state = await fetchQuestion(resumable);
       if (state.state === "question") setView({ kind: "quiz", quiz: state });
@@ -148,7 +120,6 @@ export default function Challenge() {
 
   function home() {
     setError(null);
-    setDailyError(null);
     setView({ kind: "landing" });
   }
 
@@ -158,14 +129,9 @@ export default function Challenge() {
         <Landing
           onStart={start}
           onResume={resumable ? resume : undefined}
-          onPlayDaily={playDaily}
-          onSeeResult={finish}
-          onNewDay={() => setOverviewRequest((count) => count + 1)}
           overview={overview}
-          overviewFailed={overviewFailed}
           starting={starting}
           error={error}
-          dailyError={dailyError}
           record={record}
         />
       )}

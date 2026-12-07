@@ -5,7 +5,6 @@
  * Browser only.
  */
 
-import type { ChallengeMode } from "./types";
 import type { QuizResults } from "./quiz";
 
 const ACTIVE_KEY = "alboholic-challenge-active";
@@ -14,7 +13,6 @@ const RECENT_LIMIT = 10;
 
 export interface PlayedQuiz {
   session: string;
-  mode: ChallengeMode;
   score: number;
   correct: number;
   total: number;
@@ -111,7 +109,6 @@ export function recordResult(results: QuizResults): PersonalRecord {
     recent: [
       {
         session: results.session,
-        mode: results.mode,
         score: results.score,
         correct: results.correct_count,
         total: results.total,

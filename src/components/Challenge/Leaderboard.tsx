@@ -8,10 +8,6 @@ import { formatDate } from "./time";
 import styles from "./Leaderboard.module.css";
 
 const EMPTY: Record<Board, { title: string; text: string }> = {
-  daily: {
-    title: "No one is on today's board yet",
-    text: "Play today's challenge and put your score here first.",
-  },
   weekly: {
     title: "The week's board is waiting",
     text: "Take a quiz and be the first name on it this week.",
@@ -23,22 +19,20 @@ const EMPTY: Record<Board, { title: string; text: string }> = {
 };
 
 /**
- * The three leaderboards behind tabs. Each lists every player once, with their best result there,
+ * The leaderboards behind tabs. Each lists every player once, with their best result there,
  * and the visitor's own place even when it is below the top. `compact` is the short version for
  * the Challenge's front page.
  */
 export default function Leaderboard({
-  initialBoard = "daily",
+  initialBoard = "weekly",
   limit,
   compact = false,
-  onPlayDaily,
   onTakeQuiz,
 }: {
   initialBoard?: Board;
   limit: number;
   compact?: boolean;
-  /** Start the Daily Challenge or a quiz from an empty board; links to /challenge if not given. */
-  onPlayDaily?: () => void;
+  /** Start a quiz from an empty board; links to /challenge if not given. */
   onTakeQuiz?: () => void;
 }) {
   const [board, setBoard] = useState<Board>(initialBoard);
@@ -115,7 +109,7 @@ export default function Leaderboard({
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{EMPTY[board].title}</p>
             <p>{EMPTY[board].text}</p>
-            <EmptyAction board={board} onPlayDaily={onPlayDaily} onTakeQuiz={onTakeQuiz} />
+            <EmptyAction onTakeQuiz={onTakeQuiz} />
           </div>
         ) : (
           <BoardTable data={data} compact={compact} />
@@ -125,27 +119,17 @@ export default function Leaderboard({
   );
 }
 
-function EmptyAction({
-  board,
-  onPlayDaily,
-  onTakeQuiz,
-}: {
-  board: Board;
-  onPlayDaily?: () => void;
-  onTakeQuiz?: () => void;
-}) {
-  const label = board === "daily" ? "Play today's challenge" : "Take Quiz";
-  const action = board === "daily" ? onPlayDaily : onTakeQuiz;
-  if (action) {
+function EmptyAction({ onTakeQuiz }: { onTakeQuiz?: () => void }) {
+  if (onTakeQuiz) {
     return (
-      <button type="button" className={styles.emptyAction} onClick={action}>
-        {label}
+      <button type="button" className={styles.emptyAction} onClick={onTakeQuiz}>
+        Take Quiz
       </button>
     );
   }
   return (
-    <Link href={board === "daily" ? "/challenge#daily" : "/challenge"} className={styles.emptyAction}>
-      {label}
+    <Link href="/challenge" className={styles.emptyAction}>
+      Take Quiz
     </Link>
   );
 }
@@ -195,7 +179,6 @@ function BoardTable({ data, compact }: { data: BoardData; compact: boolean }) {
       </table>
       <p className={styles.meta}>
         {data.players.toLocaleString("en")} {data.players === 1 ? "player" : "players"}
-        {data.board === "daily" && " today"}
         {data.board === "weekly" && " this week"} · ranked by score, then time
       </p>
     </>

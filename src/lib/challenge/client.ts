@@ -85,15 +85,7 @@ export function fetchResults(session: string): Promise<QuizResults> {
   return send({ action: "results", session });
 }
 
-/**
- * Starts today's Daily Challenge, or picks up this browser's: its next question, or its finished
- * state once it has been played.
- */
-export function startDaily(): Promise<QuizState> {
-  return send({ action: "daily" });
-}
-
-/** Today's Daily Challenge and this browser's go at it, for the Challenge's front page. */
+/** How many quizzes have been played, for the Challenge's front page. */
 export function fetchOverview(): Promise<Overview> {
   return send({ action: "overview" });
 }

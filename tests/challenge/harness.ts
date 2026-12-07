@@ -132,8 +132,6 @@ export function sessionOf(state: QuizState): string {
   return state.session;
 }
 
-export const dailyStart = (visitor: string | null, ip: string | null = null) =>
-  asPublic<QuizState & { error?: string }>("public.challenge_daily_start($1, $2)", [visitor, ip]);
 export const submit = (session: string, visitor: string, name: string | null) =>
   asPublic<SubmitReply & { error?: string }>("public.challenge_submit($1, $2, $3)", [session, visitor, name]);
 export const leaderboard = (board: Board | string, visitor: string | null = null, limit = 50) =>

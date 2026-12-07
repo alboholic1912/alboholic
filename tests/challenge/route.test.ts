@@ -65,17 +65,20 @@ describe("/api/challenge", () => {
     expect(rpc).toHaveBeenLastCalledWith("challenge_results", { p_session: SESSION, p_visitor: VISITOR });
   });
 
-  it("passes the Daily Challenge, the front page, the boards and submissions on", async () => {
-    await post({ action: "daily", visitor: VISITOR });
-    expect(rpc).toHaveBeenLastCalledWith("challenge_daily_start", { p_visitor: VISITOR, p_ip: "1.2.3.4" });
-
+  it("passes the front page, the boards and submissions on", async () => {
     await post({ action: "overview", visitor: VISITOR });
     expect(rpc).toHaveBeenLastCalledWith("challenge_overview", { p_visitor: VISITOR });
 
     await post({ action: "board", visitor: VISITOR, board: "weekly" });
     expect(rpc).toHaveBeenLastCalledWith("challenge_leaderboard", { p_board: "weekly", p_visitor: VISITOR, p_limit: 50 });
-    await post({ action: "board", visitor: VISITOR, board: "daily", limit: 5 });
-    expect(rpc).toHaveBeenLastCalledWith("challenge_leaderboard", { p_board: "daily", p_visitor: VISITOR, p_limit: 5 });
+    await post({ action: "board", visitor: VISITOR, board: "alltime", limit: 5 });
+    expect(rpc).toHaveBeenLastCalledWith("challenge_leaderboard", { p_board: "alltime", p_visitor: VISITOR, p_limit: 5 });
+
+    // The Daily Challenge is gone.
+    rpc.mockClear();
+    expect((await post({ action: "daily", visitor: VISITOR })).status).toBe(400);
+    expect((await post({ action: "board", visitor: VISITOR, board: "daily" })).status).toBe(400);
+    expect(rpc).not.toHaveBeenCalled();
 
     await post({ action: "submit", visitor: VISITOR, session: SESSION, name: " Arbën " });
     expect(rpc).toHaveBeenLastCalledWith("challenge_submit", { p_session: SESSION, p_visitor: VISITOR, p_name: " Arbën " });

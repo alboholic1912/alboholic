@@ -98,14 +98,9 @@ export interface QuestionRow {
   updated_at: string;
 }
 
-export type ChallengeMode = "standard" | "daily";
-
 /** A row of challenge_sessions: one quiz played by one visitor. */
 export interface SessionRow {
   id: string;
-  mode: ChallengeMode;
-  /** The Daily Challenge's date (YYYY-MM-DD); null for an ordinary quiz. */
-  day: string | null;
   visitor_id: string;
   ip_hash: string | null;
   status: "active" | "finished";

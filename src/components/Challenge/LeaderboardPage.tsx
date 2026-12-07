@@ -18,15 +18,12 @@ export default function LeaderboardPage({ initialBoard }: { initialBoard: Board 
           </span>
           <h1 className={styles.title}>Leaderboard</h1>
           <p className={styles.lead}>
-            Who knows Albanian history best: today&rsquo;s Daily Challenge, this week and all time.
+            Who knows Albanian history best, this week and all time.
           </p>
           <div className={styles.links}>
-            <Link href="/challenge#daily" className={styles.primary}>
-              Play today&rsquo;s challenge
-              <ArrowIcon size={16} />
-            </Link>
-            <Link href="/challenge" className={styles.secondary}>
+            <Link href="/challenge" className={styles.primary}>
               Take a quiz
+              <ArrowIcon size={16} />
             </Link>
           </div>
         </div>
@@ -37,8 +34,7 @@ export default function LeaderboardPage({ initialBoard }: { initialBoard: Board 
           <Leaderboard initialBoard={initialBoard} limit={50} />
           <ul className={styles.notes}>
             <li>Each player appears once, with their best result. Equal scores go to the faster time.</li>
-            <li>Today&rsquo;s board counts the Daily Challenge only; the others count every quiz put on the board.</li>
-            <li>Days and weeks follow Albanian time. A new week begins on Monday.</li>
+            <li>Weeks follow Albanian time. A new week begins on Monday.</li>
           </ul>
         </div>
       </section>

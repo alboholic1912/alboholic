@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { asPublic, dailyStart, db, leaderboard, openChallengeDb, playThrough, results, sessionOf, start, submit, uuid } from "./harness";
+import { asPublic, db, leaderboard, openChallengeDb, playThrough, results, sessionOf, start, submit, uuid } from "./harness";
 
 /**
  * What the Studio relies on in supabase/challenge.sql: taking a result off the leaderboards, and
@@ -31,14 +31,14 @@ const remove = (session: string) =>
 describe("taking a result off the leaderboards", () => {
   it("drops it from every board and frees the name", async () => {
     const visitor = uuid();
-    const session = sessionOf(await dailyStart(visitor));
+    const session = sessionOf(await start(visitor));
     await playThrough(session, visitor, 8);
     expect(await submit(session, visitor, "Rude Name")).toMatchObject({ submitted: true });
-    expect((await leaderboard("daily")).entries.map((e) => e.name)).toContain("Rude Name");
+    expect((await leaderboard("weekly")).entries.map((e) => e.name)).toContain("Rude Name");
 
     await remove(session);
 
-    for (const board of ["daily", "weekly", "alltime"]) {
+    for (const board of ["weekly", "alltime"]) {
       expect((await leaderboard(board)).entries.map((e) => e.name)).not.toContain("Rude Name");
     }
     const other = uuid();

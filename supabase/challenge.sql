@@ -14,9 +14,6 @@
 --   * challenge_sessions is one quiz played by one visitor; challenge_session_questions holds its
 --     ten questions, the order the answers were shown in and what the visitor picked. Scores are
 --     worked out in the database, never taken from the browser.
---   * challenge_daily / challenge_daily_questions fix each day's ten questions the first time
---     anyone opens the Daily Challenge, so everyone that day gets the same set in the same order.
---     Days follow Albanian time: a new challenge begins at midnight in Tirana.
 --   * A finished quiz goes on the leaderboards only when its visitor gives it a name. The boards
 --     are read from challenge_sessions; nothing a browser says about its score is believed.
 --   * Visitors have no accounts. visitor_id is a random code their browser keeps: it is not a
@@ -171,38 +168,12 @@ create trigger challenge_questions_touch
   for each row execute function public.challenge_touch_updated_at();
 
 -- ---------------------------------------------------------------------------
--- Daily Challenge
--- ---------------------------------------------------------------------------
-
--- One row per day (Albanian time), made the first time anyone opens that day's challenge.
-create table if not exists public.challenge_daily (
-  day date primary key,
-  created_at timestamptz not null default now()
-);
-
--- That day's ten questions, in the order everyone sees them. A question that has been used
--- can't be deleted, only made inactive, so past days and results stay intact.
-create table if not exists public.challenge_daily_questions (
-  day date not null references public.challenge_daily (day) on delete cascade,
-  position smallint not null check (position between 1 and 10),
-  question_id uuid not null references public.challenge_questions (id),
-  primary key (day, position),
-  unique (day, question_id)
-);
-
-create index if not exists challenge_daily_questions_question_idx
-  on public.challenge_daily_questions (question_id);
-
--- ---------------------------------------------------------------------------
 -- Quizzes played
 -- ---------------------------------------------------------------------------
 
 create table if not exists public.challenge_sessions (
   -- Random, so it can't be guessed. Only the visitor's own browser knows it.
   id uuid primary key default gen_random_uuid(),
-  mode text not null,
-  -- The Daily Challenge this quiz belongs to; null for an ordinary quiz.
-  day date references public.challenge_daily (day),
   -- The browser's random code (see the top of this file).
   visitor_id uuid not null,
   -- The visitor's address, scrambled with the day's secret (as in supabase/analytics.sql), only
@@ -235,8 +206,22 @@ alter table public.challenge_sessions
 alter table public.challenge_sessions
   add column if not exists removed_at timestamptz;
 
+-- The Daily Challenge was removed: its functions, its columns on quizzes and its tables go.
+drop function if exists public.challenge_daily_start(uuid, text);
+drop function if exists public.challenge_daily_ensure(date);
+drop function if exists public.challenge_daily_pick(date);
+drop function if exists public.challenge_next_day();
+drop function if exists public.challenge_today();
+drop index if exists public.challenge_sessions_daily_visitor;
+drop index if exists public.challenge_sessions_daily_board_idx;
 alter table public.challenge_sessions
   drop constraint if exists challenge_sessions_mode_check,
+  drop column if exists day,
+  drop column if exists mode;
+drop table if exists public.challenge_daily_questions;
+drop table if exists public.challenge_daily;
+
+alter table public.challenge_sessions
   drop constraint if exists challenge_sessions_status_check,
   drop constraint if exists challenge_sessions_counts_check,
   drop constraint if exists challenge_sessions_finished_check,
@@ -244,9 +229,6 @@ alter table public.challenge_sessions
   drop constraint if exists challenge_sessions_name_check;
 
 alter table public.challenge_sessions
-  add constraint challenge_sessions_mode_check check (
-    (mode = 'standard' and day is null) or (mode = 'daily' and day is not null)
-  ),
   add constraint challenge_sessions_status_check check (status in ('active', 'finished')),
   add constraint challenge_sessions_counts_check check (
     score >= 0
@@ -271,10 +253,6 @@ alter table public.challenge_sessions
     )
   );
 
--- One Daily Challenge per visitor per day.
-create unique index if not exists challenge_sessions_daily_visitor
-  on public.challenge_sessions (day, visitor_id) where mode = 'daily';
-
 -- The visitor's recent quizzes, so a new quiz avoids questions they have just seen.
 create index if not exists challenge_sessions_visitor_idx
   on public.challenge_sessions (visitor_id, started_at desc);
@@ -284,12 +262,9 @@ create index if not exists challenge_sessions_started_idx on public.challenge_se
 create index if not exists challenge_sessions_ip_idx
   on public.challenge_sessions (ip_hash, started_at) where ip_hash is not null;
 
--- Leaderboards: results put on the board, newest first, and each day's Daily Challenge.
+-- Leaderboards: results put on the board, newest first.
 create index if not exists challenge_sessions_board_idx
   on public.challenge_sessions (finished_at desc) where submitted_at is not null;
-
-create index if not exists challenge_sessions_daily_board_idx
-  on public.challenge_sessions (day, score desc) where mode = 'daily' and submitted_at is not null;
 
 -- Who already uses a name.
 create index if not exists challenge_sessions_name_idx
@@ -344,8 +319,6 @@ create index if not exists challenge_session_questions_question_idx
 -- ---------------------------------------------------------------------------
 
 alter table public.challenge_questions enable row level security;
-alter table public.challenge_daily enable row level security;
-alter table public.challenge_daily_questions enable row level security;
 alter table public.challenge_sessions enable row level security;
 alter table public.challenge_session_questions enable row level security;
 
@@ -353,14 +326,6 @@ alter table public.challenge_session_questions enable row level security;
 drop policy if exists "Admin manage challenge questions" on public.challenge_questions;
 create policy "Admin manage challenge questions" on public.challenge_questions
   for all using ((select public.is_admin())) with check ((select public.is_admin()));
-
-drop policy if exists "Admin read challenge daily" on public.challenge_daily;
-create policy "Admin read challenge daily" on public.challenge_daily
-  for select using ((select public.is_admin()));
-
-drop policy if exists "Admin read challenge daily questions" on public.challenge_daily_questions;
-create policy "Admin read challenge daily questions" on public.challenge_daily_questions
-  for select using ((select public.is_admin()));
 
 -- Admins can read quizzes for the numbers, and remove a result or an offensive name.
 drop policy if exists "Admin read challenge sessions" on public.challenge_sessions;
@@ -384,8 +349,8 @@ create policy "Admin read challenge session questions" on public.challenge_sessi
 -- ---------------------------------------------------------------------------
 -- The site's /api/challenge route calls the public functions at the end of this section and the
 -- next with the public key: challenge_start, challenge_question, challenge_answer,
--- challenge_results and challenge_explore here; challenge_daily_start, challenge_submit,
--- challenge_leaderboard and challenge_overview below. Everything that matters is decided in the
+-- challenge_results and challenge_explore here; challenge_submit, challenge_leaderboard and
+-- challenge_overview below. Everything that matters is decided in the
 -- database, never in the browser: which
 -- questions, the order of the answers, whether an answer is right, whether it came in time and
 -- how many points it earns. A visitor needs both the quiz's random id and their own random code
@@ -476,26 +441,6 @@ begin
 
   return left(encode(extensions.digest(v_salt || '|challenge|' || btrim(p_ip), 'sha256'), 'hex'), 20);
 end;
-$$;
-
--- Today in Albania: the Daily Challenge's day. A new day begins at midnight in Tirana.
-create or replace function public.challenge_today()
-returns date
-language sql
-stable
-set search_path = ''
-as $$
-  select (now() at time zone 'Europe/Tirane')::date;
-$$;
-
--- When the next Daily Challenge begins: the coming midnight in Tirana.
-create or replace function public.challenge_next_day()
-returns timestamptz
-language sql
-stable
-set search_path = ''
-as $$
-  select (public.challenge_today() + 1)::timestamp at time zone 'Europe/Tirane';
 $$;
 
 -- When this week began (the weekly leaderboard's start): Monday at midnight in Tirana.
@@ -602,8 +547,7 @@ $$;
 --   2. a subject not already in the quiz, so there is one question about Skanderbeg, not five;
 --   3. no more than two questions from one period, three at the very most;
 --   4. a question not in p_seen, or else the one seen longest ago (p_seen lists questions to
---      avoid, longest ago first: what the browser has just been given, or recent Daily
---      Challenges);
+--      avoid, longest ago first: what the browser has just been given);
 --   5. a page not already used;
 --   6. chance.
 -- Fewer than ten questions come back only if the whole bank has fewer than ten to give.
@@ -672,9 +616,7 @@ begin
 end;
 $$;
 
--- An ordinary quiz for one browser. It avoids what the browser was given in its last 30 quizzes
--- and, after those, today's Daily Challenge, so ordinary quizzes don't give away the day's
--- answers while the bank has other questions to ask.
+-- A quiz for one browser. It avoids what the browser was given in its last 30 quizzes.
 create or replace function public.challenge_pick(p_visitor uuid)
 returns uuid[]
 language plpgsql
@@ -701,62 +643,7 @@ begin
     ) seen;
   end if;
 
-  -- Last in the list: treated as the most recently seen of all.
-  v_seen := v_seen || coalesce((
-    select array_agg(dq.question_id order by dq.position)
-    from public.challenge_daily_questions dq
-    where dq.day = public.challenge_today()
-  ), '{}');
-
   return public.challenge_choose(v_seen);
-end;
-$$;
-
--- A day's Daily Challenge: the same rules, avoiding the questions of the last 90 days'
--- challenges, those used longest ago first.
-create or replace function public.challenge_daily_pick(p_day date)
-returns uuid[]
-language sql
-volatile
-set search_path = ''
-as $$
-  select public.challenge_choose(coalesce((
-    select array_agg(used.question_id order by used.last_day)
-    from (
-      select dq.question_id, max(dq.day) as last_day
-      from public.challenge_daily_questions dq
-      where dq.day < p_day and dq.day >= p_day - 90
-      group by dq.question_id
-    ) used
-  ), '{}'));
-$$;
-
--- Makes sure the day's Daily Challenge exists, choosing its questions the first time anyone
--- opens it, and returns how many questions it has. Whoever comes first chooses; anyone arriving
--- at the same moment waits for that choice and then uses it. A day left empty because the bank
--- was empty is filled the next time someone opens it.
-create or replace function public.challenge_daily_ensure(p_day date)
-returns integer
-language plpgsql
-volatile
-set search_path = ''
-as $$
-declare
-  v_questions uuid[];
-begin
-  if not exists (select 1 from public.challenge_daily_questions where day = p_day) then
-    insert into public.challenge_daily (day) values (p_day) on conflict (day) do nothing;
-    perform 1 from public.challenge_daily where day = p_day for update;
-
-    if not exists (select 1 from public.challenge_daily_questions where day = p_day) then
-      v_questions := public.challenge_daily_pick(p_day);
-      insert into public.challenge_daily_questions (day, position, question_id)
-      select p_day, chosen.position, chosen.question_id
-      from unnest(v_questions) with ordinality as chosen (question_id, position);
-    end if;
-  end if;
-
-  return (select count(*)::integer from public.challenge_daily_questions where day = p_day);
 end;
 $$;
 
@@ -783,8 +670,6 @@ begin
 
   v_summary := jsonb_build_object(
     'session', v_s.id,
-    'mode', v_s.mode,
-    'day', v_s.day,
     'total', v_s.question_count,
     'answered', v_s.answered_count,
     'score', v_s.score,
@@ -836,8 +721,6 @@ set search_path = ''
 as $$
   select jsonb_build_object(
     'session', s.id,
-    'mode', s.mode,
-    'day', s.day,
     'total', s.question_count,
     'answered', s.answered_count,
     'score', s.score,
@@ -891,8 +774,8 @@ begin
     return jsonb_build_object('error', 'no_questions');
   end if;
 
-  insert into public.challenge_sessions (mode, visitor_id, ip_hash, question_count)
-  values ('standard', p_visitor, v_ip_hash, cardinality(v_questions))
+  insert into public.challenge_sessions (visitor_id, ip_hash, question_count)
+  values (p_visitor, v_ip_hash, cardinality(v_questions))
   returning id into v_session;
 
   foreach v_question in array v_questions loop
@@ -1045,8 +928,6 @@ begin
 
   return jsonb_build_object(
     'session', v_s.id,
-    'mode', v_s.mode,
-    'day', v_s.day,
     'total', v_s.question_count,
     'answered', v_s.answered_count,
     'score', v_s.score,
@@ -1061,7 +942,6 @@ begin
     'can_submit', v_s.submitted_at is null and v_s.removed_at is null
       and v_s.finished_at > now() - interval '1 day',
     'placement', public.challenge_placement(v_s.id),
-    'next_day', public.challenge_next_day(),
     -- The most this quiz could have scored: every answer right, at once.
     'max_score', (
       select sum(public.challenge_points(q.difficulty, 0))::integer
@@ -1131,75 +1011,13 @@ as $$
 $$;
 
 -- ---------------------------------------------------------------------------
--- Daily Challenge and leaderboards
+-- Leaderboards
 -- ---------------------------------------------------------------------------
--- The Daily Challenge is an ordinary quiz on the day's fixed questions: everyone gets the same
--- ten in the same order (each visitor's answer buttons are still shuffled), and each browser
--- plays it once.
---
 -- Leaderboards (keep in step with src/lib/challenge/quiz.ts):
---   * daily: today's Daily Challenge, the one quiz everybody can compare;
 --   * weekly: every result finished since Monday, Albanian time;
 --   * alltime: every result.
 -- A result is on a board only once its visitor has given it a name. Each browser appears once
 -- per board, with its best result there. Ranked by score, then by time taken.
-
--- Starts today's Daily Challenge for the visitor, or picks up the one they began: their
--- challenge in progress, or {"state": "finished"} if they have played it.
-create or replace function public.challenge_daily_start(p_visitor uuid, p_ip text default null)
-returns jsonb
-language plpgsql
-volatile
-security definer
-set search_path = ''
-as $$
-declare
-  v_day constant date := public.challenge_today();
-  v_session uuid;
-  v_ip_hash text;
-  v_count integer;
-begin
-  if p_visitor is null then
-    return jsonb_build_object('error', 'bad_request');
-  end if;
-
-  select id into v_session
-  from public.challenge_sessions
-  where mode = 'daily' and day = v_day and visitor_id = p_visitor;
-  if found then
-    return public.challenge_serve(v_session);
-  end if;
-
-  v_ip_hash := public.challenge_ip_hash(p_ip);
-  if public.challenge_rate_limited(p_visitor, v_ip_hash) then
-    return jsonb_build_object('error', 'rate_limited');
-  end if;
-
-  v_count := public.challenge_daily_ensure(v_day);
-  if v_count = 0 then
-    return jsonb_build_object('error', 'no_questions');
-  end if;
-
-  begin
-    insert into public.challenge_sessions (mode, day, visitor_id, ip_hash, question_count)
-    values ('daily', v_day, p_visitor, v_ip_hash, v_count)
-    returning id into v_session;
-  exception when unique_violation then
-    -- The same browser pressed twice: both get the one challenge.
-    select id into v_session
-    from public.challenge_sessions
-    where mode = 'daily' and day = v_day and visitor_id = p_visitor;
-    return public.challenge_serve(v_session);
-  end;
-
-  insert into public.challenge_session_questions (session_id, position, question_id, option_order)
-  select v_session, dq.position, dq.question_id, public.challenge_shuffle()
-  from public.challenge_daily_questions dq
-  where dq.day = v_day;
-
-  return public.challenge_serve(v_session);
-end;
-$$;
 
 -- A leaderboard name tidied (spaces collapsed and trimmed), or null if it isn't allowed: it must
 -- be 2 to 20 characters of Latin letters (accents such as ë and ç included), digits, spaces and
@@ -1279,7 +1097,6 @@ as $$
     from public.challenge_sessions s
     where s.submitted_at is not null
       and case p_board
-        when 'daily' then s.mode = 'daily' and s.day = public.challenge_today()
         when 'weekly' then s.finished_at >= public.challenge_week_start()
         when 'alltime' then true
         else false
@@ -1297,9 +1114,6 @@ stable
 set search_path = ''
 as $$
   select jsonb_build_object(
-    'daily', case when s.mode = 'daily' and s.day = public.challenge_today() then (
-      select r.rank from public.challenge_board_rows('daily') r where r.visitor_id = s.visitor_id
-    ) end,
     'weekly', case when s.finished_at >= public.challenge_week_start() then (
       select r.rank from public.challenge_board_rows('weekly') r where r.visitor_id = s.visitor_id
     ) end,
@@ -1313,7 +1127,7 @@ $$;
 
 -- Puts a finished quiz on the leaderboard under p_name, once: sending it again changes nothing.
 -- The score is the database's own. A name another browser already uses on the board can't be
--- taken, and one network can put at most 10 Daily Challenge results on the board a day.
+-- taken, and one network can put at most 30 results on the board a day.
 create or replace function public.challenge_submit(p_session uuid, p_visitor uuid, p_name text)
 returns jsonb
 language plpgsql
@@ -1363,10 +1177,10 @@ begin
       return jsonb_build_object('error', 'name_taken');
     end if;
 
-    if v_s.mode = 'daily' and v_s.ip_hash is not null and (
+    if v_s.ip_hash is not null and (
       select count(*) from public.challenge_sessions
-      where mode = 'daily' and day = v_s.day and ip_hash = v_s.ip_hash and submitted_at is not null
-    ) >= 10 then
+      where ip_hash = v_s.ip_hash and submitted_at > now() - interval '1 day'
+    ) >= 30 then
       return jsonb_build_object('error', 'rate_limited');
     end if;
 
@@ -1385,7 +1199,7 @@ begin
 end;
 $$;
 
--- A leaderboard ('daily', 'weekly' or 'alltime'): its top p_limit (at most 100), how many are on
+-- A leaderboard ('weekly' or 'alltime'): its top p_limit (at most 100), how many are on
 -- it, and where the visitor stands if they are. No browser codes or quiz ids are included.
 create or replace function public.challenge_leaderboard(
   p_board text,
@@ -1401,7 +1215,7 @@ as $$
 declare
   v_limit constant integer := least(greatest(coalesce(p_limit, 50), 1), 100);
 begin
-  if p_board is null or p_board not in ('daily', 'weekly', 'alltime') then
+  if p_board is null or p_board not in ('weekly', 'alltime') then
     return jsonb_build_object('error', 'bad_request');
   end if;
 
@@ -1411,7 +1225,6 @@ begin
     )
     select jsonb_build_object(
       'board', p_board,
-      'day', case when p_board = 'daily' then public.challenge_today() end,
       'since', case when p_board = 'weekly' then public.challenge_week_start() end,
       'players', (select count(*) from board),
       'entries', coalesce((
@@ -1449,46 +1262,17 @@ begin
 end;
 $$;
 
--- What the Challenge's front page needs: today's Daily Challenge (when the next one begins, how
--- many have finished it, and the visitor's own attempt) and how many quizzes have been played.
+-- What the Challenge's front page needs: how many quizzes have been played.
 create or replace function public.challenge_overview(p_visitor uuid default null)
 returns jsonb
-language plpgsql
+language sql
 stable
 security definer
 set search_path = ''
 as $$
-declare
-  v_day constant date := public.challenge_today();
-begin
-  return jsonb_build_object(
-    'daily', jsonb_build_object(
-      'day', v_day,
-      'next_day', public.challenge_next_day(),
-      'total', (
-        select nullif(count(*), 0) from public.challenge_daily_questions where day = v_day
-      ),
-      'players', (
-        select count(*) from public.challenge_sessions
-        where mode = 'daily' and day = v_day and status = 'finished'
-      ),
-      'mine', (
-        select jsonb_build_object(
-          'session', s.id,
-          'status', case when s.status = 'finished' then 'finished' else 'playing' end,
-          'answered', s.answered_count,
-          'total', s.question_count,
-          'score', s.score,
-          'correct_count', s.correct_count,
-          'submitted', s.submitted_at is not null
-        )
-        from public.challenge_sessions s
-        where s.mode = 'daily' and s.day = v_day and s.visitor_id = p_visitor
-      )
-    ),
+  select jsonb_build_object(
     'quizzes_played', (select count(*) from public.challenge_sessions where status = 'finished')
   );
-end;
 $$;
 
 -- ---------------------------------------------------------------------------
@@ -1568,12 +1352,8 @@ revoke all on function public.challenge_choose(uuid[]) from public, anon, authen
 revoke all on function public.challenge_pick(uuid) from public, anon, authenticated;
 revoke all on function public.challenge_serve(uuid) from public, anon, authenticated;
 revoke all on function public.challenge_reveal(uuid, integer) from public, anon, authenticated;
-revoke all on function public.challenge_today() from public, anon, authenticated;
-revoke all on function public.challenge_next_day() from public, anon, authenticated;
 revoke all on function public.challenge_week_start() from public, anon, authenticated;
 revoke all on function public.challenge_rate_limited(uuid, text) from public, anon, authenticated;
-revoke all on function public.challenge_daily_pick(date) from public, anon, authenticated;
-revoke all on function public.challenge_daily_ensure(date) from public, anon, authenticated;
 revoke all on function public.challenge_clean_name(text) from public, anon, authenticated;
 revoke all on function public.challenge_name_key(text) from public, anon, authenticated;
 revoke all on function public.challenge_name_reserved(text) from public, anon, authenticated;
@@ -1595,9 +1375,6 @@ grant execute on function public.challenge_results(uuid, uuid) to anon, authenti
 
 revoke all on function public.challenge_explore(uuid, uuid, integer) from public;
 grant execute on function public.challenge_explore(uuid, uuid, integer) to anon, authenticated;
-
-revoke all on function public.challenge_daily_start(uuid, text) from public;
-grant execute on function public.challenge_daily_start(uuid, text) to anon, authenticated;
 
 revoke all on function public.challenge_submit(uuid, uuid, text) from public;
 grant execute on function public.challenge_submit(uuid, uuid, text) to anon, authenticated;
