@@ -1,0 +1,115 @@
+{
+  "topic": "southern-arberia-despots",
+  "period": "medieval",
+  "source": "story:the-despots-of-southern-arberia-how-gjin-bua-shpata-and-gjon-zenebishi-challenge",
+  "questions": [
+    {
+      "fact": "despots:ioannina-struggle",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "Which city did the Arbëror nobles Gjin Bua Shpata and Gjon Zenebishi fight for decades to liberate?",
+      "answers": ["Ioannina", "Thessaloniki", "Corfu", "Berat"],
+      "explanation": "After 1380 the battles for Ioannina between the Arbëror nobles and its occupying rulers grew ever more fierce. The city the Arbërors had fought for finally fell to the Ottomans in 1430.",
+      "evidence": "the Arbërors wanted to liberate Ioannina"
+    },
+    {
+      "fact": "despots:title-despot",
+      "category": "politics",
+      "difficulty": "easy",
+      "q": "Which title did Gjin Bua Shpata and Gjon Zenebishi hold, a rank equal to the kings of Western Europe?",
+      "answers": ["Despot", "Doge", "Ban", "Voivode"],
+      "explanation": "Their 1378 victory made the West understand that these were not local chieftains but princes with the title of Despot, equal in rank to Western kings.",
+      "evidence": "princes appointed with the title of Despot—a rank equivalent in value to the kings of Western Europe"
+    },
+    {
+      "fact": "despots:esau-marries-irena",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "In 1395, which ruler of Ioannina married Irena, the daughter of his enemy Gjin Bua Shpata?",
+      "answers": ["Esau de' Buondelmonti", "Thoma Preljubović", "Carlo Tocco", "Nikephoros II"],
+      "explanation": "When war alone did not serve him, Esau de' Buondelmonti married Irena, Gjin Bua Shpata's daughter, in 1395. The marriage did not stop the Arbërors' fight for Ioannina.",
+      "evidence": "In 1395, after his first wife died, he bound himself to Irena, the daughter of his enemy Gjin Bua Shpata"
+    },
+    {
+      "fact": "despots:ioannina-fell-1430",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "In which year did Ioannina, the city the Arbëror despots fought for, fall to the Ottomans?",
+      "answers": ["1430", "1385", "1400", "1453"],
+      "explanation": "After the last of the southern Arbëror princes died, their territories fell under Ottoman occupation, and in 1430 Ioannina fell too.",
+      "evidence": "In 1430, even Ioannina, the city for which they had fought for whole decades, fell"
+    },
+    {
+      "fact": "despots:heredia-hospitallers",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "In 1378 the Arbëror despots routed and captured Juan Fernández de Heredia, grand master of which order?",
+      "answers": ["The Hospitallers of Rhodes", "The Knights Templar", "The Teutonic Knights", "The Order of Santiago"],
+      "explanation": "Heredia, the Aragonese grand master of the Hospitallers of Rhodes, was backed by Venice and the papacy and sought all of Epirus. Gjin Bua Shpata and Gjon Zenebishi routed and captured him.",
+      "evidence": "Juan Fernández de Heredia, the Aragonese grand master of the order of the Hospitallers of Rhodes"
+    },
+    {
+      "fact": "despots:preljubovic-killed-guards",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "According to the Chronicle of Ioannina, how did the city's ruler Thoma Preljubović die in 1384?",
+      "answers": ["He was killed by his own guards", "He fell fighting Gjin Bua Shpata", "He died of the plague", "He was executed by the Ottomans"],
+      "explanation": "The Chronicle of Ioannina says Preljubović was killed by his own guards one morning in 1384, though some suspected his wife and the Arbërors of having a hand in it.",
+      "evidence": "he was killed by his own guards one morning in 1384"
+    },
+    {
+      "fact": "despots:bua-coat-of-arms",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which family's coat of arms showed a golden lion on red, holding a globe in one hand and a sword in the other?",
+      "answers": ["The Bua family", "The Zenebishi family", "The Kastrioti family", "The Dukagjini family"],
+      "explanation": "The Bua arms showed a crowned golden lion on red, with a globe for church power and a sword for force. The Zenebishi bore a crowned one-headed eagle.",
+      "evidence": "The Bua family displayed a golden lion in a field of red, holding a globe in one hand"
+    },
+    {
+      "fact": "despots:tocco-crushed-1402",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which Italian lord, from a family descended from the Angevins of Naples, was crushed by Zguro Bua Shpata in 1402?",
+      "answers": ["Carlo Tocco", "Esau de' Buondelmonti", "Thoma Preljubović", "Juan Fernández de Heredia"],
+      "explanation": "Carlo Tocco occupied Shpata lands through betrayals and surprise attacks, but in 1402 Zguro Bua Shpata crushed him at a fortress in Acarnania, and the Shpatas retook their fortresses.",
+      "evidence": "in 1402 he confronted the brother Zguro Bua Shpata at a fortress in Acarnania and was crushed"
+    },
+    {
+      "fact": "despots:zenebishi-to-corfu",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "Where did Gjon Zenebishi go in 1417, when he could no longer hold Gjirokastër against the Ottomans?",
+      "answers": ["Corfu", "Venice", "Naples", "Ragusa"],
+      "explanation": "Besieged at Gjirokastër in 1417, Gjon Zenebishi left for Venetian-ruled Corfu with his wealth. In 1418 he and his children were granted Venetian citizenship, and he died that year.",
+      "evidence": "He departed toward Corfu, where the Venetians governed"
+    },
+    {
+      "fact": "despots:esau-captured-dhiver",
+      "category": "place",
+      "difficulty": "master",
+      "q": "Around 1400, near which place did Gjon Zenebishi rout and capture Esau de' Buondelmonti?",
+      "answers": ["Dhivër, near today's Sarandë", "Gjirokastër", "Arta", "Vlorë"],
+      "explanation": "Esau marched out of Ioannina against Gjon Zenebishi near Dhivër, not far from today's Sarandë, and was routed and captured. Only his father-in-law Gjin Bua Shpata's intervention saved him.",
+      "evidence": "near Dhivër not far from today's Sarandë"
+    },
+    {
+      "fact": "despots:mercurio-bua",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which famous fighter on Europe's battlefields was a successor of Gjin Bua Shpata's line?",
+      "answers": ["Mercurio Bua", "Giorgio Basta", "Lekë Dukagjini", "Moisi Golemi"],
+      "explanation": "The Shpata family shone across Europe for centuries. Gjin Bua Shpata's successors became well-known fighters on European battlefields, including the famous Mercurio Bua.",
+      "evidence": "including the famous Mercurio Bua"
+    },
+    {
+      "fact": "despots:nikephoros-1358",
+      "category": "military",
+      "difficulty": "master",
+      "q": "In 1358 the Arbërors defeated the army of which ruler, who was killed in the battle?",
+      "answers": ["Nikephoros II", "Stefan Dušan", "John V Palaiologos", "Murad I"],
+      "explanation": "In 1358 the Arbërors defeated the army of Nikephoros II, who died in battle. Long confrontations with Thoma Preljubović followed.",
+      "evidence": "In 1358, they had defeated the army of Nikephoros II, who was killed in battle"
+    }
+  ]
+}

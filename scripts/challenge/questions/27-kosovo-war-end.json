@@ -1,0 +1,45 @@
+{
+  "topic": "nato-1999",
+  "period": "kosovo",
+  "source": "story:adem-jashari-from-a-vow-at-the-graves-to-the-siege-of-prekaz",
+  "questions": [
+    {
+      "fact": "kosovo:independence-2008",
+      "category": "date",
+      "difficulty": "easy",
+      "q": "In which year did Kosovo declare independence?",
+      "answers": ["2008", "1999", "2006", "2012"],
+      "explanation": "Kosovo declared independence on 17 February 2008, nearly nine years after NATO's air campaign forced Serbia to withdraw.",
+      "evidence": "Kosovo declared independence on February 17, 2008",
+      "topic": "kosovo-independence",
+      "period": "modern"
+    },
+    {
+      "fact": "nato:airstrikes-began",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "On which date did NATO begin its airstrikes against Serbia over Kosovo?",
+      "answers": ["24 March 1999", "9 April 1999", "10 June 1999", "5 March 1998"],
+      "explanation": "After more massacres and the failed Rambouillet talks, NATO airstrikes began on 24 March 1999 and lasted 78 days, until Serbia withdrew.",
+      "evidence": "78 days of NATO airstrikes beginning on March 24, 1999"
+    },
+    {
+      "fact": "nato:78-days",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "How many days did the 1999 NATO air campaign last before Serbia withdrew from Kosovo?",
+      "answers": ["78", "11", "36", "150"],
+      "explanation": "NATO's air campaign lasted 78 days, from 24 March 1999, before Serbia withdrew from Kosovo.",
+      "evidence": "78 days of NATO airstrikes"
+    },
+    {
+      "fact": "nato:rambouillet-failed",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "Which failed peace talks came just before NATO's airstrikes in 1999?",
+      "answers": ["The Rambouillet talks", "The Dayton talks", "The Kumanovo talks", "The Brussels dialogue"],
+      "explanation": "After more massacres and the failed Rambouillet talks, NATO began 78 days of airstrikes on 24 March 1999.",
+      "evidence": "the failed Rambouillet talks"
+    }
+  ]
+}

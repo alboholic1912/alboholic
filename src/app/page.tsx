@@ -1,4 +1,5 @@
 import BattlesSection from "@/components/BattlesSection/BattlesSection";
+import ChallengeTeaser from "@/components/ChallengeTeaser/ChallengeTeaser";
 import Hero from "@/components/Hero/Hero";
 import JoinStrip from "@/components/JoinStrip/JoinStrip";
 import LatestStories from "@/components/LatestStories/LatestStories";
@@ -13,6 +14,7 @@ export default function Home() {
       <LatestStories />
       <PeopleSection />
       <BattlesSection />
+      <ChallengeTeaser />
       <JoinStrip />
     </>
   );

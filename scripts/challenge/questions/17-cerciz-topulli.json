@@ -1,0 +1,137 @@
+{
+  "topic": "cerciz-topulli",
+  "period": "independence",
+  "source": "story:cerciz-topulli-from-mountain-fighter-to-national-legend",
+  "questions": [
+    {
+      "fact": "topulli:born-gjirokaster",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "In which city was Çerçiz Topulli born, where his family's great stone house still stands?",
+      "answers": ["Gjirokastër", "Korçë", "Berat", "Vlorë"],
+      "explanation": "Çerçiz Topulli was born into the prominent Topulli family of Gjirokastër. The family's great stone house still stands there, silent and proud.",
+      "evidence": "Çerçiz Topulli was born into the prominent Topulli family of Gjirokastër"
+    },
+    {
+      "fact": "topulli:mashkullore-battle",
+      "category": "military",
+      "difficulty": "easy",
+      "q": "For which legendary battle of 18 March 1908 is Çerçiz Topulli best remembered?",
+      "answers": ["Mashkullorë", "Deçiq", "Torvioll", "Slivova"],
+      "explanation": "On 18 March 1908 Ottoman troops surrounded Çerçiz's band in the village of Mashkullorë. A handful of fighters held them off for hours and escaped.",
+      "evidence": "On March 18, Ottoman troops surrounded the band in the village of Mashkullorë"
+    },
+    {
+      "fact": "topulli:sons-of-skanderbeg",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "What did Çerçiz Topulli declare to his men while surrounded at Mashkullorë?",
+      "answers": ["\"We are the sons of Skanderbeg, and we will not surrender\"", "\"Albania will be free or we will die\"", "\"Better a free grave than a slave's life\"", "\"Besa is stronger than bullets\""],
+      "explanation": "Mihal Grameno saw Çerçiz moving like a great commander, a rifle in his hand and a six-shooter between his teeth, declaring that they were the sons of Skanderbeg and would not surrender.",
+      "evidence": "We are the sons of Skanderbeg, and we will not surrender"
+    },
+    {
+      "fact": "topulli:brother-bajo-committee",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "With which brother did Çerçiz Topulli found the Committee for the Freedom of Albania in 1905?",
+      "answers": ["Bajo", "Zeman", "Myftar", "Muço"],
+      "explanation": "In 1905 Çerçiz joined his brother Bajo and other patriots in founding the Committee for the Freedom of Albania. In 1906 the brothers organized the first armed bands in Korçë.",
+      "evidence": "Çerçiz joined his brother Bajo and other patriots in founding the Committee for the Freedom of Albania"
+    },
+    {
+      "fact": "topulli:killed-by-montenegrins",
+      "period": "wwi",
+      "category": "event",
+      "difficulty": "medium",
+      "q": "Who executed Çerçiz Topulli near Shkodër in July 1915?",
+      "answers": ["Montenegrin soldiers", "Ottoman gendarmes", "Greek andart bands", "Austro-Hungarian troops"],
+      "explanation": "Arrested by Montenegrin forces in Shkodër, Çerçiz and his companion Muço were sent bound toward Cetinje but never arrived: Montenegrin soldiers executed them near Shkodër.",
+      "evidence": "Montenegrin soldiers executed them near Shkodër"
+    },
+    {
+      "fact": "topulli:mashkullore-five-fighters",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "How many fighters faced dozens of Ottoman soldiers in the Battle of Mashkullorë?",
+      "answers": ["Five", "Fifty", "Twelve", "Two hundred"],
+      "explanation": "Only five fighters, Çerçiz, Mihal Grameno, Zeman, Myftar and Aslan, faced dozens of Ottoman soldiers. The victory was compared to David's triumph over Goliath.",
+      "evidence": "only five fighters—Çerçiz, Mihal Grameno, Zeman, Myftar, and Aslan—faced dozens of Ottoman soldiers"
+    },
+    {
+      "fact": "topulli:mashkullore-darkness-fog",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "How did Çerçiz Topulli's fighters finally escape the encirclement at Mashkullorë?",
+      "answers": ["Under cover of darkness and fog", "By tunnelling out of the barn", "Disguised as Ottoman soldiers", "After a truce was agreed"],
+      "explanation": "After hours of combat, the fighters escaped using darkness and fog, losing only Hajredin Tremishti.",
+      "evidence": "the fighters escaped using darkness and fog, losing only Hajredin Tremishti"
+    },
+    {
+      "fact": "topulli:fled-bulgaria",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "To which country did Çerçiz, Bajo and Zeman Mashkullora flee after the Ottomans arrested their family?",
+      "answers": ["Bulgaria", "Romania", "Italy", "Egypt"],
+      "explanation": "In Bulgaria they strengthened the committee's diaspora branches and raised funds for Albanian publications. Çerçiz also emerged there as a writer and orator.",
+      "evidence": "Çerçiz, Bajo, and their companion Zeman Mashkullora fled to Bulgaria"
+    },
+    {
+      "fact": "topulli:bimbashi-gjirokaster",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "What did Çerçiz Topulli's band do in March 1908, shortly before the siege at Mashkullorë?",
+      "answers": ["Killed the Bimbashi of Gjirokastër", "Freed prisoners from Janina's fortress", "Raised the flag over Korçë", "Captured an Ottoman arms depot at Berat"],
+      "explanation": "In March 1908 the band executed the Bimbashi of Gjirokastër, an Ottoman official responsible for arresting over thirty fighters and patriots. Ottoman troops then surrounded them at Mashkullorë.",
+      "evidence": "Çerçiz and his band executed the Bimbashi of Gjirokastër"
+    },
+    {
+      "fact": "topulli:executed-fushe-shtoit",
+      "period": "wwi",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "Where was Çerçiz Topulli executed in 1915?",
+      "answers": ["On the plain of Shtoj, near Shkodër", "In Cetinje", "In Podgorica", "At the castle of Gjirokastër"],
+      "explanation": "Çerçiz and Muço Qulli were executed by a Montenegrin unit at Fushë e Shtoit near Shkodër. Çerçiz was thirty-five; his remains lay unburied for twenty years.",
+      "evidence": "died at just thirty-five years old on the plain of Shtoj"
+    },
+    {
+      "fact": "topulli:mercy-wounded-greek",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "When his men prepared to kill a wounded Greek soldier, what did Çerçiz Topulli order?",
+      "answers": ["That the man be saved and fed by nearby shepherds", "That he be executed at once", "That he be held for ransom", "That he be sent to Shkodër as a prisoner"],
+      "explanation": "Çerçiz ordered his men to save the soldier, told nearby shepherds to feed him cold milk and threatened them with death if anything happened to him.",
+      "evidence": "Çerçiz ordered them to save the man, instructing nearby shepherds to feed him cold milk"
+    },
+    {
+      "fact": "topulli:konica-condemned",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which Albanian patriot condemned the band's execution of Bishop Foti of Korçë in several articles, seeing armed conflict as futile?",
+      "answers": ["Faik Konica", "Fan Noli", "Mihal Grameno", "Ismail Qemali"],
+      "explanation": "The 1906 execution of Foti, accused over the killing of Papa Kristo Negovani, split the patriots: Fan Noli defended it in Kombi, while Faik Konica condemned it.",
+      "evidence": "Faik Konica condemned it in multiple articles"
+    },
+    {
+      "fact": "topulli:from-the-mountains-of-albania",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "In which newspaper did Çerçiz Topulli publish his 1907 call \"From the Mountains of Albania\"?",
+      "answers": ["Shpresa e Shqipërisë", "Kombi", "Drita", "Liri e Shqipnisë"],
+      "explanation": "In 1907 Çerçiz published 'From the Mountains of Albania' in Shpresa e Shqipërisë, urging complete separation from the Ottoman Empire and a general armed uprising.",
+      "evidence": "published 'From the Mountains of Albania' in the newspaper Shpresa e Shqipërisë",
+      "source": "person:cerciz-topulli"
+    },
+    {
+      "fact": "topulli:remains-found-1936",
+      "category": "date",
+      "difficulty": "master",
+      "q": "In which year were Çerçiz Topulli's remains discovered and identified, after lying unburied for twenty years?",
+      "answers": ["1936", "1915", "1925", "1945"],
+      "explanation": "Çerçiz's remains were discovered and identified in 1936, and a monument to him was raised in Gjirokastër in 1937.",
+      "evidence": "His remains lay unburied for 20 years until discovered and identified in 1936",
+      "source": "person:cerciz-topulli"
+    }
+  ]
+}

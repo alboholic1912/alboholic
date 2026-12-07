@@ -1,0 +1,127 @@
+{
+  "topic": "isa-boletini",
+  "period": "independence",
+  "source": "story:isa-boletini-the-lion-of-boletin",
+  "questions": [
+    {
+      "fact": "boletini:lion-of-boletin",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Which Albanian freedom fighter is known as the Lion of Boletin?",
+      "answers": ["Isa Boletini", "Bajram Curri", "Idriz Seferi", "Hasan Prishtina"],
+      "explanation": "Isa Boletini, the Lion of Boletin, led uprisings in Kosovo and stood at the Assembly of Vlora. Sultans, tsars and kings tried to buy him, and none succeeded.",
+      "evidence": "Isa Boletini: The Lion of Boletin"
+    },
+    {
+      "fact": "boletini:born-near-mitrovica",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "Near which Kosovo town was Isa Boletini born, in the family's tower at Boletin?",
+      "answers": ["Mitrovica", "Prizren", "Peja", "Gjakova"],
+      "explanation": "Isa Boletini was born on 15 January 1864 in the family tower at Boletin, near Mitrovica. Ottoman troops later besieged and burned that tower.",
+      "evidence": "Isa Boletini was born on 15 January 1864 in the family's tower at Boletin, near Mitrovica"
+    },
+    {
+      "fact": "boletini:killed-podgorica-1916",
+      "period": "wwi",
+      "category": "event",
+      "difficulty": "medium",
+      "q": "Where was Isa Boletini killed in an ambush by Montenegrin troops in January 1916?",
+      "answers": ["At the Ribnica bridge in Podgorica", "At his tower in Boletin", "In Shkodra's fortress", "At the Kaçanik gorge"],
+      "explanation": "Lured toward Montenegro in 1916, Isa refused to surrender at the Ribnica bridge in Podgorica and fell rifle in hand on 23 January, with two of his sons and three nephews.",
+      "evidence": "At the Ribnica bridge in Podgorica, Montenegrin troops lay in ambush"
+    },
+    {
+      "fact": "boletini:first-albanian-guard",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "When Ismail Qemali offered Isa Boletini a place in the government in 1912, what did Isa choose instead?",
+      "answers": ["To head the first Albanian guard", "To return home to Boletin", "To serve as envoy in London", "To lead the Albanian police in Shkodra"],
+      "explanation": "Isa declined the government post and chose to head the first Albanian guard. His fighters from Kosovo formed the first core of an army and defended the new government around Vlora.",
+      "evidence": "Isa declined, choosing instead to head the first Albanian guard"
+    },
+    {
+      "fact": "boletini:king-nikola-refused",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which Montenegrin king offered Isa Boletini weapons and money, only to be refused?",
+      "answers": ["King Nikola", "King Peter", "King Alexander", "Prince Danilo"],
+      "explanation": "Montenegro's King Nikola offered weapons and money, but Isa refused: he fought to preserve Albania, not to swap one master for another.",
+      "evidence": "Montenegro's King Nikola offered weapons and money, but Isa refused"
+    },
+    {
+      "fact": "boletini:russian-consul-mitrovica",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "In 1902, which country demanded a consul in Mitrovica to stand for Serbian interests, provoking Isa Boletini?",
+      "answers": ["Russia", "Austria-Hungary", "Britain", "Italy"],
+      "explanation": "Russia demanded a consul in Mitrovica in 1902. Isa answered by seizing smuggled weapons and disarming the Serbs, collecting more than 1,500 rifles in Kolasin.",
+      "evidence": "In 1902 Russia demanded a consul in Mitrovica"
+    },
+    {
+      "fact": "boletini:nagant-edward-grey",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "In London, when Sir Edward Grey joked that the English would disarm him, how did Isa Boletini reply?",
+      "answers": ["Nobody had disarmed him: his revolver was in his clothes", "He would lay down arms only in Albania", "The English would need an army to do it", "He had left his rifle with Aubrey Herbert"],
+      "explanation": "Isa answered that nobody had disarmed him: his nagant revolver was thrust into his traditional clothes. He told the press he would fight Serbs, Greeks and Montenegrins until death.",
+      "evidence": "Isa answered that nobody had disarmed him: his nagant was thrust into his traditional clothes"
+    },
+    {
+      "fact": "boletini:cernaleva-idriz-seferi",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "With which fellow insurgent did Isa Boletini hold the pass at Çernaleva against Shefqet Turgut Pasha's army in 1910?",
+      "answers": ["Idriz Seferi", "Bajram Curri", "Hasan Prishtina", "Haxhi Zeka"],
+      "explanation": "In 1910 Isa held the pass at Çernaleva with Idriz Seferi at Kaçanik, striking heavy blows at Shefqet Turgut Pasha's far better armed army.",
+      "evidence": "held the pass at Çernaleva with Idriz Seferi at Kaçanik"
+    },
+    {
+      "fact": "boletini:ferizaj-1908",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "At which assembly in 1908 did Isa Boletini openly warn that the Young Turks would break their promises?",
+      "answers": ["The Assembly of Ferizaj", "The Congress of Manastir", "The Assembly of Junik", "The Assembly of Isniq"],
+      "explanation": "At the Assembly of Ferizaj in 1908, Isa warned that the Young Turks would break their promises as Abdulhamid had, and demanded autonomy as the price of Albanian support.",
+      "evidence": "In 1908 at the Assembly of Ferizaj, Isa openly voiced his doubts about the Young Turks"
+    },
+    {
+      "fact": "boletini:slivova-1881",
+      "period": "renaissance",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "In which battle of 22 April 1881, after the League of Prizren, did the young Isa Boletini fight?",
+      "answers": ["Slivova", "Kaçanik", "Çernaleva", "Deçiq"],
+      "explanation": "Isa joined the national movement at sixteen or seventeen and fought at Slivova on 22 April 1881, against regular Ottoman forces after the League of Prizren.",
+      "evidence": "He took part in the Battle of Slivova on 22 April 1881"
+    },
+    {
+      "fact": "boletini:aubrey-herbert",
+      "period": "independence",
+      "category": "person",
+      "difficulty": "master",
+      "q": "With whom did Isa Boletini stay during his visit to London?",
+      "answers": ["Aubrey Herbert", "Edith Durham", "Sir Edward Grey", "Lord Byron's heirs"],
+      "explanation": "In London Isa stayed with Aubrey Herbert, the British friend of Albania. There he met Sir Edward Grey and spoke to the press.",
+      "evidence": "In London he stayed with Aubrey Herbert"
+    },
+    {
+      "fact": "boletini:maksutaj-shala",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "To which brotherhood and tribe did Isa Boletini's family belong?",
+      "answers": ["The Maksutaj brotherhood of the Shala tribe", "The Kastrati brotherhood of the Hoti tribe", "The Krasniqi brotherhood of the Gashi tribe", "The Berisha brotherhood of the Thaçi tribe"],
+      "explanation": "The Boletin family belonged to the Maksutaj brotherhood of the Shala tribe and had come from Isniq of Deçan. It held land, stone quarries and the Majdan mines.",
+      "evidence": "The family belonged to the Maksutaj brotherhood of the Shala tribe"
+    },
+    {
+      "fact": "boletini:return-1906",
+      "category": "date",
+      "difficulty": "master",
+      "q": "In which year did Isa Boletini return to Kosovo after his soft internment in Istanbul, to enormous enthusiasm?",
+      "answers": ["1906", "1902", "1908", "1910"],
+      "explanation": "From 1902 to 1906 Isa was kept in Istanbul so the Russian consulate could open. When Russia was weakened by its war with Japan, he returned in February 1906.",
+      "evidence": "he went back to Kosovo in February 1906, to enormous enthusiasm"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 30px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.badge[data-level="master"] {
+  border-color: var(--gold-line);
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+}
+
+.points {
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--color-border);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.badge[data-level="master"] .points {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.pips span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 243, 241, 0.32);
+}
+
+.pips span.on {
+  border-color: var(--color-accent-bright);
+  background: var(--color-accent-bright);
+}
+
+.pips[data-level="master"] span.on {
+  border-color: var(--gold);
+  background: var(--gold);
+}

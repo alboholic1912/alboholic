@@ -1,0 +1,162 @@
+.section {
+  --gold: #c8a45e;
+  --gold-bright: #e4c584;
+  --gold-line: rgba(200, 164, 94, 0.34);
+
+  padding-block: var(--space-6) var(--space-7);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  overflow: hidden;
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(184, 24, 28, 0.34) 0%, rgba(122, 16, 19, 0.1) 45%, transparent 70%),
+    var(--color-bg-elev);
+  transition: border-color 0.2s ease;
+}
+
+.panel:hover {
+  border-color: var(--gold);
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* The eagle, faint, behind the words. */
+.mark {
+  position: absolute;
+  right: -40px;
+  bottom: -50px;
+  z-index: -1;
+  color: var(--color-accent);
+  opacity: 0.14;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--gold-line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  max-width: 18ch;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 50px;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-6);
+  border-radius: 999px;
+  background: var(--color-accent-gradient);
+  box-shadow: 0 10px 28px rgba(184, 24, 28, 0.35);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: filter 0.15s ease;
+}
+
+.panel:hover .cta {
+  filter: brightness(1.12);
+}
+
+.cta svg {
+  transition: transform 0.15s ease;
+}
+
+.panel:hover .cta svg {
+  transform: translateX(3px);
+}
+
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.ladder li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(5, 3, 3, 0.5);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ladder strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  letter-spacing: 0;
+  color: var(--color-text);
+}
+
+.ladder li[data-level="master"] {
+  border-color: var(--gold-line);
+}
+
+.ladder li[data-level="master"] span,
+.ladder li[data-level="master"] strong {
+  color: var(--gold-bright);
+}
+
+@media (min-width: 860px) {
+  .panel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-7);
+    padding: var(--space-7);
+  }
+
+  .ladder {
+    flex-shrink: 0;
+    grid-template-columns: repeat(2, 120px);
+  }
+
+  .mark {
+    right: 30%;
+  }
+}

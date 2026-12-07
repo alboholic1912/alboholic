@@ -1,0 +1,72 @@
+{
+  "topic": "besa",
+  "period": "culture",
+  "source": "story:besa-the-word-that-defines-a-people",
+  "questions": [
+    {
+      "fact": "besa:untranslatable-word",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "Which Albanian word for a pledge of honor and faith is said to have no full equivalent in any other language?",
+      "answers": ["Besa", "Kanun", "Gjakmarrja", "Mikpritja"],
+      "explanation": "Besa is a principle of honor, faith and moral obligation so tied to Albanian identity that other languages lack an equivalent. It can be fully understood only in Albanian.",
+      "evidence": "other languages lack the corresponding equivalents to capture its full meaning"
+    },
+    {
+      "fact": "besa:wwii-jews-protected",
+      "period": "wwii",
+      "category": "event",
+      "difficulty": "easy",
+      "q": "During the Nazi occupation in World War II, whom did Albanians of all faiths risk their lives to protect, in the name of besa?",
+      "answers": ["Jewish families", "Allied diplomats", "Members of King Zog's court", "Ottoman officials"],
+      "explanation": "Muslim, Christian and non-believing Albanians hid Jewish families in their homes, forged documents and guided them to safety. Breaking one's besa was unthinkable.",
+      "evidence": "risked their lives to protect Jewish families"
+    },
+    {
+      "fact": "besa:wwii-jewish-population-increased",
+      "period": "wwii",
+      "category": "consequence",
+      "difficulty": "easy",
+      "q": "What happened to Albania's Jewish population by the end of World War II?",
+      "answers": ["It increased", "It was halved", "It was almost entirely deported", "It emigrated to Italy"],
+      "explanation": "Albania was one of the only Nazi-occupied countries where the Jewish population increased by the end of the war, because Albanians treated protecting them as an obligation of besa.",
+      "evidence": "Albania was one of the only Nazi-occupied countries where the Jewish population increased by the end of the war"
+    },
+    {
+      "fact": "besa:kreshnik-epic",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "In which body of legendary songs does besa function as a sacred cult that sets the heroes apart from their enemies?",
+      "answers": ["The epic of the kreshniks", "The Arbëresh rhapsodies of Italy", "The wedding songs of Labëria", "The Bektashi hymns"],
+      "explanation": "In the legendary epic of the kreshniks, besa characterizes the heroes and even mythological beings. They give it to guests to protect them, and to one another before great deeds.",
+      "evidence": "In the legendary epic of the kreshniks, besa functions as a sacred cult and distinguishing virtue"
+    },
+    {
+      "fact": "besa:kanun-juridical-norm",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "For Albanians who never submitted to the occupiers' institutions, besa became a legal norm. On what basis did they settle their problems?",
+      "answers": ["Their own kanun norms", "Ottoman sharia courts", "Venetian law", "Byzantine imperial law"],
+      "explanation": "Besa served as a juridical norm for those who never submitted to the state institutions of occupiers. Albanians solved their problems on the basis of their own kanun norms.",
+      "evidence": "Albanians solved their existential problems independently, on the basis of their own kanun norms"
+    },
+    {
+      "fact": "besa:marriage-of-halil",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "In which renowned kreshnik song does the hero affirm that besa could be given and honored even between opposing forces?",
+      "answers": ["The Marriage of Halil", "Gjergj Elez Alia", "Mujo's Courser", "Omer, Son of Mujo"],
+      "explanation": "In 'The Marriage of Halil' the hero affirms that besa could be given and honored even with opposing forces. Truces between warring parties were made by the same ancient norms.",
+      "evidence": "In one renowned song, 'The Marriage of Halil,' the hero himself affirms that even with opposing forces, besa could be given and honored"
+    },
+    {
+      "fact": "besa:from-barleti",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Scholars, poets and historians have valued besa in their work from which early Albanian writer to the present day?",
+      "answers": ["Marin Barleti", "Gjon Buzuku", "Pjetër Bogdani", "Frang Bardhi"],
+      "explanation": "Writers from Barleti to the present day have recognized besa. It runs through everyday speech, proverbs, love poetry and the great legendary and historical epics.",
+      "evidence": "historians from Barleti to the present day have recognized and valued besa highly"
+    }
+  ]
+}

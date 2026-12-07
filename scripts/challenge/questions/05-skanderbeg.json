@@ -1,0 +1,220 @@
+{
+  "topic": "skanderbeg",
+  "period": "medieval",
+  "source": "story:skanderbeg-the-hero-who-saved-europe-twice",
+  "questions": [
+    {
+      "fact": "skanderbeg:kruje-1443",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "Which castle did Skanderbeg seize in November 1443 after leaving the Ottoman army?",
+      "answers": ["Krujë", "Lezhë", "Rozafa in Shkodër", "Berat"],
+      "explanation": "Skanderbeg seized Krujë Castle on 28 November 1443 and declared the restoration of the Kastrioti principality. Within weeks, central and northern Albania were free of Ottoman control.",
+      "evidence": "he seized Krujë Castle on November 28, 1443"
+    },
+    {
+      "fact": "skanderbeg:league-of-lezhe-leader",
+      "category": "politics",
+      "difficulty": "easy",
+      "q": "Which alliance, uniting the Albanian princes for the first time, chose Skanderbeg as its leader?",
+      "answers": ["The League of Lezhë", "The League of Prizren", "The League of Peja", "The Holy League"],
+      "explanation": "Skanderbeg was elected leader of the League of Lezhë, which united the fractured Albanian princes for the first time.",
+      "evidence": "Skanderbeg was elected leader of the League of Lezhë, uniting the fractured Albanian princes for the first time"
+    },
+    {
+      "fact": "skanderbeg:25-years",
+      "category": "military",
+      "difficulty": "easy",
+      "q": "For how many years did Skanderbeg lead Albanian forces against the Ottoman Empire?",
+      "answers": ["25 years", "10 years", "40 years", "60 years"],
+      "explanation": "For 25 years, from 1443 until his death in 1468, Skanderbeg led the Albanian resistance, relying on strategy rather than numbers.",
+      "evidence": "For 25 years, Gjergj Kastrioti Skanderbeg led Albanian forces against the Ottoman Empire"
+    },
+    {
+      "fact": "skanderbeg:name-meaning",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "What does the name Skanderbeg mean?",
+      "answers": ["Alexander the Prince", "Lion of the Mountains", "Son of the Eagle", "Sword of God"],
+      "explanation": "At the Ottoman court Gjergj Kastrioti received the name Iskënder, Alexander, and became known as Skanderbeg: Alexander the Prince, or Alexander the Noble.",
+      "evidence": "Skanderbeg, meaning \"Alexander the Prince\" or \"Alexander the Noble.\""
+    },
+    {
+      "fact": "skanderbeg:eagle-banner",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "What banner was raised over Krujë when Skanderbeg took the fortress in 1443?",
+      "answers": ["The black double-headed eagle", "A golden lion on red", "A white cross on blue", "A silver crescent"],
+      "explanation": "The black double-headed eagle banner was raised over the fortress, and word of the uprising spread rapidly through Albania.",
+      "evidence": "The black double-headed eagle banner was raised over the fortress"
+    },
+    {
+      "fact": "skanderbeg:death-lezhe",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "In which town did Skanderbeg die in January 1468, while holding a council of Albanian princes?",
+      "answers": ["Lezhë", "Krujë", "Shkodër", "Venice"],
+      "explanation": "Skanderbeg died in Lezhë on 17 January 1468 while convening a council of Albanian princes. His widow and son then emigrated to Italy.",
+      "evidence": "On January 17, 1468, Skanderbeg died in Lezhë while convening a council of Albanian princes"
+    },
+    {
+      "fact": "skanderbeg:birth-year",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "In which year was Gjergj Kastrioti Skanderbeg born?",
+      "answers": ["1405", "1385", "1423", "1443"],
+      "explanation": "Skanderbeg was born on 6 May 1405, the youngest son of Gjon Kastrioti and Princess Vojsava.",
+      "evidence": "Skanderbeg was born on May 6, 1405"
+    },
+    {
+      "fact": "skanderbeg:father-gjon",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Who was Skanderbeg's father?",
+      "answers": ["Gjon Kastrioti", "Pal Dukagjini", "Gjergj Arianiti", "Karl Topia"],
+      "explanation": "Skanderbeg was the youngest son of Gjon Kastrioti and Princess Vojsava. After Gjon was defeated by Murad II, young Gjergj was taken as a hostage.",
+      "evidence": "the youngest son of Gjon Kastrioti and Princess Vojsava"
+    },
+    {
+      "fact": "skanderbeg:hunyadi-nis",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Against which Hungarian commander was Skanderbeg leading Ottoman forces near Niš when he broke away in 1443?",
+      "answers": ["János Hunyadi", "Matthias Corvinus", "Vlad Dracula", "John Capistrano"],
+      "explanation": "On 3 November 1443, leading Ottoman forces against János Hunyadi near Niš, Skanderbeg engineered an Ottoman defeat and turned home to Albania.",
+      "evidence": "While leading Ottoman forces against Hungarian commander Janos Hunyadi near Nis"
+    },
+    {
+      "fact": "skanderbeg:mehmed-failed-twice",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "Which sultan took Constantinople but failed twice to capture the walls of Krujë?",
+      "answers": ["Mehmed II", "Murad II", "Bayezid II", "Suleiman the Magnificent"],
+      "explanation": "Mehmed II conquered Constantinople in 1453, yet twice failed to take Skanderbeg's fortress of Krujë.",
+      "evidence": "Sultan Mehmed II, who took Constantinople but failed twice to capture Krujë's walls"
+    },
+    {
+      "fact": "skanderbeg:barleti-historia",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Who wrote the Historia of Skanderbeg, published in Rome between 1504 and 1510?",
+      "answers": ["Marin Barleti", "Gjon Buzuku", "Pjetër Bogdani", "Frang Bardhi"],
+      "explanation": "Marin Barleti's Historia became the foundational text that spread Skanderbeg's legend across Europe, translated into German, Italian, Portuguese, Polish, French, Spanish and English.",
+      "evidence": "Marin Barleti's voluminous Historia of Skanderbeg was published in Rome"
+    },
+    {
+      "fact": "skanderbeg:torvioll-feigned-retreat",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "How did Skanderbeg defeat a much larger Ottoman army at Torvioll in 1444?",
+      "answers": ["He feigned a retreat and drew it into an ambush", "He attacked its camp at night", "He starved it out in a long siege", "He flooded the valley it camped in"],
+      "explanation": "At Torvioll Skanderbeg placed his forces in an open field surrounded by hills, then feigned retreat. Hidden troops struck from the sides and rear and routed the Ottomans.",
+      "evidence": "feigned retreat to draw the Ottoman army into an ambush",
+      "source": "battle:battle-of-torvioll"
+    },
+    {
+      "fact": "skanderbeg:albulena-greatest-victory",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "Which battle of 2 September 1457 is regarded as Skanderbeg's greatest victory against the Ottomans?",
+      "answers": ["Albulena", "Torvioll", "Otonetë", "Polog"],
+      "explanation": "The Battle of Albulena, also called Ujëbardha, is regarded as Skanderbeg's greatest victory. Within two hours his men had taken the Ottoman camp.",
+      "evidence": "Albanian victory, regarded as Skanderbeg's greatest against the Ottomans",
+      "source": "battle:battle-of-albulena"
+    },
+    {
+      "fact": "skanderbeg:hamza-1443",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which nephew rode home to Albania with Skanderbeg and 300 cavalry in 1443?",
+      "answers": ["Hamza Kastrioti", "Moisi Golemi", "Lekë Dukagjini", "Gjergj Arianiti"],
+      "explanation": "After the Ottoman defeat near Niš, Skanderbeg marched home with 300 cavalry and his nephew Hamza Kastrioti.",
+      "evidence": "with 300 cavalry and his nephew Hamza Kastrioti"
+    },
+    {
+      "fact": "skanderbeg:forged-document",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "How did Skanderbeg get into Krujë Castle in 1443?",
+      "answers": ["With a forged document", "By bribing the garrison", "Through a tunnel under the walls", "After a three-month siege"],
+      "explanation": "Using a forged document, Skanderbeg seized Krujë Castle on 28 November 1443 and declared the Kastrioti principality restored.",
+      "evidence": "Using a forged document, he seized Krujë Castle"
+    },
+    {
+      "fact": "skanderbeg:sword-not-arm",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "When the sultan was disappointed by the sword Skanderbeg sent him, what did Skanderbeg reply?",
+      "answers": ["He had sent his sword, not his arm", "Only an Albanian could lift it", "The blade obeys only free men", "He would come to collect it in battle"],
+      "explanation": "Mehmed II famously asked for Skanderbeg's sword. Skanderbeg sent it, then told the concerned sultan that he had surrendered his sword but not his arm.",
+      "evidence": "he had surrendered his sword but not his arm"
+    },
+    {
+      "fact": "skanderbeg:murad-siege-1450",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "Which sultan besieged Krujë in 1450 but ended the campaign after several months without success?",
+      "answers": ["Murad II", "Mehmed II", "Bayezid I", "Selim I"],
+      "explanation": "In 1450 Sultan Murad II besieged Krujë for several months and withdrew without taking it. His son Mehmed II would also fail there.",
+      "evidence": "Sultan Murad II besieged Krujë but ended the campaign after several months without success",
+      "source": "person:gjergj-kastrioti-skanderbeg"
+    },
+    {
+      "fact": "skanderbeg:albulena-truce",
+      "category": "consequence",
+      "difficulty": "hard",
+      "q": "What did Skanderbeg's victory at Albulena in 1457 force Mehmed II to do?",
+      "answers": ["Sign a three-year truce", "Recognize Skanderbeg as king", "Give up Constantinople", "Withdraw from the Balkans"],
+      "explanation": "Albulena was regarded as Skanderbeg's greatest victory, and it forced Mehmed II to sign a three-year truce.",
+      "evidence": "it forced Mehmed II to sign a three-year truce",
+      "source": "battle:battle-of-albulena"
+    },
+    {
+      "fact": "skanderbeg:voltaire-byzantium",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which writer said the Byzantine Empire might have survived had it possessed a leader like Skanderbeg?",
+      "answers": ["Voltaire", "Rousseau", "Montesquieu", "Diderot"],
+      "explanation": "Voltaire wrote that Byzantium might have survived with a leader like Skanderbeg. By then the national hero of the Albanians had become a hero of all Europe.",
+      "evidence": "Voltaire wrote that the Byzantine Empire might have survived had it possessed a leader like Skanderbeg"
+    },
+    {
+      "fact": "skanderbeg:torvioll-ali-pasha",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Who commanded the Ottoman army that Skanderbeg defeated at Torvioll in 1444?",
+      "answers": ["Ali Pasha", "Ballaban Pasha", "Isa Bey Evrenoz", "Hamza Kastrioti"],
+      "explanation": "At Torvioll Skanderbeg's roughly 15,000 troops faced around 40,000 Ottomans under Ali Pasha, and routed them.",
+      "evidence": "an Ottoman force under Ali Pasha numbering around 40,000",
+      "source": "battle:battle-of-torvioll"
+    },
+    {
+      "fact": "skanderbeg:vivaldi-opera",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "Which composer wrote an opera about Skanderbeg in 1718?",
+      "answers": ["Antonio Vivaldi", "Claudio Monteverdi", "Alessandro Scarlatti", "George Frideric Handel"],
+      "explanation": "By the 18th century Skanderbeg appeared in operas by Antonio Vivaldi (1718) and François Francœur, and in poems by Montaigne and Ronsard.",
+      "evidence": "Skanderbeg appeared in operas by Antonio Vivaldi (1718)"
+    },
+    {
+      "fact": "skanderbeg:first-foreign-authors",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "Who were the first foreign authors to write about Skanderbeg, in the 1480s?",
+      "answers": ["Serbian priests and former Janissaries", "Venetian diplomats", "Hungarian court chroniclers", "Papal secretaries in Rome"],
+      "explanation": "Within decades of his death, Skanderbeg's figure circulated in manuscripts across Europe. The first foreign authors were Serbian priests and former Janissaries in the 1480s.",
+      "evidence": "The first foreign authors to write about him were Serbian priests and former Janissaries in the 1480s"
+    },
+    {
+      "fact": "skanderbeg:ballaban-1466",
+      "category": "person",
+      "difficulty": "master",
+      "q": "When Mehmed II led the whole Ottoman army against Krujë in 1466, whom did he leave to continue the siege?",
+      "answers": ["Ballaban Pasha", "Ali Pasha", "Isa Bey Evrenoz", "Hamza Kastrioti"],
+      "explanation": "In 1466 Mehmed II besieged Krujë with the whole Ottoman army, then left Ballaban Pasha to carry on the siege.",
+      "evidence": "left Ballaban Pasha to continue the siege",
+      "source": "person:gjergj-kastrioti-skanderbeg"
+    }
+  ]
+}

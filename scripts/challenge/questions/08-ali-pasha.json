@@ -1,0 +1,156 @@
+{
+  "topic": "ali-pasha",
+  "period": "ottoman",
+  "source": "story:the-lion-of-janina-and-the-general-ali-pasha-s-war-against-napoleon-at-nicopolis",
+  "questions": [
+    {
+      "fact": "ali-pasha:lion-of-janina",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "By what name was Ali Pasha of Tepelena known?",
+      "answers": ["The Lion of Janina", "The Lion of Boletin", "The Dragon of Arbën", "The Eagle of Labëria"],
+      "explanation": "Ali Pasha of Tepelena was known as the Lion of Janina. He turned the Pashalik of Janina into a de facto independent state.",
+      "evidence": "Lion of Janina",
+      "source": "person:ali-pasha-of-tepelena"
+    },
+    {
+      "fact": "ali-pasha:nicopolis-french",
+      "category": "military",
+      "difficulty": "easy",
+      "q": "Whose garrison did Ali Pasha defeat at Nicopolis, near Preveza, in 1798?",
+      "answers": ["The French", "The Russians", "The British", "The Venetians"],
+      "explanation": "Ali Pasha's army broke the French line on the isthmus at Nicopolis, captured the French commanders and took Preveza. Napoleon considered him a worthy adversary.",
+      "evidence": "Ali Pasha's army defeated the French, captured their commanders and took Preveza",
+      "source": "battle:battle-of-nicopolis"
+    },
+    {
+      "fact": "ali-pasha:pasha-of-janina",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "The sultan made Ali Pasha the pasha of which city, from where he ruled much of Epirus?",
+      "answers": ["Janina", "Shkodër", "Berat", "Monastir"],
+      "explanation": "The sultan made Ali Pasha of Janina. From there he ruled lands now in Albania, Greece and North Macedonia, building aqueducts, fortresses, bridges and roads.",
+      "evidence": "the sultan made him Pasha of Janina"
+    },
+    {
+      "fact": "ali-pasha:nelson-nile",
+      "category": "event",
+      "difficulty": "medium",
+      "q": "Which commander destroyed the French fleet at the Nile in August 1798, making France look weak to Ali Pasha?",
+      "answers": ["Nelson", "Collingwood", "Suvorov", "Kutuzov"],
+      "explanation": "On 1 August 1798 Nelson destroyed the French fleet at the Nile. Ali returned to Janina at once, put General Roze in shackles and attacked Butrint.",
+      "evidence": "on 1 August 1798 the French fleet was destroyed by Nelson at the Nile"
+    },
+    {
+      "fact": "ali-pasha:butrint-first",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "Which French-held fortress did Ali Pasha attack first, on 18 October 1798?",
+      "answers": ["Butrint", "Parga", "Corfu", "Vlorë"],
+      "explanation": "Ali attacked Butrint on 18 October 1798. It fell after fierce fighting, and the survivors fell back on Preveza.",
+      "evidence": "On 18 October he attacked Butrint"
+    },
+    {
+      "fact": "ali-pasha:killed-lake-janina",
+      "category": "event",
+      "difficulty": "medium",
+      "q": "Where was Ali Pasha killed at the end of his war against the Ottoman Porte?",
+      "answers": ["On an island in the Lake of Janina", "In the Yedikule fortress in Istanbul", "At his castle in Tepelena", "At the castle of Kardhiq"],
+      "explanation": "Ali fought the Ottoman forces sent against him from 1820 and withstood a siege of a year and a half. He was killed treacherously on an island of the Lake of Janina.",
+      "evidence": "Besieged on an island of the Lake of Janina",
+      "source": "person:ali-pasha-of-tepelena"
+    },
+    {
+      "fact": "ali-pasha:father-veli",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Who was Ali Pasha's father, killed while Ali was still a child?",
+      "answers": ["Velibey", "Myftar", "Mustafa Bushatli", "Ismail Bey"],
+      "explanation": "Ali's father Velibey was killed when Ali was a child and his mother was seized and humiliated. Left without protection, Ali turned to banditry before rising to power.",
+      "evidence": "his father Velibey was killed while Ali was still a child"
+    },
+    {
+      "fact": "ali-pasha:nicopolis-year",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "In which year did Ali Pasha defeat the French at the Battle of Nicopolis?",
+      "answers": ["1798", "1789", "1804", "1821"],
+      "explanation": "Ali Pasha struck the French on 22–23 October 1798, just months after Napoleon's fleet had been destroyed at the Nile.",
+      "evidence": "23 October 1798",
+      "source": "battle:battle-of-nicopolis"
+    },
+    {
+      "fact": "ali-pasha:myftar-midnight",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which of Ali Pasha's sons struck the French line at Nicopolis at midnight with 500 Albanians?",
+      "answers": ["Myftar Pasha", "Veli Pasha", "Hasan Çapari", "Mustafa Pasha Bushatli"],
+      "explanation": "At midnight Ali's son Myftar Pasha attacked with 500 Albanians. By ten the next morning the cavalry had broken the French center.",
+      "evidence": "At midnight his son Myftar Pasha struck with 500 Albanians"
+    },
+    {
+      "fact": "ali-pasha:zoica-informant",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Through whom did Ali Pasha learn of every French move in 1798?",
+      "answers": ["Zoica, the Janina woman General Roze had married", "François Pouqueville, the French writer", "A Venetian spy on Corfu", "Napoleon's own lost letter"],
+      "explanation": "Zoica, the beauty from Janina whom General Roze had married, kept Ali informed of every French move while each side hid its aims from the other.",
+      "evidence": "Zoica, the beauty from Janina whom Roze had married, kept him informed of every French move"
+    },
+    {
+      "fact": "ali-pasha:pouqueville-yedikule",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which French writer met the captured officers in Istanbul's Yedikule prison and recorded the Battle of Nicopolis?",
+      "answers": ["Pouqueville", "Chateaubriand", "Alexandre Dumas", "Stendhal"],
+      "explanation": "Lasalcette, Richemont and Tisot were paraded through Janina and sent to the sultan. In Yedikule they met the writer Pouqueville, who recorded the battle.",
+      "evidence": "In Yedikule they met the writer Pouqueville, who recorded the battle"
+    },
+    {
+      "fact": "ali-pasha:roze-shackles",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "What did Ali Pasha do with the French general Roze when he turned against France in 1798?",
+      "answers": ["Put him in shackles and sent him to Istanbul", "Had him executed in Janina", "Made him commander of his artillery", "Let him sail home to France"],
+      "explanation": "After the French defeat at the Nile, Ali returned to Janina, put General Roze in shackles and sent him to Istanbul, then attacked Butrint.",
+      "evidence": "put General Roze in shackles and sent him to Istanbul"
+    },
+    {
+      "fact": "ali-pasha:price-vidin",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "What did Ali Pasha demand from France before marching to Vidin against Pasvantoglu?",
+      "answers": ["10,000 French soldiers and a million francs", "The city of Corfu", "Recognition as king of Albania", "A French princess as his bride"],
+      "explanation": "Ordered to Vidin against Pasvantoglu, a French ally, Ali set his price for friendship: 10,000 French soldiers and a million francs. France refused, and Ali marched.",
+      "evidence": "he demanded 10,000 French soldiers and a million francs"
+    },
+    {
+      "fact": "ali-pasha:richemont-spared",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which French artillery officer, aged only 27, fought alone at Nicopolis and was spared by Hasan Çapari?",
+      "answers": ["Richemont", "Lasalcette", "Tisot", "Leroy"],
+      "explanation": "Richemont dismounted his guns and crossed the field alone, killing six horsemen. Hasan Çapari spared his life, and Ali, admiring his courage, ordered him respected.",
+      "evidence": ["Richemont, a master of fortifications and artillery at only 27", "until Hasan Çapari spared his life"]
+    },
+    {
+      "fact": "ali-pasha:kept-preveza",
+      "category": "consequence",
+      "difficulty": "master",
+      "q": "After the agreement of 1800, which of the places Ali Pasha took from the French did he keep?",
+      "answers": ["Preveza", "Butrint", "Parga", "Corfu"],
+      "explanation": "The 1800 agreement that founded the Septinsular Republic handed his conquests to the Porte. Of all the places he conquered, Preveza was the one Ali kept.",
+      "evidence": "Of all the places he conquered, Preveza was the one he kept"
+    },
+    {
+      "fact": "ali-pasha:delvina-1784",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "In 1784, when Ali received the rank of Pasha, the governorship of which sanjak did he secure?",
+      "answers": ["Delvina", "Vlora", "Elbasan", "Ohrid"],
+      "explanation": "Ali became a Pasha in 1784 and secured the sanjak of Delvina. By 1788 he had taken the important sanjak of Janina.",
+      "evidence": "secured the governorship of the sanjak of Delvina",
+      "source": "person:ali-pasha-of-tepelena"
+    }
+  ]
+}

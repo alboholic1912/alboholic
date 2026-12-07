@@ -1,0 +1,163 @@
+{
+  "topic": "trojan-war",
+  "period": "ancient",
+  "source": "story:the-war-of-troy-was-an-illyrian-war-pelasgians-dardanians-and-the-albanian-root",
+  "questions": [
+    {
+      "fact": "troy:albanians-autochthonous",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "Since nothing in ancient or modern records shows the Albanians arriving from elsewhere, what does that make them?",
+      "answers": ["Autochthonous, native to their land", "Descendants of Roman colonists", "Newcomers who arrived with the Slavs", "Migrants from the Caucasus"],
+      "explanation": "Pelasgians, Illyrians, Dardanians and Brygians all went out from the same land. With no record of the Albanians arriving from elsewhere, they are autochthonous, with a language among the oldest in the world.",
+      "evidence": "that makes the Albanians autochthonous"
+    },
+    {
+      "fact": "troy:kanun-home-god-guest",
+      "category": "culture",
+      "period": "culture",
+      "difficulty": "easy",
+      "q": "According to the Kanun, to whom does the Albanian's home belong?",
+      "answers": ["To God and the guest", "To the eldest son", "To the clan elders", "To the bajraktar"],
+      "explanation": "The Kanun says the Albanian's home belongs to God and the guest. Hospitality was just as sacred in the world of the Iliad, which is why the Trojans would not give up Helen.",
+      "evidence": "The Kanun says the Albanian's home belongs to God and the guest"
+    },
+    {
+      "fact": "troy:aeneas-rome",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Which survivor of Troy sailed west, where his line shaped Rome?",
+      "answers": ["Aeneas", "Antenor", "Helenus", "Paris"],
+      "explanation": "The survivors of Troy carried their heritage outward: Aeneas sailed west and his line shaped Rome, while Antenor reached the Adriatic and the land of the Veneti.",
+      "evidence": "Aeneas sailed west and his line shaped Rome"
+    },
+    {
+      "fact": "troy:becos-buke",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "The Phrygian word \"becos\", recorded by ancient writers, is echoed in which Albanian word?",
+      "answers": ["Bukë (bread)", "Ujë (water)", "Qen (dog)", "Kalë (horse)"],
+      "explanation": "Phrygian words preserved by Plato and Herodotus survive in Albanian: udor for water, kunes for dog, and becos for bread, echoed in bukë.",
+      "evidence": "becos for bread, echoed in bukë"
+    },
+    {
+      "fact": "troy:hercules-laomedon",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which hero, ordered off Phrygia's shores by King Laomedon, later returned to besiege Troy and kill him?",
+      "answers": ["Hercules", "Achilles", "Ulysses", "Agamemnon"],
+      "explanation": "The true cause of the war lay decades earlier, when Laomedon ordered Hercules and the Argonauts away. Hercules never forgave the insult: he returned, broke Troy's walls and killed Laomedon.",
+      "evidence": ["Laomedon ordered them off his shores", "besieged Troy, broke its walls, killed Laomedon"]
+    },
+    {
+      "fact": "troy:called-pelasgians",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "What do Ovid, Statius and Seneca call the fighters Homer names Argives, Danaans and Achaeans?",
+      "answers": ["Pelasgians", "Hellenes", "Dorians", "Thracians"],
+      "explanation": "The ancient texts never spoke of Greeks. Ovid, Statius and Seneca call Homer's fighters Pelasgians; the word Greek came hundreds of years after the war.",
+      "evidence": "Ovid, Statius and Seneca call the same men Pelasgians"
+    },
+    {
+      "fact": "troy:priam-dardanus",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "King Priam of Troy was a Dardanian, descended from whom?",
+      "answers": ["Dardanus", "Pelops", "Tantalus", "Jason"],
+      "explanation": "Priam descended from Dardanus. Diodorus says the Dardani beyond Thrace, the Albanians of present-day Kosovo, were colonists sent out by him.",
+      "evidence": "Priam was a Dardanian, descended from Dardanus"
+    },
+    {
+      "fact": "troy:pelops-olympia",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which Phrygian, son of Tantalus, founded the Achaean royal house and won Olympia's chariot race?",
+      "answers": ["Pelops", "Atreus", "Dardanus", "Minos"],
+      "explanation": "Pelops crossed to the Peloponnese and won Olympia's chariot race, the root of the Olympic games. The Achaean royal house came from him, so both camps at Troy were kin.",
+      "evidence": "The Achaean royal house came from Pelops, a Phrygian and son of Tantalus"
+    },
+    {
+      "fact": "troy:gjama-vajet",
+      "category": "culture",
+      "period": "culture",
+      "difficulty": "medium",
+      "q": "What are the Gjama e Burrave and the Vajet e Grave?",
+      "answers": ["Laments for the dead, by men and by women", "Wedding songs of the bride's family", "Oaths sworn to end a blood feud", "Harvest dances of the northern highlands"],
+      "explanation": "The mourning of Hector and the grief at Achilles' pyre live on in the Gjama e Burrave, the lament of men, and the Vajet e Grave, the mourning of women.",
+      "evidence": "the Gjama e Burrave, the lament of men, and the Vajet e Grave, the mourning of women"
+    },
+    {
+      "fact": "troy:antenor-demands-hesione",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Whom did Priam send to demand the return of his sister Hesione, years before the Trojan War?",
+      "answers": ["Antenor", "Paris", "Hector", "Aeneas"],
+      "explanation": "After Hercules sacked Troy, Priam rebuilt the walls and sent Antenor to demand Hesione back. When Antenor was turned away, Paris sailed to Menelaus, and Helen left with him.",
+      "evidence": "Priam rebuilt the walls and sent Antenor to demand her back"
+    },
+    {
+      "fact": "troy:brygi-population",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which people, who had left the Illyrian lands long before the war, made up most of Troy's population?",
+      "answers": ["The Brygi, known in Asia as Phrygians", "The Lydians", "The Hittites", "The Thracians"],
+      "explanation": "The Phrygians who made up most of Troy's population were the Brygi. Herodotus says that when the Briges crossed to Asia they became Phrygians, and Strabo places them in central Albania near Durrës.",
+      "evidence": "The Phrygians who made up most of Troy's population were the Brygi"
+    },
+    {
+      "fact": "troy:helen-guest-protection",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Why could the Trojans not give up Helen, in the light of the Kanun?",
+      "answers": ["She had come under their protection as a guest", "Paris had married her under Trojan law", "Priam feared his son Hector", "Sparta refused to pay a ransom"],
+      "explanation": "Hospitality is sacred in both the Kanun and the Iliad. Helen had come under the Trojans' protection, so the guest law shielded her.",
+      "evidence": "the Trojans could not give up Helen because she had come under their protection"
+    },
+    {
+      "fact": "troy:elena-kocaqi",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which researcher showed that later translators erased the original names in the ancient texts and wrote \"Greek\" in their place?",
+      "answers": ["Elena Kocaqi", "Mathieu Aref", "Robert d'Angély", "Edwin Jacques"],
+      "explanation": "Homer's fighters are Argives, Danaans and Achaeans, but translators wrote Greek or Hellene instead. As Elena Kocaqi shows, this distorted the historical truth.",
+      "evidence": "As Elena Kocaqi shows, this distorted the historical truth"
+    },
+    {
+      "fact": "troy:hesione-to-telamon",
+      "category": "person",
+      "difficulty": "master",
+      "q": "After killing Laomedon, to whom did Hercules give Laomedon's daughter Hesione as a prize?",
+      "answers": ["Telamon", "Peleus", "Nestor", "Castor"],
+      "explanation": "Hercules returned with Castor, Pollux, Telamon, Peleus and Nestor, broke Troy's walls, killed Laomedon and gave Hesione to Telamon. Priam's failed demand for her return led toward the war.",
+      "evidence": "gave his daughter Hesione to Telamon as a prize"
+    },
+    {
+      "fact": "troy:wilusa-ilios",
+      "category": "place",
+      "difficulty": "master",
+      "q": "In Hittite records, which land name is the echo of Ilios, the city of Troy?",
+      "answers": ["Wilusa", "Hattusa", "Arzawa", "Assuwa"],
+      "explanation": "Hittite and Egyptian records place the Dardanians and the land of Wilusa, the Hittite echo of Ilios, in Asia Minor.",
+      "evidence": "the land of Wilusa, the Hittite echo of Ilios"
+    },
+    {
+      "fact": "troy:theth-lament-1937",
+      "category": "place",
+      "period": "culture",
+      "difficulty": "master",
+      "q": "Where did Reimer Schulz watch twelve men keen over their dead in 1937, in a ritual as old as the Pelasgians?",
+      "answers": ["Theth", "Krujë", "Gjirokastër", "Rugova"],
+      "explanation": "In 1937 Reimer Schulz watched twelve men in Theth keen over their dead. Barleti had seen Lekë Dukagjini lament Skanderbeg the same way.",
+      "evidence": "in 1937 Reimer Schulz watched twelve men in Theth keen over their dead"
+    },
+    {
+      "fact": "troy:helenus-buthrotum",
+      "category": "place",
+      "difficulty": "master",
+      "q": "According to the story, where did Helenus and Andromache rule after the fall of Troy?",
+      "answers": ["Buthrotum", "Apollonia", "Dyrrachium", "Ambracia"],
+      "explanation": "Neoptolemus burned his ships and marched into Epirus, where Helenus and Andromache ruled at Buthrotum (Butrint). Molossus founded the dynasty that gave the world Pyrrhus and Alexander.",
+      "evidence": "Helenus and Andromache ruled at Buthrotum"
+    }
+  ]
+}

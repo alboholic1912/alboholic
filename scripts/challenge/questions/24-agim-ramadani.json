@@ -1,0 +1,79 @@
+{
+  "topic": "agim-ramadani",
+  "period": "kosovo",
+  "source": "person:agim-ramadani",
+  "questions": [
+    {
+      "fact": "ramadani:poet-commander-koshare",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Which KLA brigade commander, also a poet and painter, fell after the Battle of Koshare in 1999?",
+      "answers": ["Agim Ramadani", "Adem Jashari", "Ramush Haradinaj", "Fehmi Lladrovci"],
+      "explanation": "Agim Ramadani, a writer, painter and fighter, commanded the 138th Brigade of the KLA. He fell on 11 April 1999 and was declared a Hero of Kosovo.",
+      "evidence": "Kosovo Albanian writer and KLA commander, nicknamed \"Katana\", who fell in the Battle of Koshare in 1999"
+    },
+    {
+      "fact": "ramadani:nickname-katana",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "What was Agim Ramadani's conspiratorial name in the KLA?",
+      "answers": ["Katana", "Kobra", "Shqiponja", "Luani"],
+      "explanation": "Agim Ramadani commanded the 138th Brigade under the nickname 'Katana'.",
+      "evidence": "Known as Katana Conspiratorial name"
+    },
+    {
+      "fact": "ramadani:statue-gjilan",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "In which city does a statue of Agim Ramadani stand?",
+      "answers": ["Gjilan", "Prishtina", "Prizren", "Peja"],
+      "explanation": "Agim Ramadani was born in Zhegër near Gjilan in 1963, and a statue of him stands in Gjilan.",
+      "evidence": "A statue of him stands in Gjilan"
+    },
+    {
+      "fact": "ramadani:switzerland-emigrant",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "In which country did Agim Ramadani live as a political emigrant before leaving to join the KLA in 1998?",
+      "answers": ["Switzerland", "Germany", "Sweden", "Belgium"],
+      "explanation": "A former Yugoslav Army officer, Ramadani lived in Switzerland as a political emigrant. In 1998 he left his wife and three children there to join the KLA.",
+      "evidence": "later lived in Switzerland as a political emigrant"
+    },
+    {
+      "fact": "ramadani:zagreb-academy",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Where did Agim Ramadani study after finishing technical high school in Gjilan?",
+      "answers": ["The Military Academy in Zagreb", "The Military Academy in Belgrade", "The University of Prishtina", "The Skanderbeg Military Academy in Tirana"],
+      "explanation": "After completing the Technical High School in Gjilan in 1980, Ramadani studied at the Military Academy in Zagreb.",
+      "evidence": "then studied at the Military Academy in Zagreb"
+    },
+    {
+      "fact": "ramadani:uprooted-border-stone",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "What was Agim Ramadani the first to do at Koshare?",
+      "answers": ["Uproot the border stone-pyramid", "Raise the flag on the Serbian base", "Cross the river Drin", "Shoot down a Yugoslav helicopter"],
+      "explanation": "Ramadani helped draft the plan to breach the Kosovo–Albania border and was the first to uproot the border stone-pyramid at Koshare.",
+      "evidence": "was the first to uproot the border stone-pyramid at Koshare"
+    },
+    {
+      "fact": "ramadani:fell-zharret",
+      "category": "place",
+      "difficulty": "master",
+      "q": "Where did Agim Ramadani fall on 11 April 1999, after the border was breached?",
+      "answers": ["Zharret", "Koshare", "Junik", "Papaj"],
+      "explanation": "Two days after crossing the border at Koshare with 136 soldiers, Agim Ramadani fell at Zharret on 11 April 1999.",
+      "evidence": "Died 11 April 1999 Zharret, Kosovo"
+    },
+    {
+      "fact": "ramadani:european-academy-arts",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "Which institution admitted Agim Ramadani as a member in 1998, in recognition of his art?",
+      "answers": ["The European Academy of Arts", "The Albanian Academy of Sciences", "The Royal Academy of Arts", "The Kosovo Writers' Union"],
+      "explanation": "Ramadani wrote poetry and painted, exhibiting in Croatia and Switzerland, and was admitted to the European Academy of Arts in 1998.",
+      "evidence": "was admitted to the European Academy of Arts in 1998"
+    }
+  ]
+}

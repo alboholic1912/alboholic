@@ -1,0 +1,79 @@
+{
+  "topic": "black-society",
+  "period": "renaissance",
+  "source": "story:the-black-society-for-salvation-albania-s-shadow-brotherhood",
+  "questions": [
+    {
+      "fact": "black-society:emblem-oath",
+      "category": "politics",
+      "difficulty": "easy",
+      "q": "Which secret Albanian organization had an emblem with a revolver, a dagger and a bomb, and an oath promising death to traitors?",
+      "answers": ["The Black Society for Salvation", "The League of Prizren", "The Drita association", "The Istanbul Committee"],
+      "explanation": "The Black Society for Salvation was the most secret organization of the Albanian national movement. Its seal showed a crossed revolver and dagger beneath a bomb.",
+      "evidence": "At the center a revolver and a dagger were crossed, and above them sat a bomb"
+    },
+    {
+      "fact": "black-society:germenji-founder",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which famed band leader of the south was one of the three main founders of the Black Society for Salvation?",
+      "answers": ["Themistokli Gërmenji", "Çerçiz Topulli", "Mihal Grameno", "Hamza Isai"],
+      "explanation": "The society's three main founders were Themistokli Gërmenji, the famed band leader of the south and southeast; Pandeli Cale; and Nikollë Ivanaj.",
+      "evidence": "Themistokli Gërmenji, the famed band leader of the south and southeast"
+    },
+    {
+      "fact": "black-society:founded-1909",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "In which year did the Black Society for Salvation take shape, after the Young Turks reversed their concessions to the Albanians?",
+      "answers": ["1909", "1878", "1897", "1912"],
+      "explanation": "In 1909 laws banned national bands and Xhavit Pasha's punitive campaign burned villages in Kosovo. That year the Black Society took shape.",
+      "evidence": "In that year the Black Society took shape"
+    },
+    {
+      "fact": "black-society:pandeli-cale",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which founder of the Black Society, an emigrant from Romania, later signed the Declaration of Independence in Vlorë?",
+      "answers": ["Pandeli Cale", "Nikollë Ivanaj", "Themistokli Gërmenji", "Hamza Isai"],
+      "explanation": "Pandeli Cale, an emigrant from Romania, was one of the society's three founders and later signed the Declaration of Independence in Vlorë.",
+      "evidence": "Pandeli Cale, an emigrant from Romania who later signed the Declaration of Independence in Vlorë"
+    },
+    {
+      "fact": "black-society:vlore-branch",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "Which city had the Black Society's best-organized branch, led by the teacher Hamza Isai?",
+      "answers": ["Vlorë", "Korçë", "Shkodër", "Elbasan"],
+      "explanation": "Vlorë was the society's best-organized branch, perhaps its center, led by Hamza Isai, in whose house valuable documents were later found.",
+      "evidence": "Vlorë was its best-organized branch, perhaps its center, led by the teacher and fighter Hamza Isai"
+    },
+    {
+      "fact": "black-society:serani-esad-pasha",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "In 1917, whom did the Black Society's Mihal Serani set out three times toward Salonika to kill?",
+      "answers": ["Esad Pasha Toptani", "Haxhi Qamili", "Ismail Qemali", "Xhavit Pasha"],
+      "explanation": "Esad Pasha Toptani and Haxhi Qamili were said to be on the society's list. In 1917 Mihal Serani, a close associate of Themistokli Gërmenji, set out three times toward Salonika to kill Esad Pasha.",
+      "evidence": "in 1917 Mihal Serani, a close associate of Themistokli, set out three times toward Salonika to kill Esad Pasha"
+    },
+    {
+      "fact": "black-society:rexhep-palla",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which commander, held responsible for the killing of six patriots at Orman Çiflik, was hunted down by Gërmenji, Përmeti and Tromara?",
+      "answers": ["Rexhep Palla", "Xhavit Pasha", "Dervish Pasha", "Shefqet Turgut Pasha"],
+      "explanation": "In 1911 Ottoman troops killed six patriots at Orman Çiflik near Korçë. A year later Themistokli Gërmenji, Dali Përmeti and Vasil Tromara hunted down the commander held responsible, Rexhep Palla.",
+      "evidence": "hunted down the commander held responsible, Rexhep Palla"
+    },
+    {
+      "fact": "black-society:renamed-national-organization",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "Under pressure from critics such as Fan Noli, what name did the Black Society for Salvation take?",
+      "answers": ["The National Organization of Albania", "The Society for the Liberation of Albania", "The Albanian Patriotic League", "The Committee of National Defense"],
+      "explanation": "Critics, Fan Noli among them, attacked the society's fearsome name, and it became the National Organization of Albania. At its peak it is said to have had 500 active members.",
+      "evidence": "under pressure it became the \"National Organization of Albania.\""
+    }
+  ]
+}

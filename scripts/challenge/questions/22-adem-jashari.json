@@ -1,0 +1,125 @@
+{
+  "topic": "adem-jashari",
+  "period": "kosovo",
+  "source": "story:adem-jashari-from-a-vow-at-the-graves-to-the-siege-of-prekaz",
+  "questions": [
+    {
+      "fact": "jashari:commander-killed-prekaz",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Which commander of the Kosova Army, which grew into the UÇK, was killed with his family in the siege of Prekaz in March 1998?",
+      "answers": ["Adem Jashari", "Agim Ramadani", "Ibrahim Rugova", "Hashim Thaçi"],
+      "explanation": "Adem Jashari was chosen commander of the Kosova Army in 1993, laying the groundwork for the UÇK. He was killed when Serbian forces besieged his family compound at Prekaz on 5–7 March 1998.",
+      "evidence": "Adem Jashari rose from a family steeped in Albanian history to become the commander of the Kosova Army, which grew into the UÇK"
+    },
+    {
+      "fact": "jashari:village-prekaz",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "In which village did Serbian forces besiege the Jashari family compound in March 1998?",
+      "answers": ["Prekaz", "Likoshan", "Junik", "Rahovec"],
+      "explanation": "On 5 March 1998 Serbian forces encircled Prekaz and tanks opened fire on the Jashari compound. The family's stand became a defining symbol of Kosovo's struggle.",
+      "evidence": "On March 5, 1998, some 15,000 military and police personnel encircled Prekaz"
+    },
+    {
+      "fact": "jashari:milosevic-repression",
+      "category": "politics",
+      "difficulty": "easy",
+      "q": "Under which Serbian leader's rise to power did the repression of Kosovo's Albanians grow in the late 1980s?",
+      "answers": ["Slobodan Milošević", "Josip Broz Tito", "Aleksandar Ranković", "Zoran Đinđić"],
+      "explanation": "As Slobodan Milošević rose to power in Serbia and repression grew, the non-violent protests of the 1980s gave way in the early 1990s to calls for armed uprising.",
+      "evidence": "As Slobodan Milošević rose to power in Serbia and repression of Albanians grew"
+    },
+    {
+      "fact": "jashari:birth-date",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "On which date was Adem Jashari born, sharing a deeply meaningful anniversary for Albanians?",
+      "answers": ["28 November 1955", "17 February 1955", "5 March 1958", "10 June 1960"],
+      "explanation": "Adem Jashari was born on 28 November 1955 in Prekaz, the date on which Skanderbeg raised his flag at Krujë in 1443 and Albania declared independence in 1912.",
+      "evidence": "Adem Jashari was born on November 28, 1955, in Prekaz"
+    },
+    {
+      "fact": "jashari:besarta-survived",
+      "category": "event",
+      "difficulty": "medium",
+      "q": "Which member of the Jashari family, aged ten, was pulled alive from the rubble after the siege of Prekaz?",
+      "answers": ["Besarta, Hamza's daughter", "Rifat, Adem's brother", "Zahide, Adem's mother", "Shaban, Adem's father"],
+      "explanation": "Ten-year-old Besarta, the daughter of Hamza Jashari, was pulled alive from the rubble. Twenty members of Shaban Jashari's family were reported killed.",
+      "evidence": "Ten-year-old Besarta, Hamza's daughter, was pulled alive from the rubble"
+    },
+    {
+      "fact": "jashari:region-drenica",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "In which region of Kosovo does the Jashari family's village of Prekaz lie?",
+      "answers": ["Drenica", "Dukagjin", "Llap", "Anamorava"],
+      "explanation": "Adem Jashari was born into the Jashari family of Lower Prekazi in Drenica, a household where stories of Albanian heroes were shared and celebrated.",
+      "evidence": "Lower Prekazi in Drenica",
+      "source": "person:adem-jashari"
+    },
+    {
+      "fact": "jashari:surrel-training",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "Where in Albania did Adem Jashari train with a group of Kosovar volunteers in the autumn of 1991?",
+      "answers": ["Surrel, near Tirana", "Kukës", "Tropojë", "Durrës"],
+      "explanation": "Adem trained with Kosovar volunteers at Surrel near Tirana in autumn 1991, then crossed back into Kosova on foot on 2 December 1991 with 33 trained men.",
+      "evidence": "trained in Albania, at Surrel near Tirana, in the autumn of 1991"
+    },
+    {
+      "fact": "jashari:vow-tahir-meha",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "At whose funeral in 1981 did Shaban Jashari and his sons vow to take up arms against the oppressor?",
+      "answers": ["Tahir Meha and his father Nebih", "Jusuf Gërvalla and his brother", "Rexhep Mala and Nuhi Berisha", "The teacher Halit Geci"],
+      "explanation": "In May 1981 Tahir Meha and his father Nebih died fighting Yugoslav forces in Skenderaj. At their funeral Shaban Jashari, with Hamza and Adem, vowed to continue the struggle.",
+      "evidence": "Tahir Meha and his father Nebih fought Yugoslav forces in Skenderaj and died"
+    },
+    {
+      "fact": "jashari:uck-public-halit-geci",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "At whose funeral did UÇK fighters appear in public for the first time, on 28 November 1997?",
+      "answers": ["The teacher Halit Geci", "Tahir Meha", "Adem Demaçi", "Ukshin Hoti"],
+      "explanation": "On 28 November 1997 UÇK fighters appeared publicly for the first time at the funeral of the teacher Halit Geci. By then Belgrade had marked the Jashari house as the most dangerous in Kosova.",
+      "evidence": "UÇK fighters appeared publicly for the first time at the funeral of the teacher Halit Geci"
+    },
+    {
+      "fact": "jashari:hamza-singing",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "What did Hamza Jashari do as he fought on during the siege of Prekaz?",
+      "answers": ["He sang a patriotic song", "He raised the flag on the roof", "He broadcast a message by radio", "He wrote a final letter"],
+      "explanation": "As tanks fired on the compound, Hamza fought on while singing a patriotic song. The resistance fell silent on 7 March 1998.",
+      "evidence": "Hamza fought on while singing a patriotic song"
+    },
+    {
+      "fact": "jashari:kosova-army-1993",
+      "category": "date",
+      "difficulty": "master",
+      "q": "On which date did a meeting at the Jashari house choose Adem Jashari as commander of the Kosova Army?",
+      "answers": ["5 April 1993", "2 December 1991", "5 September 1997", "22 January 1998"],
+      "explanation": "On 5 April 1993 a meeting at the Jashari house unanimously approved uniting all actions under the Kosova Army and chose Adem as its commander, laying the groundwork for the UÇK.",
+      "evidence": "on April 5, 1993, a meeting at the Jashari house unanimously approved uniting all actions under the Kosova Army"
+    },
+    {
+      "fact": "jashari:likoshan-ambush",
+      "category": "event",
+      "difficulty": "master",
+      "q": "After which ambush of 28 February 1998 did Serbian special forces execute 26 civilians, days before the siege of Prekaz?",
+      "answers": ["Likoshan", "Reçak", "Rahovec", "Junik"],
+      "explanation": "Weeks after the Jasharis drove back a Serbian special unit on 22 January 1998, the Likoshan ambush of 28 February was followed by the execution of 26 civilians.",
+      "evidence": "after the Likoshan ambush on February 28, Serbian special forces executed 26 civilians"
+    },
+    {
+      "fact": "jashari:drenas-train-1993",
+      "category": "military",
+      "difficulty": "master",
+      "q": "In March 1993, where did Adem Jashari lead an attack on a train?",
+      "answers": ["At the Drenas railway crossing", "At the Mitrovica station", "On the Prishtina–Peja line near Klina", "At the Kaçanik gorge"],
+      "explanation": "In March 1993 Adem led an attack on a train at the Drenas railway crossing. Weeks later he was chosen commander of the Kosova Army.",
+      "evidence": "In March 1993 Adem led an attack on a train at the Drenas railway crossing"
+    }
+  ]
+}

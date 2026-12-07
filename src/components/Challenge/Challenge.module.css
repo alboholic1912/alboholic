@@ -1,0 +1,16 @@
+/*
+ * The Challenge keeps the site's black and flag red, and adds antique gold for what is earned:
+ * scores, right answers and the master level.
+ */
+.root {
+  --gold: #c8a45e;
+  --gold-bright: #e4c584;
+  --gold-soft: rgba(200, 164, 94, 0.12);
+  --gold-line: rgba(200, 164, 94, 0.34);
+  --wrong: var(--color-accent-bright);
+  --wrong-soft: rgba(239, 64, 69, 0.12);
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

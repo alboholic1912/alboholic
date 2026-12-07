@@ -1,0 +1,124 @@
+{
+  "topic": "league-of-prizren",
+  "period": "renaissance",
+  "source": "story:prizren-june-1878-the-day-the-albanians-clasped-hands",
+  "questions": [
+    {
+      "fact": "prizren:founded-1878",
+      "category": "date",
+      "difficulty": "easy",
+      "q": "In which year did Albanian delegates gather in Prizren to found the League of Prizren?",
+      "answers": ["1878", "1844", "1908", "1912"],
+      "explanation": "On 10 June 1878 more than a hundred delegates met in Prizren and gave the Albanians their first government and first national program.",
+      "evidence": "On 10 June 1878 the city took on a festive air"
+    },
+    {
+      "fact": "prizren:san-stefano",
+      "category": "politics",
+      "difficulty": "easy",
+      "q": "Which treaty handed nearly half of the Albanian lands to Slavic neighbors, spurring the League of Prizren?",
+      "answers": ["The Treaty of San Stefano", "The Treaty of London", "The Treaty of Bucharest", "The Treaty of Paris"],
+      "explanation": "Under the Treaty of San Stefano, nearly half of the Albanian lands were handed to Slavic neighbors and Albania was to be torn between four states.",
+      "evidence": "Under the Treaty of San Stefano, nearly half of the Albanian lands were handed to Slavic neighbors"
+    },
+    {
+      "fact": "prizren:demand-one-vilayet",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "What did the League of Prizren demand from the Ottoman Empire?",
+      "answers": ["Autonomy: one united vilayet instead of four", "Full independence under a European prince", "Union with Montenegro", "Restoration of the League of Lezhë"],
+      "explanation": "The League demanded autonomy, with the Albanian lands united in one vilayet instead of four. The Ottomans understood it as a step toward breaking away entirely.",
+      "evidence": "The demand was autonomy: one united vilayet instead of four"
+    },
+    {
+      "fact": "prizren:abdul-hamid",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which sultan pressed the Albanian leaders to turn the Prizren assembly into an Islamic Balkan organization?",
+      "answers": ["Abdul Hamid II", "Mahmud II", "Abdulmejid I", "Mehmed V"],
+      "explanation": "Sultan Abdul Hamid II, with his pan-Islamist ideas, summoned the Albanian leaders to Istanbul and pressed them for days. They resisted and went on to Prizren.",
+      "evidence": "Sultan Abdul Hamid II, with his pan-Islamist ideas"
+    },
+    {
+      "fact": "prizren:abdyl-foreign-affairs",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Who headed the League of Prizren's commission for Foreign Affairs?",
+      "answers": ["Abdyl Frashëri", "Haxhi Shabani", "Sulejman Vokshi", "Iljaz Pashë Dibra"],
+      "explanation": "The League's Committee had three commissions: Foreign Affairs under Abdyl Frashëri, Internal Affairs under Haxhi Shabani, and Finance under Sulejman Vokshi.",
+      "evidence": "Foreign Affairs under Abdyl Frashëri"
+    },
+    {
+      "fact": "prizren:mic-sokoli-slivove",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which fighter rushed the Turkish guns at Slivovë and fell before their muzzles?",
+      "answers": ["Mic Sokoli", "Sulejman Vokshi", "Selam Musai", "Ymer Prizreni"],
+      "explanation": "When Dervish Pasha marched against the League, Mic Sokoli rushed with his men toward the Turkish guns at Slivovë and fell before their muzzles.",
+      "evidence": "At Slivovë, Mic Sokoli rushed with his men toward the Turkish guns and fell before their muzzles"
+    },
+    {
+      "fact": "prizren:berlin-no-mention",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "How did the Treaty of Berlin of 1878 treat Albania?",
+      "answers": ["It did not even mention Albania's name", "It recognized Albanian autonomy", "It placed Albania under Austrian protection", "It gave all of Albania to Greece"],
+      "explanation": "The great powers at Berlin were guarding the Ottoman status quo. The Treaty of Berlin did not even mention Albania's name.",
+      "evidence": "the Treaty of Berlin did not even mention Albania's name"
+    },
+    {
+      "fact": "prizren:general-besa",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "What did the League of Prizren proclaim so that blood feuds would cease at once?",
+      "answers": ["A general besa", "A holy war", "A new written kanun", "A royal amnesty"],
+      "explanation": "The delegates agreed to oppose the partition of Albanian lands at any cost. A general besa was proclaimed, and blood feuds were to cease at once.",
+      "evidence": "A general besa was proclaimed, and blood feuds were to cease at once"
+    },
+    {
+      "fact": "prizren:iljaz-pashe-dibra",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Who presided over the League of Prizren's General Council as the oldest delegate?",
+      "answers": ["Iljaz Pashë Dibra", "Abdyl Frashëri", "Ymer Prizreni", "Sulejman Vokshi"],
+      "explanation": "The delegates met under the oldest among them, Iljaz Pashë Dibra, called Qokur, who led the League's General Council in Prizren.",
+      "evidence": "under the oldest delegate, Iljaz Pashë Dibra, called Qokur"
+    },
+    {
+      "fact": "prizren:vokshi-took-shkup",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "Whose League units took Shkup and liberated Prishtina without a fight?",
+      "answers": ["Sulejman Vokshi", "Mic Sokoli", "Ymer Prizreni", "Haxhi Shabani"],
+      "explanation": "The League's units under Sulejman Vokshi took Shkup, liberated Prishtina without a fight and reached Mitrovica, Peja, Ferizaj and Vushtrri.",
+      "evidence": "the League's units under Sulejman Vokshi took Shkup, liberated Prishtina without a fight"
+    },
+    {
+      "fact": "prizren:dervish-pasha-1881",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which Ottoman commander entered Prizren on 23 April 1881 and crushed the League?",
+      "answers": ["Dervish Pasha", "Ballaban Pasha", "Omer Pasha", "Ali Pasha"],
+      "explanation": "Dervish Pasha entered Prizren on 23 April 1881, declared a state of siege and arrested and sentenced some 7,000 people.",
+      "evidence": "On 23 April 1881 Dervish Pasha entered Prizren"
+    },
+    {
+      "fact": "prizren:bajrak-mosque-madrasa",
+      "category": "place",
+      "difficulty": "master",
+      "q": "Where in Prizren did the League's delegates meet in June 1878?",
+      "answers": ["In a madrasa hall beside the Bajrak Mosque", "In Prizren's fortress", "In the Ottoman governor's palace", "In the city's Catholic cathedral"],
+      "explanation": "They met in a hall of the madrasa built in the 17th century by Mehmet Pasha, beside the Bajrak Mosque.",
+      "evidence": "They met in a hall of the madrasa built in the 17th century by Mehmet Pasha, beside the Bajrak Mosque"
+    },
+    {
+      "fact": "prizren:ymer-prizreni-exile",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which leader of the League refused every pardon and office and died in exile in 1884?",
+      "answers": ["Ymer Prizreni", "Abdyl Frashëri", "Sulejman Vokshi", "Iljaz Pashë Dibra"],
+      "explanation": "Ymer Prizreni refused every pardon and office and died in exile in 1884. Sulejman Vokshi was hunted for years, and Abdyl Frashëri died under police watch in 1892.",
+      "evidence": "Ymer Prizreni refused every pardon and office and died in exile in 1884"
+    }
+  ]
+}

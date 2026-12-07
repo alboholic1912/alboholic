@@ -18,6 +18,8 @@ import {
   ExternalIcon,
   MenuIcon,
   CloseIcon,
+  QuizIcon,
+  TrophyIcon,
 } from "./icons";
 import styles from "./StudioShell.module.css";
 
@@ -33,6 +35,13 @@ const NAV_GROUPS: { heading?: string; items: NavItem[] }[] = [
       { href: "/kalaja-cabb0da6/stories", label: "Stories", icon: BookIcon },
       { href: "/kalaja-cabb0da6/people", label: "People", icon: UsersIcon },
       { href: "/kalaja-cabb0da6/battles", label: "Battles", icon: MapPinIcon },
+    ],
+  },
+  {
+    heading: "Challenge",
+    items: [
+      { href: "/kalaja-cabb0da6/challenge", label: "Questions", icon: QuizIcon },
+      { href: "/kalaja-cabb0da6/leaderboard", label: "Leaderboard", icon: TrophyIcon },
     ],
   },
   {

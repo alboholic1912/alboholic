@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/stories", label: "Stories" },
   { href: "/people", label: "People" },
   { href: "/battles", label: "Battles" },
+  { href: "/challenge", label: "Challenge" },
   { href: "/about", label: "About" },
   { href: "/sources", label: "Sources" },
   { href: "/contact", label: "Contact" },

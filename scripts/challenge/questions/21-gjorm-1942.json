@@ -1,0 +1,70 @@
+{
+  "topic": "gjorm-1942",
+  "period": "wwii",
+  "source": "battle:battle-of-gjorm",
+  "questions": [
+    {
+      "fact": "gjorm:italian-defeat",
+      "category": "military",
+      "difficulty": "easy",
+      "q": "Whose troops did Albanian resistance fighters defeat at Gjorm, at the turn of 1942 and 1943?",
+      "answers": ["Italian troops", "German troops", "Greek troops", "Yugoslav partisans"],
+      "explanation": "At Gjorm Albanian fighters defeated Italian troops and Dibra mercenaries, killing over 80 Italian soldiers and capturing cannons and weapons.",
+      "evidence": "Italian forces suffered decisive defeat"
+    },
+    {
+      "fact": "gjorm:new-years-eve",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "When did Italian troops launch the attack that began the Battle of Gjorm?",
+      "answers": ["On New Year's Eve 1942", "On Christmas Eve 1941", "On Independence Day 1942", "At Easter 1943"],
+      "explanation": "On New Year's Eve 1942, Italian troops and Dibra mercenaries attacked the Vlora region to suppress resistance. The battle lasted until 2 January 1943.",
+      "evidence": "On New Year's Eve 1942, Italian troops under Colonel Franco Clemente"
+    },
+    {
+      "fact": "gjorm:held-36-hours",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "For how long did Albanian fighters hold the strategic ground at Gjorm before the enemy withdrew?",
+      "answers": ["36 hours", "3 hours", "Ten days", "Six weeks"],
+      "explanation": "Albanian fighters held the ground at Gjorm for 36 hours, inflicting heavy casualties and killing the Italian commander before the enemy withdrew.",
+      "evidence": "Albanian fighters held the strategic ground at Gjorm for 36 hours"
+    },
+    {
+      "fact": "gjorm:vlora-region",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "In which region of Albania was the Battle of Gjorm fought?",
+      "answers": ["Vlora", "Shkodër", "Korçë", "Durrës"],
+      "explanation": "The Italians attacked the Vlora region to suppress resistance activity. The Albanians lost 7 fighters but held the province.",
+      "evidence": "attacked the Vlora region to suppress resistance activity"
+    },
+    {
+      "fact": "gjorm:clemente-killed",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which Italian commander was killed in the Battle of Gjorm?",
+      "answers": ["Colonel Franco Clemente", "General Ugo Cavallero", "Marshal Pietro Badoglio", "General Alessandro Pirzio Biroli"],
+      "explanation": "Over 80 Italian soldiers were killed at Gjorm, including their commander, Colonel Franco Clemente.",
+      "evidence": "over 80 Italian soldiers killed including Colonel Clemente"
+    },
+    {
+      "fact": "gjorm:neki-imeri",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Who commanded the Plakë squad in the Battle of Gjorm?",
+      "answers": ["Neki Imeri", "Qazim Çakërri", "Halil Alia", "Mehmet Shehu"],
+      "explanation": "Neki Imeri commanded the Plakë squad, with Qazim Çakërri as its commissar. Some 40 organized fighters and 300 volunteers faced about 3,000 Italian and Dibra troops.",
+      "evidence": "Neki Imeri Commander of Plakë squad"
+    },
+    {
+      "fact": "gjorm:halil-alia",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Who led the Dibra militia that fought alongside the Italians at Gjorm?",
+      "answers": ["Halil Alia", "Neki Imeri", "Qazim Çakërri", "Elez Isufi"],
+      "explanation": "Italian troops under Colonel Franco Clemente attacked together with Dibra mercenaries under Halil Alia.",
+      "evidence": "Dibra mercenaries under Halil Alia"
+    }
+  ]
+}

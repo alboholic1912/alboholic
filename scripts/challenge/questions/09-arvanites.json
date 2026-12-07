@@ -1,0 +1,138 @@
+{
+  "topic": "arvanites",
+  "period": "ottoman",
+  "source": "story:without-arvanites-there-is-no-greece",
+  "questions": [
+    {
+      "fact": "arvanites:fustanella",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "Which white kilt, named from the Albanian word \"fustan\", led the Ottomans to call Albanians by a name given to no other Balkan people?",
+      "answers": ["The fustanella", "The xhubleta", "The qeleshe", "The opinga"],
+      "explanation": "The fustanella takes its name from the Albanian fustan. The Ottomans called Albanians the Fustanella Warriors, and a shorter version is still worn by the Greek Royal Guard.",
+      "evidence": ["the fustanella, from the Albanian word fustan", "The Ottomans called Albanians the Fustanella Warriors"]
+    },
+    {
+      "fact": "arvanites:botsaris-last-words",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "In which language, as the legend goes, did the Souliot hero Markos Botsaris speak his last words in 1823?",
+      "answers": ["Albanian", "Greek", "Turkish", "Italian"],
+      "explanation": "Botsaris fell on 9 August 1823 and, as the legend goes, sighed his last words in Albanian, leaving his killer Lleshi i Zi stunned and asking whether he too was Albanian.",
+      "evidence": "sighed his last words in Albanian"
+    },
+    {
+      "fact": "arvanites:ninety-of-hundred-heroes",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "According to the story, how many of the hundred heroes of the Greek revolution of 1821 were Arvanites?",
+      "answers": ["Ninety", "Ten", "Thirty", "Fifty"],
+      "explanation": "When the uprising began in 1821, the heroes at its head were Arvanites: of the hundred heroes of the revolution, ninety were Arvanites.",
+      "evidence": "Of the hundred heroes of the revolution, ninety were Arvanites"
+    },
+    {
+      "fact": "arvanites:miaoulis-bouboulina-hydra",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "On which island, according to the story, were the Arvanite revolutionaries Andreas Miaoulis and Laskarina Bouboulina born?",
+      "answers": ["Hydra", "Corfu", "Crete", "Rhodes"],
+      "explanation": "Andreas Miaoulis and Laskarina Bouboulina were born on Hydra. Many of the leaders of the 1821 uprising were Arvanites.",
+      "evidence": "Andreas Miaoulis and Laskarina Bouboulina were born on Hydra"
+    },
+    {
+      "fact": "arvanites:souli-botsaris-tzavelas",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "From where did Kitsos Tzavelas and Markos Botsaris come?",
+      "answers": ["Souli", "Mani", "Hydra", "Euboea"],
+      "explanation": "Tzavelas and Botsaris came from Souli, where Skanderbeg's soldiers were said to have settled to escape slavery. V.M. Leake wrote that the Souliots came from Chameria.",
+      "evidence": "Kitsos Tzavelas and Markos Botsaris came from Souli"
+    },
+    {
+      "fact": "arvanites:prince-otto",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which Bavarian prince arrived to rule the new Greek state and set about assimilating the Arvanites?",
+      "answers": ["Otto", "Ludwig", "Maximilian", "Leopold"],
+      "explanation": "After the great powers won at Navarino in 1827 and shaped the new state, Prince Otto of Bavaria arrived and set about assimilating the Arvanites through seduction and violence.",
+      "evidence": "Prince Otto of Bavaria arrived to find a land full of Arvanites and set about assimilating them"
+    },
+    {
+      "fact": "arvanites:moj-e-bukura-more",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which song do the Arbëresh of Italy still sing about the homeland in Morea they were never allowed to see again?",
+      "answers": ["Moj e Bukura More", "Lule Borë", "Xhamadani vija-vija", "Kënga e Rozafës"],
+      "explanation": "Those who fled Morea for Italy became the Arbëresh. They still sing Moj e Bukura More, a song not about a beautiful girl but about a lost homeland.",
+      "evidence": "they still sing Moj e Bukura More"
+    },
+    {
+      "fact": "arvanites:lausanne-1923",
+      "period": "interwar",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "Which 1923 convention exchanged more than 500,000 Muslims, mostly Albanians, out of Greece?",
+      "answers": ["The Lausanne Convention", "The Treaty of London", "The Treaty of Bucharest", "The Treaty of Sèvres"],
+      "explanation": "The Lausanne Convention of 1923 exchanged more than 500,000 Muslims, mostly Albanians, and settlers were placed on their lands to stop them returning.",
+      "evidence": "The Lausanne Convention of 1923 exchanged more than 500,000 Muslims, mostly Albanians"
+    },
+    {
+      "fact": "arvanites:stratiotes",
+      "period": "medieval",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "As what did Arbëror soldiers serve Byzantium and Venice, drawing a roga and in time becoming lords and dukes?",
+      "answers": ["Stratiotes", "Janissaries", "Condottieri", "Akritai"],
+      "explanation": "Soldiering was the Arbëror trade. As Stratiotes they served Byzantium and Venice, and their family names, such as Mati, Spata and Mallakasa, still mark the map of Greece.",
+      "evidence": "As Stratiotes they served Byzantium and Venice, drew a roga"
+    },
+    {
+      "fact": "arvanites:zervas-chameria-massacres",
+      "period": "wwii",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "During the Second World War, whose forces massacred thousands of Çamëria's Albanians?",
+      "answers": ["Napoleon Zervas", "Ioannis Metaxas", "Aris Velouchiotis", "Georgios Grivas"],
+      "explanation": "Çamëria was absorbed into Greece after the Balkan Wars. In the Second World War thousands of its Albanians were massacred by the forces of Napoleon Zervas.",
+      "evidence": "thousands of Çamëria's Albanians were massacred by the forces of Napoleon Zervas"
+    },
+    {
+      "fact": "arvanites:hobhouse-attica",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which traveler wrote in 1810 that Albanians formed almost the whole population of Attica?",
+      "answers": ["John Cam Hobhouse", "Lord Byron", "William Martin Leake", "Edward Lear"],
+      "explanation": "John Cam Hobhouse wrote in 1810 that Albanians formed almost the whole population of Attica, with villages near Athens where Greek was hardly understood.",
+      "evidence": "John Cam Hobhouse wrote in 1810 that Albanians formed almost the whole population of Attica"
+    },
+    {
+      "fact": "arvanites:dushan-invasion",
+      "period": "medieval",
+      "category": "event",
+      "difficulty": "master",
+      "q": "Whose invasion in the 1340s was one of the four waves that pushed the Arbëror south and west?",
+      "answers": ["Stefan Dushan", "Tsar Samuel", "Stefan Nemanja", "Murad I"],
+      "explanation": "Four waves pushed the Arbëror from their lands: Byzantine emperors, the Angevins and Venetians, the invasion of Stefan Dushan in the 1340s, and finally the Ottomans in Epirus.",
+      "evidence": "the invasion of Stefan Dushan in the 1340s"
+    },
+    {
+      "fact": "arvanites:hecataeus-abroi",
+      "period": "ancient",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which ancient writer first recorded the Abroi near the Taulanti and the Enchelei?",
+      "answers": ["Hecataeus of Miletus", "Herodotus", "Strabo", "Stephanus of Byzantium"],
+      "explanation": "Hecataeus of Miletus first recorded the Abroi. Stephanus of Byzantium later wrote of the city of Arbon in Illyria, whose people, the Arbonitis, became the Arvanitis in Byzantine Greek.",
+      "evidence": "Hecataeus of Miletus first recorded the Abroi near the Taulanti and the Enchelei"
+    },
+    {
+      "fact": "arvanites:botsaris-archive-1832",
+      "category": "event",
+      "difficulty": "master",
+      "q": "What was lost in 1832 when the house of Noti Bocari burned?",
+      "answers": ["The archive of the Botsaris tribe", "The flag of the 1821 uprising", "Ali Pasha's treasury", "The last copy of an Arvanite dictionary"],
+      "explanation": "In 1832 the house of Noti Bocari burned, and with it the archive of the Botsaris tribe, which proved that the Arvanites and Souliots were sons of Albania.",
+      "evidence": "In 1832 the house of Noti Bocari was burned and with it the archive of the Botsaris tribe"
+    }
+  ]
+}

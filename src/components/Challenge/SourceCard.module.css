@@ -1,0 +1,98 @@
+.card {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elev);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--gold-line);
+  background: var(--color-bg-elev-2);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.media {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.type {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-1);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-bright);
+}
+
+.cta svg {
+  transition: transform 0.15s ease;
+}
+
+.card:hover .cta svg {
+  transform: translateX(3px);
+}
+
+/* Beside an explanation: a square picture and the link. */
+.row {
+  align-items: stretch;
+}
+
+.row .media {
+  width: 88px;
+  min-height: 88px;
+}
+
+.row .text {
+  justify-content: center;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* In a grid of further reading: a wide picture over the words. */
+.tile {
+  flex-direction: column;
+}
+
+.tile .media {
+  aspect-ratio: 16 / 9;
+}
+
+.tile .text {
+  flex: 1;
+  padding: var(--space-4);
+}
+
+.tile .title {
+  font-size: 18px;
+}

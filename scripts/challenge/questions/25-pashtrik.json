@@ -1,0 +1,70 @@
+{
+  "topic": "pashtrik",
+  "period": "kosovo",
+  "source": "battle:battle-of-pashtrik",
+  "questions": [
+    {
+      "fact": "pashtrik:mountain-captured",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "Which mountain on the Albania–Kosovo border did the KLA capture in the last weeks of the 1999 war?",
+      "answers": ["Mount Pashtrik", "Mount Korab", "Mount Tomorr", "Mount Gjeravica"],
+      "explanation": "Between 26 May and 10 June 1999 the KLA attacked Yugoslav forces holding Mount Pashtrik to open a supply route, and captured the mountain and its northern slopes.",
+      "evidence": "The KLA achieved its operational objective of capturing Mount Pashtrik"
+    },
+    {
+      "fact": "pashtrik:kumanovo-agreement",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "Which agreement, signed on 10 June 1999, brought the Battle of Pashtrik to an end?",
+      "answers": ["The Kumanovo Agreement", "The Rambouillet Accords", "The Dayton Agreement", "The Brussels Agreement"],
+      "explanation": "The battle ended with the signing of the Kumanovo Agreement on 10 June 1999, after which Yugoslav forces withdrew.",
+      "evidence": "The battle ended with the signing of the Kumanovo Agreement on 10 June"
+    },
+    {
+      "fact": "pashtrik:113th-brigade",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "Which KLA brigade, under Mujë Krasniqi, fought in the Battle of Pashtrik?",
+      "answers": ["The 113th Brigade", "The 138th Brigade", "The 121st Brigade", "The 131st Brigade"],
+      "explanation": "Mujë Krasniqi commanded the KLA's 113th Brigade at Pashtrik, with Agim Ceku also among the KLA commanders.",
+      "evidence": "Mujë Krasniqi KLA commander, 113th Brigade"
+    },
+    {
+      "fact": "pashtrik:wesley-clark",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which NATO general is among the key figures of the Battle of Pashtrik?",
+      "answers": ["Wesley Clark", "Norman Schwarzkopf", "Colin Powell", "David Petraeus"],
+      "explanation": "NATO air power under General Wesley Clark supported the KLA offensive at Pashtrik with heavy air strikes.",
+      "evidence": "Wesley Clark NATO General"
+    },
+    {
+      "fact": "pashtrik:b52-b1b",
+      "category": "military",
+      "difficulty": "master",
+      "q": "Which bombers did NATO use in support of the KLA at Pashtrik, dropping 150 bombs on 1 June 1999?",
+      "answers": ["B-52 and B-1B bombers", "Lancaster and Halifax bombers", "Tu-95 and Tu-160 bombers", "Mirage and Tornado jets only"],
+      "explanation": "NATO supported the offensive with B-52 and B-1B bombers. Its heavy air strikes included 150 bombs on 1 June.",
+      "evidence": "B-52 and B-1B bombers; heavy air strikes including 150 bombs on 1 June"
+    },
+    {
+      "fact": "pashtrik:drini-i-bardhe",
+      "category": "place",
+      "difficulty": "master",
+      "q": "Through which river did the KLA aim to open a supply route in the Battle of Pashtrik?",
+      "answers": ["The Drini i Bardhë", "The Drini i Zi", "The Ibar", "The Morava"],
+      "explanation": "The objective was to open a supply route for weapons and fighters through the Drini i Bardhë River and Mount Pashtrik.",
+      "evidence": "Open supply route through Drini i Bardhë River and Mount Pashtrik"
+    },
+    {
+      "fact": "pashtrik:bozidar-delic",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Who commanded the Serbian side in the Battle of Pashtrik?",
+      "answers": ["Bozidar Delic", "Ratko Mladić", "Vladimir Lazarević", "Nebojša Pavković"],
+      "explanation": "Bozidar Delic led the Yugoslav forces at Pashtrik. Despite resistance and police counterattacks, the KLA took the mountain.",
+      "evidence": "Bozidar Delic Serbian commander"
+    }
+  ]
+}

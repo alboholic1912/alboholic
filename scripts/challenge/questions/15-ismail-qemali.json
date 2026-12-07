@@ -1,0 +1,146 @@
+{
+  "topic": "ismail-qemali",
+  "period": "independence",
+  "source": "story:the-flag-in-vlora-albanian-independence-on-28-november-1912",
+  "questions": [
+    {
+      "fact": "independence:date-28-november-1912",
+      "category": "date",
+      "difficulty": "easy",
+      "q": "On which date was Albania declared free and independent?",
+      "answers": ["28 November 1912", "10 June 1878", "4 December 1912", "17 February 2008"],
+      "explanation": "On 28 November 1912, in Vlora, the delegates of the All-Albanian Congress voted unanimously that Albania would be free and independent.",
+      "evidence": "On 28 November 1912, in Vlora, the delegates of the All-Albanian Congress"
+    },
+    {
+      "fact": "independence:qemali-leader",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Who led the Assembly of Vlora and raised the flag of independent Albania in 1912?",
+      "answers": ["Ismail Qemali", "Isa Boletini", "Abdyl Frashëri", "Luigj Gurakuqi"],
+      "explanation": "Ismail Qemali laid out the danger facing Albania to the delegates, then raised the flag from the balcony of his house. He became the first prime minister of independent Albania.",
+      "evidence": "Qemali raised the flag of Skanderbeg from the balcony of his house"
+    },
+    {
+      "fact": "independence:city-vlora",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "In which city was Albanian independence declared?",
+      "answers": ["Vlorë", "Tirana", "Durrës", "Shkodër"],
+      "explanation": "Independence was declared in Vlora on 28 November 1912. The new government first held only a few square kilometres around Vlora, Berat, Fier and Lushnja.",
+      "evidence": "On 28 November 1912, in Vlora"
+    },
+    {
+      "fact": "independence:flag-of-skanderbeg",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "Which flag did Ismail Qemali raise from his balcony in Vlora?",
+      "answers": ["The flag of Skanderbeg", "The flag of the League of Prizren", "A new red, white and black tricolor", "The flag of the Albanian Vilayet"],
+      "explanation": "Qemali raised the flag of Skanderbeg before the crowd. He gave Albanians a flag and a state at the moment they were needed.",
+      "evidence": "Qemali raised the flag of Skanderbeg"
+    },
+    {
+      "fact": "independence:treaty-of-london-1913",
+      "category": "consequence",
+      "difficulty": "medium",
+      "q": "Which treaty of May 1913 left roughly a third or more of the Albanian people outside the new state's borders?",
+      "answers": ["The Treaty of London", "The Treaty of San Stefano", "The Treaty of Berlin", "The Treaty of Versailles"],
+      "explanation": "The Treaty of London gave Kosovo, Çamëria and large northern and southern lands to Serbia, Montenegro and Greece, leaving a third or more of Albanians outside the new principality.",
+      "evidence": "The Treaty of London in May 1913 gave Kosovo, Cameria and large northern and southern lands to Serbia, Montenegro and Greece"
+    },
+    {
+      "fact": "independence:first-balkan-war",
+      "category": "event",
+      "difficulty": "medium",
+      "q": "The outbreak of which war in October 1912 turned the Albanian movement from autonomy to independence?",
+      "answers": ["The First Balkan War", "The First World War", "The Russo-Turkish War", "The Greco-Turkish War"],
+      "explanation": "The 1912 uprising had forced the Ottomans to yield autonomy, but the First Balkan War, as Serbian, Greek, Montenegrin and Bulgarian armies swept in, made independence the only way to stop the carving-up.",
+      "evidence": "it was the outbreak of the First Balkan War in October that turned the movement from autonomy to independence"
+    },
+    {
+      "fact": "independence:austria-italy-port",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "Which two powers refused to see a Serbian port on the Adriatic, and so backed an Albanian state?",
+      "answers": ["Austria-Hungary and Italy", "Britain and France", "Russia and Germany", "Greece and Bulgaria"],
+      "explanation": "Austria-Hungary and Italy refused to see a Serbian port on the Adriatic, and Vienna pressed Qemali toward independence rather than autonomy.",
+      "evidence": "Austria-Hungary and Italy refused to see a Serbian port on the Adriatic"
+    },
+    {
+      "fact": "qemali:died-perugia",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "In which city did Ismail Qemali die in 1919?",
+      "answers": ["Perugia", "Rome", "Vienna", "Istanbul"],
+      "explanation": "Ismail Qemali died in Perugia in 1919 and was buried at Kanina. His remains were moved to Vlora in 1932.",
+      "evidence": "He died in Perugia and was buried at Kanina",
+      "source": "person:ismail-qemali"
+    },
+    {
+      "fact": "independence:lef-nosi-declaration",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Who kept the original Declaration of Independence and had it published in 1937?",
+      "answers": ["Lef Nosi", "Luigj Gurakuqi", "Faik Konica", "Fan Noli"],
+      "explanation": "Lef Nosi kept the original declaration and published it in 1937. After his arrest in April 1945 the trail went cold, and the document has never been found.",
+      "evidence": "was kept by Lef Nosi, who in 1937 had it published"
+    },
+    {
+      "fact": "independence:balcony-photo-1913",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "When was the famous photograph of the Vlora balcony actually taken?",
+      "answers": ["A year later, on 28 November 1913", "On the day itself, 28 November 1912", "In 1937, for the 25th anniversary", "In 1914, when the prince arrived"],
+      "explanation": "The famous balcony photograph was taken on 28 November 1913, a year after the event. No photograph of the proclamation itself exists.",
+      "evidence": "The famous photograph of the balcony was taken a year later, on 28 November 1913"
+    },
+    {
+      "fact": "independence:international-control-commission",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "What did the Great Powers install in Albania instead of recognizing Ismail Qemali's government?",
+      "answers": ["An International Control Commission", "An Ottoman governor-general", "A Serbian military administration", "A League of Nations mandate"],
+      "explanation": "The Great Powers refused to recognize Qemali's government, installed an International Control Commission and in 1914 brought in a prince. Qemali was forced out.",
+      "evidence": "The Great Powers refused to recognise Qemali's government, installed an International Control Commission"
+    },
+    {
+      "fact": "independence:declaration-37-signatures",
+      "category": "event",
+      "difficulty": "master",
+      "q": "How many signatures did the original Declaration of Independence carry?",
+      "answers": ["37", "10", "83", "120"],
+      "explanation": "The original declaration had 37 signatures. It was kept by Lef Nosi and has been missing since his arrest in 1945; only copies survive.",
+      "evidence": "The original declaration, with its 37 signatures"
+    },
+    {
+      "fact": "qemali:trained-by-midhat-pasha",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which Ottoman statesman trained Ismail Qemali as a liberal and a diplomat?",
+      "answers": ["Mid'hat Pasha", "Abdul Hamid II", "Fuad Pasha", "Dervish Pasha"],
+      "explanation": "Ismail Qemali was a liberal and a diplomat trained by Mid'hat Pasha. He first spoke of an independent Albania only on 20 November 1912, eight days before the flag went up.",
+      "evidence": "a liberal and a diplomat trained by Mid'hat Pasha"
+    },
+    {
+      "fact": "qemali:birth-name",
+      "category": "person",
+      "difficulty": "master",
+      "q": "What was Ismail Qemali's birth name?",
+      "answers": ["Ismail Hakki Bey Vlora", "Ismail Kemal Pasha Toptani", "Ismail Bey Frashëri", "Ismail Kadare Vlora"],
+      "explanation": "Ismail Qemali was born Ismail Hakki Bey Vlora, into an old family of beys in Vlora. His memoirs appeared in London in 1920 as The Memoirs of Ismail Kemal Bey.",
+      "evidence": "Ismail Hakki Bey Vlora",
+      "source": "person:ismail-qemali"
+    },
+    {
+      "fact": "qemali:tripoli-escape-1900",
+      "category": "event",
+      "period": "ottoman",
+      "difficulty": "master",
+      "q": "In 1900 Ismail Qemali escaped into exile under British protection rather than take up which appointment?",
+      "answers": ["Governor of Tripoli", "Grand Vizier", "Ambassador to London", "Governor of Janina"],
+      "explanation": "Appointed governor of Tripoli, Qemali escaped under British protection on 1 May 1900. He returned after the Young Turk Revolution and was elected deputy for Berat in 1908.",
+      "evidence": "Appointed governor of Tripoli, he escaped under British protection on 1 May 1900",
+      "source": "person:ismail-qemali"
+    }
+  ]
+}

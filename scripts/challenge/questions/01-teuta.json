@@ -1,0 +1,161 @@
+{
+  "topic": "teuta",
+  "period": "ancient",
+  "source": "story:queen-teuta-the-illyrian-queen",
+  "questions": [
+    {
+      "fact": "teuta:regent-ardiaei",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Who governed the Ardiaean Illyrian kingdom when Rome first sent an army across the Adriatic?",
+      "answers": ["Queen Teuta", "King Gentius", "King Bardylis", "King Glaukias"],
+      "explanation": "Teuta ruled the Ardiaei, the strongest Illyrian power of her day, as regent from about 231 to 227 BC. During her rule Rome crossed the Adriatic with an army for the first time.",
+      "evidence": ["Teuta governed as regent from about 231 to 227 BC", "Rome sent an army across the Adriatic for the first time"]
+    },
+    {
+      "fact": "teuta:husband-agron",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Teuta came to power as the widow of which Illyrian king?",
+      "answers": ["Agron", "Gentius", "Bardylis", "Pleuratus"],
+      "explanation": "Teuta was the wife of King Agron, who had built the most formidable land and sea forces any Illyrian king had commanded. When he died in 231 BC she took over the kingdom.",
+      "evidence": "She was the wife of King Agron"
+    },
+    {
+      "fact": "teuta:envoy-killed",
+      "category": "event",
+      "difficulty": "easy",
+      "q": "What happened to one of the Roman envoys after he protested piracy at Teuta's court?",
+      "answers": ["He was killed on the way home", "He was held hostage in Scodra", "He drowned in an Adriatic storm", "He stayed on as an adviser to Teuta"],
+      "explanation": "One envoy answered Teuta sharply and was killed on the way home. Killing an envoy was a grave offense in the ancient world, and it gave Rome its reason for war.",
+      "evidence": ["On the way home, he was killed", "gave Rome its reason for war"]
+    },
+    {
+      "fact": "teuta:revived-rilindja",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "During which Albanian movement was Queen Teuta's name revived?",
+      "answers": ["The Rilindja, the national awakening", "The League of Lezhë", "The Albanian Communist era", "The 1990s student movement"],
+      "explanation": "Teuta's name was revived in the Rilindja, the national awakening. Today Albanian families from Tirana to New York give it to their daughters.",
+      "evidence": "Her name was revived in the Rilindja, the national awakening"
+    },
+    {
+      "fact": "teuta:regent-for-pinnes",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "On whose behalf did Teuta govern the Ardiaean kingdom as regent?",
+      "answers": ["Pinnes, Agron's young son", "Demetrius of Pharos", "Scerdilaidas", "Gentius"],
+      "explanation": "When King Agron died he left a young son, Pinnes. Teuta governed the kingdom as regent on his behalf.",
+      "evidence": "governed the Ardiaean kingdom on behalf of his young son Pinnes",
+      "source": "person:teuta"
+    },
+    {
+      "fact": "teuta:envoys-to-scodra",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "To which Illyrian city did Rome send its envoys to complain to Teuta about piracy?",
+      "answers": ["Scodra", "Rhizon", "Lissus", "Issa"],
+      "explanation": "Rome sent the Coruncanii to Scodra, today's Shkodër. They found Teuta celebrating the end of an internal rebellion while her forces prepared to besiege Issa.",
+      "evidence": "Now it sent the Coruncanii to Scodra"
+    },
+    {
+      "fact": "teuta:envoys-coruncanii",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which Roman brothers came before Teuta to protest piracy in the Adriatic?",
+      "answers": ["Gaius and Lucius Coruncanius", "Tiberius and Gaius Gracchus", "Publius and Gnaeus Scipio", "Marcus and Quintus Fabius"],
+      "explanation": "The envoys were the brothers Gaius and Lucius Coruncanius. Their visit, and the killing of one of them on the way home, led to the First Illyrian War.",
+      "evidence": "the brothers Gaius and Lucius Coruncanius"
+    },
+    {
+      "fact": "teuta:roman-invasion-year",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "In which year did Rome send a fleet and an army across the Adriatic against Teuta?",
+      "answers": ["229 BC", "264 BC", "168 BC", "146 BC"],
+      "explanation": "In 229 BC Rome sent roughly 20,000 infantry, 200 cavalry and a fleet of 200 ships. It was the first time Rome crossed the Adriatic with an army.",
+      "evidence": "In 229 BC Rome sent roughly 20,000 infantry, 200 cavalry and a fleet of 200 ships"
+    },
+    {
+      "fact": "teuta:abdication-year",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "According to the Roman historian Cassius Dio, in which year did Teuta abdicate?",
+      "answers": ["227 BC", "231 BC", "229 BC", "219 BC"],
+      "explanation": "Cassius Dio records that Teuta abdicated in 227 BC. After that the ancient sources fall silent about her: no death, no exile, no last word.",
+      "evidence": "Cassius Dio records that she abdicated in 227 BC"
+    },
+    {
+      "fact": "teuta:private-prizes-custom",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "What did Teuta tell the Roman envoys it was not the custom of Illyrian sovereigns to do?",
+      "answers": ["Forbid private subjects from taking prizes at sea", "Receive foreign envoys in person", "Pay tribute to a foreign power", "Let a woman rule in her own name"],
+      "explanation": "Teuta promised to see to public wrongs, but said it was not the Illyrian custom to stop private subjects from taking prizes at sea. A Roman envoy replied that Rome would make it her business to reform such relations.",
+      "evidence": "it was not the custom of Illyrian sovereigns to forbid private subjects from taking prizes at sea"
+    },
+    {
+      "fact": "teuta:demetrius-betrayal",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which of Teuta's governors betrayed her by handing Corcyra over to the Romans?",
+      "answers": ["Demetrius of Pharos", "Scerdilaidas", "Pleuratus", "Gentius"],
+      "explanation": "When the Roman fleet appeared, Teuta's governor Demetrius of Pharos handed Corcyra over. Rome later rewarded him with Pharos and the nearby coast.",
+      "evidence": "her governor Demetrius of Pharos betrayed her and handed the city over"
+    },
+    {
+      "fact": "teuta:withdrew-rhizon",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "To which fortified town, the main base of her fleet on the Bay of Kotor, did Teuta withdraw?",
+      "answers": ["Rhizon", "Scodra", "Lissus", "Issa"],
+      "explanation": "As her coalition fell apart, Teuta withdrew to Rhizon (today's Risan), the main base of her fleet on the Bay of Kotor.",
+      "evidence": "Teuta withdrew to the fortified town of Rhizon, the main base of her fleet, on the Bay of Kotor"
+    },
+    {
+      "fact": "teuta:agron-death-pleurisy",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "How did King Agron die, leaving Teuta to rule?",
+      "answers": ["From pleurisy, after celebrating a victory", "In battle against the Romans", "Poisoned by a rival noble", "Lost at sea with his fleet"],
+      "explanation": "In 231 BC Agron's men broke a siege at Medion. He died soon afterward, felled by pleurisy after the celebrations.",
+      "evidence": "felled by pleurisy after the celebrations"
+    },
+    {
+      "fact": "teuta:peace-lissus-limit",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "Under the peace of 228 BC, Teuta could not sail beyond which city with more than two unarmed ships?",
+      "answers": ["Lissus (today's Lezhë)", "Epidamnus (today's Durrës)", "Apollonia", "Scodra (today's Shkodër)"],
+      "explanation": "Teuta accepted harsh terms: annual tribute, rule over only a narrow region north of Lissus, and no sailing south of that city with more than two unarmed ships.",
+      "evidence": "sail no farther south than that city with more than two unarmed ships"
+    },
+    {
+      "fact": "teuta:roman-commanders",
+      "category": "military",
+      "difficulty": "master",
+      "q": "Who commanded the Roman expedition of 229 BC against Teuta?",
+      "answers": ["Gnaeus Fulvius Centumalus and Lucius Postumius Albinus", "Gaius and Lucius Coruncanius", "Lucius Anicius Gallus and Gnaeus Octavius", "Publius Cornelius Scipio and Tiberius Sempronius Longus"],
+      "explanation": "The 229 BC force of about 20,000 infantry and 200 ships sailed under Gnaeus Fulvius Centumalus and Lucius Postumius Albinus. It caught Teuta with most of her ships at Corcyra.",
+      "evidence": "under Gnaeus Fulvius Centumalus and Lucius Postumius Albinus"
+    },
+    {
+      "fact": "teuta:medion-aetolians",
+      "category": "military",
+      "difficulty": "master",
+      "q": "In 231 BC, King Agron's men broke a siege at Medion laid by which people?",
+      "answers": ["The Aetolians", "The Romans", "The Macedonians", "The Achaeans"],
+      "explanation": "Agron's men broke an Aetolian siege at Medion in 231 BC. Agron died soon after the celebrations, and Teuta became regent.",
+      "evidence": "In 231 BC his men broke an Aetolian siege at Medion"
+    },
+    {
+      "fact": "teuta:seized-phoenicia",
+      "category": "place",
+      "difficulty": "master",
+      "q": "Which rich city of Epirus, a hub of trade with Italy, did Teuta's forces seize?",
+      "answers": ["Phoenicia", "Buthrotum", "Ambracia", "Dodona"],
+      "explanation": "Returning from raids in the Peloponnese, Teuta's armies seized Phoenicia, the richest city in Epirus. Taking a city rather than just raiding the countryside was an escalation that alarmed Rome.",
+      "evidence": "they seized Phoenicia, the richest city in Epirus and a hub of trade with Italy"
+    }
+  ]
+}

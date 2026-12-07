@@ -1,0 +1,136 @@
+{
+  "topic": "frasheri",
+  "period": "renaissance",
+  "source": "story:three-brothers-one-nation-the-frasheris-who-remade-albania",
+  "questions": [
+    {
+      "fact": "frasheri:village-frasher",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "Which mountain village did the brothers Abdyl, Naim and Sami Frashëri come from?",
+      "answers": ["Frashër", "Voskopojë", "Labovë", "Delvinë"],
+      "explanation": "Frashër was no ordinary village: a center on the trade routes with over twenty neighborhoods. Three of Halit Bey Frashëri's eight children carried its name far beyond the mountains.",
+      "evidence": "Frashër was never an ordinary mountain village"
+    },
+    {
+      "fact": "frasheri:naim-national-poet",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Who was proclaimed the national poet of Albania?",
+      "answers": ["Naim Frashëri", "Sami Frashëri", "Asdreni", "Lasgush Poradeci"],
+      "explanation": "Naim Frashëri, a key figure of the National Awakening, was proclaimed Albania's national poet. He inspired writers such as Asdreni, Gjergj Fishta and Lasgush Poradeci.",
+      "evidence": "proclaimed the national poet of Albania",
+      "source": "person:naim-frasheri"
+    },
+    {
+      "fact": "frasheri:naim-200-leke",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "Whose portrait appears on Albania's 200 lekë banknote?",
+      "answers": ["Naim Frashëri", "Skanderbeg", "Ismail Qemali", "Fan Noli"],
+      "explanation": "Naim Frashëri's portrait appears on the 200 lekë banknote, and an Albanian order of merit bears his name.",
+      "evidence": "His portrait appears on the 200 lekë banknote",
+      "source": "person:naim-frasheri"
+    },
+    {
+      "fact": "frasheri:korce-school-1887",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "Where did the first fully national Albanian school open in 1887, with a permit secured by Naim Frashëri?",
+      "answers": ["Korçë", "Shkodër", "Elbasan", "Gjirokastër"],
+      "explanation": "Naim secured the permit in Istanbul for the first fully national Albanian school, opened in Korçë in 1887. Its pupils learned from books by Naim, Sami and Jani Vreto.",
+      "evidence": "the first fully national Albanian school, opened in Korçë in 1887"
+    },
+    {
+      "fact": "frasheri:bageti-e-bujqesi",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Which poem by Naim Frashëri, published in Bucharest in 1886, celebrates Albania's natural beauty and simple life?",
+      "answers": ["Bagëti e Bujqësi", "Lahuta e Malcís", "Valle e Yjeve", "Juvenilia"],
+      "explanation": "Bagëti e Bujqësi, published in Bucharest in 1886, celebrates Albania's natural beauty and simple rural life. That year Naim's books poured out, including Lulet e Verës.",
+      "evidence": "His poem celebrating Albania's natural beauty and simple life was published in Bucharest",
+      "source": "person:naim-frasheri"
+    },
+    {
+      "fact": "frasheri:sami-play-besa",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Which Frashëri brother wrote the play Besa for the Imperial Theatre in 1874, to show the Turks the virtue of the given word?",
+      "answers": ["Sami", "Naim", "Abdyl", "Mid'hat"],
+      "explanation": "Sami Frashëri wrote Besa for the Imperial Theatre in 1874. It was banned within a year.",
+      "evidence": "He wrote Besa for the Imperial Theatre in 1874"
+    },
+    {
+      "fact": "frasheri:abdyl-political-mind",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which of the Frashëri brothers became the political mind of the League of Prizren?",
+      "answers": ["Abdyl", "Naim", "Sami", "Mid'hat"],
+      "explanation": "Abdyl Frashëri warned in the press of 1878 that Albanian lands must not be given up and became the political mind of the League of Prizren. In 1879 he carried the Albanian cause to Europe's capitals.",
+      "evidence": "became the political mind of the League of Prizren"
+    },
+    {
+      "fact": "frasheri:zosimea-ioannina",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "At which famous school in Ioannina did the Frashëri brothers study?",
+      "answers": ["The Zosimea gymnasium", "Galatasaray High School", "Robert College", "The Mekteb-i Mülkiye"],
+      "explanation": "The brothers studied at the Zosimea gymnasium in Ioannina, where six years of sciences, arts and classical and modern languages gave them a wide culture.",
+      "evidence": "then studied at the famous Zosimea gymnasium in Ioannina"
+    },
+    {
+      "fact": "frasheri:sami-kamus-al-alam",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which six-volume encyclopedia did Sami Frashëri write?",
+      "answers": ["Kamus al-Alam", "Seyahatname", "Tarih-i Osmani", "Muqaddimah"],
+      "explanation": "Sami wrote one of the first modern grammars of Albanian and the six-volume encyclopedia Kamus al-Alam. He left a library of some 20,000 titles.",
+      "evidence": "the six-volume encyclopedia Kamus al-Alam"
+    },
+    {
+      "fact": "frasheri:naim-iliad",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which work did Naim Frashëri translate into Albanian?",
+      "answers": ["The first song of Homer's Iliad", "Dante's Inferno", "Virgil's Aeneid", "Shakespeare's Hamlet"],
+      "explanation": "Naim wrote the epic for Skanderbeg and translated the first song of Homer's Iliad. For him, poetry was a mission.",
+      "evidence": "translated the first song of Homer's Iliad"
+    },
+    {
+      "fact": "frasheri:father-halit-bey",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Who was the father of Abdyl, Naim and Sami Frashëri?",
+      "answers": ["Halit Bey Frashëri", "Dalip Frashëri", "Mid'hat Frashëri", "Mehmet Ali Vrioni"],
+      "explanation": "The powerful Halit Bey Frashëri, a leader of the Toskëria elite, raised eight children in Frashër. Three of them became the brothers who remade Albania.",
+      "evidence": "the powerful Halit Bey Frashëri, a leader of the Toskëria elite who appeared in the uprisings of his time, raised eight children"
+    },
+    {
+      "fact": "frasheri:sami-manifesto-1899",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "What was the title of Sami Frashëri's 1899 manifesto, which named Skanderbeg as the first state-forming figure?",
+      "answers": ["Albania: What It Was, What It Is and What Will Become of It", "The Albanian Question", "Letters from the Albanian Mountains", "The Voice of Albania"],
+      "explanation": "In 1899 Sami wrote Albania What It Was, What It Is and What Will Become of It, dreaming of schools, a strong economy and democracy. The Porte identified the anonymous author and confined him to his home.",
+      "evidence": "the manifesto Albania What It Was, What It Is and What Will Become of It"
+    },
+    {
+      "fact": "frasheri:abdyl-tour-vrioni",
+      "category": "person",
+      "difficulty": "master",
+      "q": "With whom did Abdyl Frashëri tour Rome, Paris, London, Berlin and Vienna in 1879?",
+      "answers": ["Mehmet Ali Vrioni", "Ismail Qemali", "Pashko Vasa", "Jani Vreto"],
+      "explanation": "In 1879 Abdyl toured Europe's capitals with Mehmet Ali Vrioni. For the first time Albanians spoke for themselves directly in the capitals of Europe.",
+      "evidence": "in 1879 he toured Rome, Paris, London, Berlin and Vienna with Mehmet Ali Vrioni"
+    },
+    {
+      "fact": "frasheri:derbend-guarding-roads",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "Frashër was a Derbend village. What did its people do in exchange for being exempt from taxes?",
+      "answers": ["Guard the roads", "Supply soldiers to the sultan", "Mine silver for the empire", "Breed horses for the cavalry"],
+      "explanation": "In the 19th century Frashër was a Derbend village: its people were exempt from taxes in exchange for guarding the roads.",
+      "evidence": "a Derbend village whose people were exempt from taxes in exchange for guarding the roads"
+    }
+  ]
+}

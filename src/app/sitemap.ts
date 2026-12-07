@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
-const STATIC_PATHS = ["/", "/stories", "/people", "/battles", "/about", "/sources", "/contact", "/subscribe", "/privacy"];
+const STATIC_PATHS = ["/", "/stories", "/people", "/battles", "/challenge", "/challenge/leaderboard", "/about", "/sources", "/contact", "/subscribe", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [stories, people] = await Promise.all([getAllStories(), getPeople()]);

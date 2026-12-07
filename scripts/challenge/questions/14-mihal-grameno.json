@@ -1,0 +1,81 @@
+{
+  "topic": "mihal-grameno",
+  "period": "renaissance",
+  "source": "person:mihal-grameno",
+  "questions": [
+    {
+      "fact": "grameno:born-korce",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "In which city was the journalist and fighter Mihal Grameno born?",
+      "answers": ["Korçë", "Gjirokastër", "Berat", "Elbasan"],
+      "explanation": "Mihal Grameno was born in Korçë on 13 January 1871 and died there in 1931. He fought for independence with both pen and rifle.",
+      "evidence": "Born 13 January 1871 Korçë"
+    },
+    {
+      "fact": "grameno:joined-topulli-1907",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Whose band of fighters (çeta) did Mihal Grameno join in 1907?",
+      "answers": ["Çerçiz Topulli's", "Themistokli Gërmenji's", "Isa Boletini's", "Selam Musai's"],
+      "explanation": "In 1907 Grameno came out of hiding and joined the newly formed band of Çerçiz Topulli, fighting and reporting on its actions as a journalist.",
+      "evidence": "Grameno came out of hiding and joined the newly formed Çerçiz Topulli Çeta"
+    },
+    {
+      "fact": "grameno:emigrated-bucharest",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "At the age of 14, to which city did Mihal Grameno emigrate, where he joined the Albanian national movement?",
+      "answers": ["Bucharest", "Istanbul", "Sofia", "Athens"],
+      "explanation": "In 1885, aged 14, Grameno left Korçë for Bucharest. There he became involved with the national movement, and in 1889 he was elected secretary of the Drita association.",
+      "evidence": "At age 14, Grameno left Korçë for Bucharest"
+    },
+    {
+      "fact": "grameno:newspaper-koha",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which of these newspapers did Mihal Grameno edit?",
+      "answers": ["Koha", "Zëri i Popullit", "Rilindja", "Bashkimi"],
+      "explanation": "Grameno was a founding figure of Albanian journalism. He edited several newspapers, including Drita, Orthodox League and Koha, in Albania and the diaspora.",
+      "evidence": "editing several newspapers including Drita, Orthodox League, and Koha"
+    },
+    {
+      "fact": "grameno:jamestown",
+      "period": "wwi",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "To which American city did Mihal Grameno move in 1915, continuing his work for the national cause?",
+      "answers": ["Jamestown, New York", "Boston, Massachusetts", "Worcester, Massachusetts", "Detroit, Michigan"],
+      "explanation": "From 1915 to 1919 Grameno lived in Jamestown, New York, where he kept working on the national question.",
+      "evidence": "Grameno moved to Jamestown, New York"
+    },
+    {
+      "fact": "grameno:drita-secretary",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "In 1889, Mihal Grameno was elected secretary of which Albanian association in Bucharest?",
+      "answers": ["Drita", "Bashkimi", "Vatra", "Dituria"],
+      "explanation": "Grameno was elected secretary of the Drita association in Bucharest in 1889, deepening his role in the national movement.",
+      "evidence": "Grameno was elected secretary of the Drita association in Bucharest"
+    },
+    {
+      "fact": "grameno:manastir-korca-club",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "Which club did Mihal Grameno represent at the Congress of Manastir in November 1908?",
+      "answers": ["The Korça Club", "The Bashkimi Club of Manastir", "The Elbasan Club", "The Drita association"],
+      "explanation": "Grameno represented the Korça Club at the Congress of Manastir in November 1908, a key gathering of the national movement.",
+      "evidence": "Grameno represented the Korça Club at the Congress of Manastir in November"
+    },
+    {
+      "fact": "grameno:paris-peace-conference",
+      "period": "wwi",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "Which party did Mihal Grameno represent at the Paris Peace Conference?",
+      "answers": ["The Albanian-American Political Party", "The Vatra Federation", "The Albanian National Party", "The Bashkimi Society"],
+      "explanation": "After moving to Jamestown, New York, Grameno represented the Albanian-American Political Party at the Paris Peace Conference.",
+      "evidence": "represented the Albanian-American Political Party at the Paris Peace Conference"
+    }
+  ]
+}

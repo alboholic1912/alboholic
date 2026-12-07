@@ -4,6 +4,7 @@ export const SECTIONS = [
   { href: "/stories", label: "Stories", note: "Moments from Albanian history" },
   { href: "/people", label: "People", note: "The figures who shaped it" },
   { href: "/battles", label: "Battles", note: "A map of where it was fought" },
+  { href: "/challenge", label: "Challenge", note: "Test what you know" },
   { href: "/about", label: "About", note: "Why Alboholic exists" },
 ] as const;
 

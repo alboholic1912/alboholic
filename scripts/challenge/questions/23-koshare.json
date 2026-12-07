@@ -1,0 +1,107 @@
+{
+  "topic": "koshare",
+  "period": "kosovo",
+  "source": "story:koshare-the-battle-that-broke-the-border-between-albanians",
+  "questions": [
+    {
+      "fact": "koshare:broke-border",
+      "category": "military",
+      "difficulty": "easy",
+      "q": "Which battle of April 1999 broke the line that had divided Kosovo from Albania since 1913?",
+      "answers": ["Koshare", "Prekaz", "Likoshan", "Gjorm"],
+      "explanation": "On 9 April 1999 KLA fighters broke the border between Kosovo and Albania at Koshare, opening the way for weapons and logistical support.",
+      "evidence": "broke the border between Kosovo and Albania"
+    },
+    {
+      "fact": "koshare:date-9-april-1999",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "On which date did KLA fighters break through the border at Koshare?",
+      "answers": ["9 April 1999", "24 March 1999", "10 June 1999", "5 March 1998"],
+      "explanation": "On 9 April 1999 the 138th Brigade 'Agim Ramadani' and fighters from almost every KLA operational zone broke the border between Kosovo and Albania.",
+      "evidence": "On 9 April 1999 the 138th Brigade \"Agim Ramadani\""
+    },
+    {
+      "fact": "koshare:lasted-two-months",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "How long did the Battle of Koshare last?",
+      "answers": ["Two months", "Two days", "Two weeks", "Six months"],
+      "explanation": "The battle lasted two months, from 9 April to 10 June 1999, in extremely difficult conditions and with extraordinary determination.",
+      "evidence": "The battle lasted two months"
+    },
+    {
+      "fact": "koshare:138th-brigade",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "Which KLA brigade led the breakthrough at Koshare?",
+      "answers": ["The 138th Brigade \"Agim Ramadani\"", "The 113th Brigade", "The 121st Brigade", "The 131st Brigade"],
+      "explanation": "The 138th Brigade 'Agim Ramadani' led the breakthrough, joined by fighters from almost every operational zone. Of its some 3,000 members, 16 were foreigners.",
+      "evidence": "the 138th Brigade \"Agim Ramadani\" and fighters from almost every operational zone"
+    },
+    {
+      "fact": "koshare:114-martyrs",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "According to the story, how many KLA fighters fell as martyrs in the Battle of Koshare?",
+      "answers": ["114", "14", "400", "1,140"],
+      "explanation": "114 fighters fell as martyrs at Koshare, among them Agim Ramadani and Sali Cekaj, and over 400 were wounded. At least 108 Serbian soldiers and officers were killed.",
+      "evidence": "114 fighters fell as martyrs, among them Agim Ramadani and Sali Cekaj"
+    },
+    {
+      "fact": "koshare:serbs-call-it-vietnam",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "What do the Serbs call Koshare, the hardest memory of the war for their side?",
+      "answers": ["Vietnam, or the hell of Koshare", "The Albanian Thermopylae", "The Black Spring", "The Gate of Drenica"],
+      "explanation": "The Serbs call Koshare Vietnam and the hell of Koshare. Unable to admit defeat by the KLA, they claim to have faced NATO, the SAS and even the Navy SEALs.",
+      "evidence": "The Serbs call it Vietnam and the hell of Koshare"
+    },
+    {
+      "fact": "koshare:operation-arrow",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "Of which KLA operation along the Kosovo–Albania border was the Battle of Koshare a part?",
+      "answers": ["Operation Arrow", "Operation Horseshoe", "Operation Phoenix", "Operation Eagle"],
+      "explanation": "Koshare was fought along the border as part of Operation Arrow. KLA fighters, backed by Albanian Army artillery and NATO air strikes, took the Serbian military base.",
+      "evidence": "Fought along the Kosovo–Albania border as part of Operation Arrow",
+      "source": "battle:battle-of-koshare"
+    },
+    {
+      "fact": "koshare:sali-cekaj",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which hero led one of the three units formed at Papaj and fell in the Battle of Koshare, alongside Agim Ramadani?",
+      "answers": ["Sali Cekaj", "Anton Cuni", "Rustem Berisha", "Nasim Haradinaj"],
+      "explanation": "At Papaj three units stood side by side, one led by the hero Sali Cekaj. He and Agim Ramadani were among the 114 who fell at Koshare.",
+      "evidence": "Another was led by the hero Sali Cekaj"
+    },
+    {
+      "fact": "koshare:papaj-training",
+      "category": "place",
+      "difficulty": "master",
+      "q": "At which training center were the foundations of the Koshare operation laid in September 1998?",
+      "answers": ["Papaj", "Surrel", "Junik", "Kukës"],
+      "explanation": "In September 1998 three units stood side by side at the Papaj training center. Every evening at eight they analyzed the day and planned how to strike harder.",
+      "evidence": "The foundations were laid in September 1998 at the training center in Papaj"
+    },
+    {
+      "fact": "koshare:kobra-battalion",
+      "category": "military",
+      "difficulty": "master",
+      "q": "What was the name of the diversionary-reconnaissance battalion commanded by Anton Cuni before Koshare?",
+      "answers": ["Kobra", "Katana", "Shqiponja", "Pantera"],
+      "explanation": "The third unit at Papaj was the diversionary-reconnaissance battalion Kobra, commanded by Anton Cuni.",
+      "evidence": "the diversionary-reconnaissance battalion Kobra, commanded by Anton Cuni"
+    },
+    {
+      "fact": "koshare:operational-group-three",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Who commanded Operational Group Three, with Agim Ramadani as its chief of staff?",
+      "answers": ["Rustem Berisha", "Sali Cekaj", "Anton Cuni", "Jakup Krasniqi"],
+      "explanation": "Operational Group Three was formed with Rustem Berisha in command and Agim Ramadani as chief of staff. Cadres were so few that every officer carried double duties.",
+      "evidence": "Operational Group Three, with Rustem Berisha in command, Agim Ramadani as chief of staff"
+    }
+  ]
+}

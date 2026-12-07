@@ -1,0 +1,106 @@
+{
+  "topic": "hague-verdict",
+  "period": "modern",
+  "source": "story:the-verdict-in-the-hague-four-men-sentenced-a-nation-on-trial",
+  "questions": [
+    {
+      "fact": "hague:thaci-25-years",
+      "category": "politics",
+      "difficulty": "easy",
+      "q": "Which former president of Kosovo was sentenced to 25 years in The Hague?",
+      "answers": ["Hashim Thaçi", "Ibrahim Rugova", "Fatmir Sejdiu", "Atifete Jahjaga"],
+      "explanation": "Hashim Thaçi and Jakup Krasniqi received 25 years each, Kadri Veseli 18 and Rexhep Selimi 13.",
+      "evidence": "Hashim Thaçi, 25 years"
+    },
+    {
+      "fact": "hague:crimes-against-humanity-dismissed",
+      "category": "consequence",
+      "difficulty": "medium",
+      "q": "Which charges against the four KLA leaders did the court in The Hague dismiss entirely?",
+      "answers": ["Crimes against humanity", "War crimes", "Obstruction of justice", "Illegal possession of weapons"],
+      "explanation": "All six counts of crimes against humanity were dismissed: the court found the attacks were aimed at individuals, not at a wider population, so there was no plan or systematicity.",
+      "evidence": ["the verdict did not include crimes against humanity", "All six counts were dismissed"]
+    },
+    {
+      "fact": "hague:del-ponte",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which former ICTY prosecutor first threw out the claim that KLA members sent detainees to Albania to have their organs removed?",
+      "answers": ["Carla Del Ponte", "Louise Arbour", "Richard Goldstone", "Serge Brammertz"],
+      "explanation": "The road to The Hague began with Carla Del Ponte's claim. It was later examined by Dick Marty and by an EU task force that found no evidence of widespread organ trafficking.",
+      "evidence": "Carla Del Ponte, former prosecutor of the International Criminal Tribunal for the former Yugoslavia"
+    },
+    {
+      "fact": "hague:selimi-13-years",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which of the four former KLA leaders received the shortest sentence, 13 years?",
+      "answers": ["Rexhep Selimi", "Kadri Veseli", "Jakup Krasniqi", "Hashim Thaçi"],
+      "explanation": "Rexhep Selimi was sentenced to 13 years. Before the vote on the Specialist Chambers he had warned that they would all regret it someday.",
+      "evidence": "Rexhep Selimi, 13 years"
+    },
+    {
+      "fact": "hague:dick-marty",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which Swiss senator presented the Council of Europe report on organ trafficking in December 2010?",
+      "answers": ["Dick Marty", "John Clint Williamson", "Bernard Kouchner", "Martti Ahtisaari"],
+      "explanation": "The Council of Europe sent Dick Marty, a former prosecutor and aide of Del Ponte. His December 2010 report on the so-called Yellow House was unsupported by evidence.",
+      "evidence": "the Swiss senator Dick Marty, a former prosecutor and aide of Del Ponte, who in December 2010 presented a report"
+    },
+    {
+      "fact": "hague:kurti-critic",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "Which politician was among the strongest critics of the Specialist Chambers, warning deputies of the consequences to the very end?",
+      "answers": ["Albin Kurti", "Ramush Haradinaj", "Isa Mustafa", "Kadri Veseli"],
+      "explanation": "Albin Kurti warned the deputies to the very end of the legal and political consequences, but the Assembly gave in under international pressure in August 2015.",
+      "evidence": "Albin Kurti was among the strongest critical voices"
+    },
+    {
+      "fact": "hague:eulex-third-path",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "What \"third path\" to the Specialist Chambers in The Hague does the story say existed?",
+      "answers": ["A court in Kosovo with EULEX judges and prosecutors", "A trial at the International Court of Justice", "A truth commission with no prosecutions", "A tribunal seated in Tirana"],
+      "explanation": "A court on Kosovo's own soil with EULEX judges and prosecutors would have stayed within the sovereignty of a state whose independence the International Court of Justice had just accepted.",
+      "evidence": "a court on Kosovo's own soil with EULEX judges and prosecutors"
+    },
+    {
+      "fact": "hague:5000-testimonies",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "About how many testimonies did the court in The Hague rely on?",
+      "answers": ["5,000", "500", "50,000", "1,200"],
+      "explanation": "Of the 5,000 testimonies, 2,300 came from Serbian prosecution or security sources and 2,700 from Albanians themselves.",
+      "evidence": "Of the 5,000 testimonies the court relied on"
+    },
+    {
+      "fact": "hague:williamson-task-force",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Who led the EU task force that spent three years and found no evidence of massive or widespread organ trafficking?",
+      "answers": ["John Clint Williamson", "Dick Marty", "Carla Del Ponte", "Bernard Kouchner"],
+      "explanation": "The EU task force under John Clint Williamson spent three years investigating and found no evidence of massive or widespread organ trafficking.",
+      "evidence": "The EU task force under John Clint Williamson spent three years and found no evidence"
+    },
+    {
+      "fact": "hague:yellow-house",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "What was the building at the center of Dick Marty's organ-trafficking report called?",
+      "answers": ["The Yellow House", "The White House", "The Red House", "The Stone House"],
+      "explanation": "Marty's December 2010 report carried a bombastic title on organ trafficking and the so-called Yellow House. It was unsupported by evidence.",
+      "evidence": "the so-called Yellow House"
+    },
+    {
+      "fact": "hague:assembly-3-august-2015",
+      "category": "date",
+      "difficulty": "master",
+      "q": "On which date did the Assembly of Kosovo finally give the green light to the Specialist Chambers?",
+      "answers": ["3 August 2015", "26 June 2015", "17 February 2008", "20 June 1999"],
+      "explanation": "The Assembly rejected the constitutional amendments on 26 June 2015, but under great international pressure it gave in, and the green light came on 3 August.",
+      "evidence": ["On 26 June 2015 the Assembly of Kosovo rejected", "the green light came on 3 August"]
+    }
+  ]
+}

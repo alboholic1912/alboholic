@@ -1,0 +1,121 @@
+.hero {
+  border-bottom: 1px solid var(--color-border-soft);
+  background:
+    radial-gradient(70% 120% at 85% 0%, rgba(184, 24, 28, 0.26) 0%, rgba(122, 16, 19, 0.08) 45%, transparent 70%),
+    radial-gradient(50% 90% at 10% 100%, rgba(200, 164, 94, 0.08) 0%, transparent 70%),
+    var(--color-bg);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block: var(--space-7);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--gold-line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 8vw, 60px);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(246, 243, 241, 0.84);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.primary {
+  border: 1px solid var(--gold);
+  background: linear-gradient(180deg, #d9b876 0%, var(--gold) 60%, #a8853f 100%);
+  color: #1a1206;
+  letter-spacing: 0.04em;
+}
+
+.primary:hover {
+  filter: brightness(1.08);
+}
+
+.secondary {
+  border: 1px solid var(--gold-line);
+  background: rgba(5, 3, 3, 0.4);
+  color: var(--gold-bright);
+}
+
+.secondary:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.board {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.boardInner {
+  max-width: 900px;
+}
+
+.notes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-dim);
+}
+
+@media (min-width: 768px) {
+  .heroInner {
+    padding-block: var(--space-8);
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+}

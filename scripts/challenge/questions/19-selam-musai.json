@@ -1,0 +1,116 @@
+{
+  "topic": "selam-musai",
+  "period": "independence",
+  "source": "story:selam-musai-the-man-who-seized-the-cannon-by-its-muzzle",
+  "questions": [
+    {
+      "fact": "musai:cannon-by-muzzle",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Which hero of Labëria, killed at the pass of Koçiu in 1920, is sung of as the man who seized the cannon by its muzzle?",
+      "answers": ["Selam Musai", "Çerçiz Topulli", "Isa Boletini", "Dedë Gjo Luli"],
+      "explanation": "At the pass of Koçiu, Selam Musai threw himself among the Italian cannons so his comrades would not retreat. The folk song still sings of a heart of steel who seizes the cannon by its muzzle.",
+      "evidence": "seizes the cannon by its muzzle"
+    },
+    {
+      "fact": "musai:vlora-war-italians",
+      "category": "military",
+      "difficulty": "easy",
+      "q": "In the War of Vlora of 1920, whose troops held Vlora against the Albanian fighters?",
+      "answers": ["Italian troops", "Greek troops", "Serbian troops", "Austro-Hungarian troops"],
+      "explanation": "In 1920 the fight turned toward Vlora, held by Italian troops. In September, after battles like the one at Koçiu, Albanian troops entered liberated Vlora.",
+      "evidence": "In 1920 the fight turned toward Vlora, held by Italian troops"
+    },
+    {
+      "fact": "musai:yemen-conscript",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "Where did Selam Musai serve six years as an Ottoman conscript, learning the military art?",
+      "answers": ["Yemen", "Crimea", "Egypt", "Bosnia"],
+      "explanation": "Conscripted against his will as a nizam, Selam served six years in Yemen, where he learned the military art and strategy that later made him a war leader.",
+      "evidence": "he served six years in Yemen"
+    },
+    {
+      "fact": "musai:tabors-of-tepelena",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "At Nivicë in 1920, the Committee for National Defense named Selam Musai commander of which force?",
+      "answers": ["The Tabors of Tepelena", "The First Albanian Guard", "The Vlora Gendarmerie", "The Kurvelesh Volunteers"],
+      "explanation": "At Nivicë the Committee for National Defense named Selam commander of the Tabors of Tepelena, part of more than 2,000 fighters from the region.",
+      "evidence": "the Committee for National Defense named him commander of the Tabors of Tepelena"
+    },
+    {
+      "fact": "musai:born-salaria",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "In which mountain village was Selam Musai born?",
+      "answers": ["Salaria", "Labovë", "Lekël", "Nivicë"],
+      "explanation": "Salaria was once a large village of 940 inhabitants and more, but it has emptied until barely 30 families remain. Selam Musai came from those mountains.",
+      "evidence": "Out of those mountains came Selam Musai"
+    },
+    {
+      "fact": "musai:own-state-words",
+      "category": "event",
+      "difficulty": "hard",
+      "q": "Wounded at Bezhan in 1912, what did Selam Musai say when he heard independence had been declared?",
+      "answers": ["\"Boys, we will rise again, because in the end we have our own state\"", "\"Now the real war begins\"", "\"Vlora has given us a flag\"", "\"Albania has woken from a long sleep\""],
+      "explanation": "Wounded at Bezhan, Selam refused to withdraw. When news came of independence he rose and said: 'Boys, we will rise again, because in the end we have our own state.'",
+      "evidence": "Boys, we will rise again, because in the end we have our own state"
+    },
+    {
+      "fact": "musai:forgave-blood-kordha",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "What did Selam Musai do before leaving to fight for Vlora in 1920, so that everyone could fight together?",
+      "answers": ["Forgave the Kordha family his brother's blood", "Sold his land to arm the bands", "Married into a rival clan", "Sent his sons to Italy for safety"],
+      "explanation": "Before leaving, Selam forgave the blood of his brother to the Kordha family, ending the feud so that all could fight together.",
+      "evidence": "he forgave the blood of his brother to the Kordha family so that all could fight together"
+    },
+    {
+      "fact": "musai:cepo-memorandum",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "Which 1911 memorandum did Selam Musai sign, together with 42 other band chiefs?",
+      "answers": ["The memorandum of Çepo", "The Memorandum of Greçë", "The memorandum of Ferizaj", "The memorandum of Junik"],
+      "explanation": "In 1911 Selam was among the 43 band chiefs who signed the memorandum of Çepo. The assembly of more than 800 men broke the attempt to isolate the northern uprising and leave the south to Greece.",
+      "evidence": "his name stood among the 43 band chiefs who signed the memorandum of Çepo"
+    },
+    {
+      "fact": "musai:spartans-of-laberia",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Who called the fight at the pass of Koçiu \"the battle of the Spartans of Labëria\"?",
+      "answers": ["Halim Xhelo", "Bilbil Vlora", "Avni Rustemi", "Osman Haxhiu"],
+      "explanation": "Halim Xhelo called the battle at the pass of Koçiu the battle of the Spartans of Labëria, as Italian cannons fired without pause on the exposed Albanian fighters.",
+      "evidence": "Halim Xhelo would call it the battle of the Spartans of Labëria"
+    },
+    {
+      "fact": "musai:dule-dalani",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which fighter stood beside Selam Musai to the end at the pass of Koçiu, his body never found?",
+      "answers": ["Dule Dalani", "Ali Rakip Laka", "Ismail Kaso", "Sali Vranishti"],
+      "explanation": "Selam's brother and the others searched for his body and that of Dule Dalani, who stood beside him to the end, but never found them.",
+      "evidence": "that of Dule Dalani, who stood beside him to the end"
+    },
+    {
+      "fact": "musai:captain-leroi-gribe",
+      "category": "military",
+      "difficulty": "master",
+      "q": "At Gribë in 1914, which Greek captain with a myth of invincibility was killed by Selam Musai's friend Ali Rakip Laka?",
+      "answers": ["Captain Leroi", "Captain Vardas", "Captain Zervas", "Captain Spiromilios"],
+      "explanation": "At Gribë Selam faced Captain Leroi with about 70, then 120 fighters. Leroi was killed by Ali Rakip Laka, and the Greeks left more than 200 dead.",
+      "evidence": "he faced Captain Leroi, a man with the myth of invincibility, who was killed by Selam's friend Ali Rakip Laka"
+    },
+    {
+      "fact": "musai:bilbil-vlora-song",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "Who recorded the folk song about Selam Musai in the late 1920s?",
+      "answers": ["Bilbil Vlora", "Halim Xhelo", "Radio Tirana's choir", "Gjergj Fishta"],
+      "explanation": "A folk song about Selam Musai was recorded by Bilbil Vlora in the late 1920s and recorded again at Radio Tirana in 1953, when it was heard nationwide.",
+      "evidence": "recorded by Bilbil Vlora in the late 1920s",
+      "source": "person:selam-musai"
+    }
+  ]
+}

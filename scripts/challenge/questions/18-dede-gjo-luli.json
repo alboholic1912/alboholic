@@ -1,0 +1,146 @@
+{
+  "topic": "dede-gjo-luli",
+  "period": "independence",
+  "source": "story:the-flag-on-bratila-dede-gjo-luli-and-the-highlands-that-would-not-bow",
+  "questions": [
+    {
+      "fact": "dede:led-1911-uprising",
+      "category": "person",
+      "difficulty": "easy",
+      "q": "Which highland commander led the 1911 uprising in which the Albanian flag was raised on Bratila?",
+      "answers": ["Dedë Gjo Luli", "Isa Boletini", "Çerçiz Topulli", "Bajram Curri"],
+      "explanation": "Dedë Gjo Luli, a small, self-taught commander from Hoti, was the uprising's leading commander. The flag raised at Bratila on 6 April 1911 is his most enduring legacy.",
+      "evidence": "Dedë was the uprising's leading commander"
+    },
+    {
+      "fact": "dede:flag-mount-decic",
+      "category": "place",
+      "difficulty": "easy",
+      "q": "On which mountain did highlanders raise the Albanian national flag on 6 April 1911?",
+      "answers": ["Mount Deçiq, at Bratila", "Mount Tomorr", "Mount Dajti", "Mount Pashtrik"],
+      "explanation": "On 6 April 1911, after fierce fighting around Mount Deçiq, the Albanian national flag was raised at Bratilë, a height associated with Deçiq.",
+      "evidence": "On 6 April 1911, after fierce fighting around Mount Deçiq, the Albanian national flag was raised at Bratilë"
+    },
+    {
+      "fact": "dede:bajraktar-hoti",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Dedë Gjo Luli was the bajraktar of which highland tribe?",
+      "answers": ["Hoti", "Kelmendi", "Shala", "Mirdita"],
+      "explanation": "Dedë Gjo Luli was born in Traboin of Hoti and served as bajraktar of the Hoti tribe. He won the trust of the whole Great Highlands.",
+      "evidence": "bajraktar of the Hoti tribe",
+      "source": "person:dede-gjo-luli"
+    },
+    {
+      "fact": "dede:refused-montenegrin-flag",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "What did Dedë Gjo Luli refuse when King Nikola I of Montenegro offered to back the highlanders?",
+      "answers": ["To let Montenegro's flag fly over the highlands", "To hand Tuzi back to the Ottomans", "To send his son as a hostage", "To disband his fighters after the war"],
+      "explanation": "The king expected Montenegro's flag to fly over the highlands after victory. Dedë refused to trade Ottoman rule for another foreign master: they had begun without the king and would finish without him.",
+      "evidence": "the king expected Montenegro's flag to fly over the highlands after victory"
+    },
+    {
+      "fact": "dede:tuzi-captured",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "Which important town did the highland insurgents capture on 28 March 1911?",
+      "answers": ["Tuzi", "Podgorica", "Plav", "Shkodër"],
+      "explanation": "The uprising spread through Hoti from 24 March 1911, and on 28 March the insurgents captured Tuzi. The revolt soon became a national movement.",
+      "evidence": "on 28 March the insurgents captured Tuzi"
+    },
+    {
+      "fact": "dede:memorandum-grece",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "Which document, known as the Red Book, did the highland leaders adopt on 23 June 1911?",
+      "answers": ["The Memorandum of Greçë", "The Declaration of Vlora", "The Kanun of the Highlands", "The Statute of Junik"],
+      "explanation": "The Memorandum of Greçë demanded recognition of the Albanian nationality, autonomy across the four vilayets and Albanian in schools and administration.",
+      "evidence": "adopted the Memorandum of Greçë, commonly known as the Red Book"
+    },
+    {
+      "fact": "dede:fishta-lahuta",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Which Franciscan poet immortalized Dedë Gjo Luli and his fighters in the epic Lahuta e Malësisë?",
+      "answers": ["Gjergj Fishta", "Ndre Mjeda", "Naim Frashëri", "Preng Doçi"],
+      "explanation": "When Gjergj Fishta visited the highlands, the stories of Dedë and his warriors became part of the national memory, later immortalized in Lahuta e Malësisë.",
+      "evidence": "When the Franciscan poet Gjergj Fishta visited the highlands"
+    },
+    {
+      "fact": "dede:league-of-prizren-delegate",
+      "period": "renaissance",
+      "category": "politics",
+      "difficulty": "medium",
+      "q": "At which earlier assembly had Dedë Gjo Luli represented Hoti and Traboin, in 1878?",
+      "answers": ["The League of Prizren", "The League of Lezhë", "The Congress of Manastir", "The Congress of Lushnjë"],
+      "explanation": "By 1878 Dedë had emerged as a representative of Hoti and Traboin at the League of Prizren. In 1879 he petitioned the Great Powers against handing Hoti and Gruda to Montenegro.",
+      "evidence": "By 1878, Dedë Gjo Luli had emerged as a representative of Hoti and Traboin at the League of Prizren"
+    },
+    {
+      "fact": "dede:gurakuqi-memorandum",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Who played a central role in preparing and presenting the Memorandum of Greçë in 1911?",
+      "answers": ["Luigj Gurakuqi", "Ismail Qemali", "Isa Boletini", "Preng Doçi"],
+      "explanation": "Luigj Gurakuqi played a central role in preparing and presenting the Memorandum of Greçë, while Ismail Qemali supported the wider national program.",
+      "evidence": "Luigj Gurakuqi played a central role in preparing and presenting the document"
+    },
+    {
+      "fact": "dede:cousin-raised-flag",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "Which relative of Dedë Gjo Luli is named among the men who raised the flag at Bratila?",
+      "answers": ["His cousin Nikë Gjelosh Luli", "His son Gjergji", "His son Kolë", "His uncle Gjelosh Luli"],
+      "explanation": "Historical accounts name Dedë's cousin Nikë Gjelosh Luli as one of the men who raised the flag, with Gjo Ujk Miceli and Pjetër Zefi. Dedë led the operation.",
+      "evidence": "Historical accounts identify Dedë's cousin, Nikë Gjelosh Luli, as one of the men who raised it"
+    },
+    {
+      "fact": "dede:killed-sheshez-orosh",
+      "period": "wwi",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "Where was Dedë Gjo Luli killed in September 1915?",
+      "answers": ["At Sheshëz, near Orosh in Mirditë", "On the plain of Shtoj, near Shkodër", "At the Ribnica bridge in Podgorica", "In his tower at Traboin"],
+      "explanation": "On 24 September 1915, travelling to meet leaders in Mirditë, Dedë was killed at Sheshëz near Orosh after falling into the hands of Serbo-Montenegrin forces and local collaborators.",
+      "evidence": "On 24 September 1915, he was killed at Sheshëz, near Orosh in Mirditë"
+    },
+    {
+      "fact": "dede:flag-preserved-franciscans",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "Who preserved the flag of the Deçiq uprising for years before it went to Shkodër's city museum?",
+      "answers": ["The Franciscans of Shkodër", "The Marubi photographic studio", "Dedë's family in Traboin", "The Albanian consulate in Rome"],
+      "explanation": "The flag associated with the uprising at Deçiq was preserved for years by the Franciscans of Shkodër and later placed in the city museum.",
+      "evidence": "The flag associated with the uprising at Deçiq was preserved for years by the Franciscans of Shkodër"
+    },
+    {
+      "fact": "dede:tower-burned-six-times",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "According to local accounts, how many times was the Luli family's tower in Traboin burned?",
+      "answers": ["Six", "Twice", "Ten", "Twenty"],
+      "explanation": "The family's tower in Traboin, built and rebuilt after repeated destruction, became a symbol of resistance. Local accounts say it was burned six times.",
+      "evidence": "Local accounts state that it was burned six times"
+    },
+    {
+      "fact": "dede:aladro-kastrioti-flag",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which figure is linked in historical accounts to providing the flag raised at Bratila?",
+      "answers": ["Aladro Kastrioti", "Ismail Qemali", "Luigj Gurakuqi", "Preng Doçi"],
+      "explanation": "The flag's arrival in the highlands is associated with the patriot Palok Traboini and with Aladro Kastrioti, who is linked to its provision, though versions differ over the route.",
+      "evidence": "Aladro Kastrioti, who is linked in historical accounts to its provision"
+    },
+    {
+      "fact": "dede:seventy-fell-bratila",
+      "category": "military",
+      "difficulty": "master",
+      "q": "About how many Albanians fell defending the flag at Bratila in 1911?",
+      "answers": ["70", "7", "700", "2,000"],
+      "explanation": "Casualty estimates vary, but 70 Albanians are recorded as falling in defense of the flag at Bratila. The uprising lasted until August 1911 and forced the Ottomans to negotiate.",
+      "evidence": "70 Albanians fell defending the flag at Bratila",
+      "source": "battle:battle-of-deçiq"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "topic": "albanians-of-belgrade",
+  "period": "ottoman",
+  "source": "story:the-albanians-of-belgrade-a-forgotten-chapter",
+  "questions": [
+    {
+      "fact": "belgrade:victor-mestrovic",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Which sculptor made the Victor, the 14-meter monument above Belgrade's Kalemegdan fortress?",
+      "answers": ["Ivan Meštrović", "Auguste Rodin", "Antun Augustinčić", "Odhise Paskali"],
+      "explanation": "Ivan Meštrović's Victor was raised after the First World War. Nothing in the figure, a strong man with a falcon, ties it clearly to Serbian history, and Serbian authors point to the early 19th century.",
+      "evidence": "High above the Kalemegdan fortress stands Ivan Meštrović's Victor"
+    },
+    {
+      "fact": "belgrade:jani-kondo-gate-1806",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Which Janissary of Albanian origin opened one of Belgrade's gates to the Serb forces in 1806?",
+      "answers": ["Jani Kondo", "Karađorđe", "Miloš Obrenović", "Hasan Çapari"],
+      "explanation": "Jani Kondo, known in Serbian sources as Konda Bimbaša, helped capture Belgrade in 1806 by opening a city gate. The Serbs made him a hero, and Albanian songs praise him too.",
+      "evidence": "In the uprising he played a role in the capture of Belgrade in 1806, opening one of the city's gates to the Serb forces"
+    },
+    {
+      "fact": "belgrade:first-serbian-uprising-1804",
+      "category": "date",
+      "difficulty": "medium",
+      "q": "In which year did the First Serbian Uprising begin?",
+      "answers": ["1804", "1389", "1830", "1878"],
+      "explanation": "The 19th century opened with the First Serbian Uprising of 1804, led by Karađorđe. Belgrade was then a border fortress with a largely Muslim population that included many Albanians.",
+      "evidence": "the First Serbian Uprising of 1804"
+    },
+    {
+      "fact": "belgrade:garasanin-nacertanije",
+      "category": "politics",
+      "difficulty": "hard",
+      "q": "Who wrote the Načertanije of 1844, a plan of expansion over lands that include today's Kosovo and northern Albania?",
+      "answers": ["Ilija Garašanin", "Vuk Karadžić", "Nikola Pašić", "Karađorđe"],
+      "explanation": "In 1844 Ilija Garašanin produced the Načertanije, a platform of territorial expansion. Mass expulsions of Muslims, Albanians among them, followed around the wars of the 1870s.",
+      "evidence": "In 1844 Ilija Garašanin produced the Načertanije"
+    },
+    {
+      "fact": "belgrade:zografi-brothers",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which Orthodox Albanian brothers painted Belgrade's church walls with inscriptions in Albanian, Greek and later Serbian?",
+      "answers": ["The Zografi brothers", "The Frashëri brothers", "The Kristoforidhi brothers", "The Topulli brothers"],
+      "explanation": "Orthodox Albanians in Belgrade worked in trade and the arts, like the Zografi brothers, who painted church walls with inscriptions in Albanian, Greek and later Serbian.",
+      "evidence": "like the Zografi brothers, who painted church walls with inscriptions in Albanian, Greek, and later Serbian"
+    },
+    {
+      "fact": "belgrade:vuk-karadzic-folklore",
+      "category": "person",
+      "difficulty": "hard",
+      "q": "According to the story, which collector presented part of Albanian folklore as Serbian?",
+      "answers": ["Vuk Karadžić", "Ilija Garašanin", "Ivo Andrić", "Jovan Cvijić"],
+      "explanation": "Albanian songs praised Jani Kondo as a man of great reputation, while Vuk Karadžić presented part of Albanian folklore as Serbian.",
+      "evidence": "Vuk Karadžić presented part of Albanian folklore as Serbian"
+    },
+    {
+      "fact": "belgrade:garrisons-left-1867",
+      "category": "date",
+      "difficulty": "master",
+      "q": "In which year did the last Ottoman garrisons leave Belgrade?",
+      "answers": ["1867", "1804", "1830", "1878"],
+      "explanation": "The Ottomans withdrew in stages: Serbian autonomy was recognized in 1830 and the garrisons left in 1867. The Muslim share of Belgrade shrank as a politics built on Orthodoxy grew.",
+      "evidence": "the garrisons leaving in 1867"
+    },
+    {
+      "fact": "belgrade:stojancevic-arbanas",
+      "category": "person",
+      "difficulty": "master",
+      "q": "Which scholar identifies Jani Kondo as an Arbanas, an Albanian?",
+      "answers": ["Vladimir Stojančević", "Aleksandar Pavlović", "Vuk Karadžić", "Ilija Garašanin"],
+      "explanation": "Vladimir Stojančević identifies Kondo as an Arbanas, and Aleksandar Pavlović discusses him in his 2019 book on the Albanian in Serbian culture.",
+      "evidence": "The scholar Vladimir Stojančević identifies Kondo as an Arbanas, an Albanian"
+    }
+  ]
+}

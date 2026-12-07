@@ -1,0 +1,70 @@
+{
+  "topic": "leke-dukagjini",
+  "period": "medieval",
+  "source": "person:leke-iii-dukagjini",
+  "questions": [
+    {
+      "fact": "leke:kanun-name",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "Which code of customary law of the northern Albanian highlands bears the name of Lekë Dukagjini?",
+      "answers": ["The Kanun", "The Statutes of Shkodër", "The Code of Justinian", "The Ottoman sharia"],
+      "explanation": "The customary law of the highlands is known as the Kanun of Lekë Dukagjini. The text evolved over centuries and was only later named after him.",
+      "evidence": "His name is attached to the Kanun, a code of customary law"
+    },
+    {
+      "fact": "leke:announced-skanderbeg-death",
+      "category": "event",
+      "difficulty": "medium",
+      "q": "According to Barleti, what was Lekë Dukagjini the first to do in 1468?",
+      "answers": ["Announce Skanderbeg's death to the Albanian people", "Sign a peace treaty with Venice", "Lead the defense of Shkodër", "Crown Skanderbeg's son as prince"],
+      "explanation": "Barleti records that Lekë Dukagjini was the first to announce Skanderbeg's death to the Albanian people. He then became a principal leader of the resistance.",
+      "evidence": "According to Barleti, he was first to announce Skanderbeg's death to the Albanian people"
+    },
+    {
+      "fact": "leke:father-pal",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Lekë Dukagjini began ruling the Principality of Dukagjini after the death of his father. Who was he?",
+      "answers": ["Pal Dukagjini", "Gjon Kastrioti", "Gjergj Arianiti", "Lekë Zaharia"],
+      "explanation": "Lekë began ruling the Principality of Dukagjini in 1446, after the death of his father Pal. He belonged to the younger branch of the family.",
+      "evidence": "after the death of his father Pal"
+    },
+    {
+      "fact": "leke:dagnum-1456",
+      "category": "military",
+      "difficulty": "hard",
+      "q": "Which Venetian fortress did Lekë Dukagjini capture in 1456?",
+      "answers": ["Dagnum", "Sati", "Drisht", "Rozafa"],
+      "explanation": "Lekë seized the Venetian fortress of Dagnum in 1456, though Venice retook it in June 1457. A peace treaty followed in 1459.",
+      "evidence": "He seized the Venetian fortress of Dagnum"
+    },
+    {
+      "fact": "leke:rule-began-1446",
+      "category": "date",
+      "difficulty": "hard",
+      "q": "In which year did Lekë Dukagjini begin ruling the Principality of Dukagjini?",
+      "answers": ["1446", "1405", "1468", "1481"],
+      "explanation": "Lekë ruled the Principality of Dukagjini from 1446 until 1479, a contemporary, sometimes rival and later ally of Skanderbeg.",
+      "evidence": "Ruled 1446 until 1479"
+    },
+    {
+      "fact": "leke:venice-treaty-shkoder",
+      "category": "place",
+      "difficulty": "master",
+      "q": "Where was the treaty of 19 February 1459 that ended Lekë Dukagjini's hostilities with Venice signed?",
+      "answers": ["Shkodër", "Venice", "Lezhë", "Krujë"],
+      "explanation": "A treaty signed in Shkodër on 19 February 1459 ended Lekë Dukagjini's war with Venice, which had begun with his capture of Dagnum.",
+      "evidence": "A treaty signed in Shkodër on 19 February ended hostilities with Venice"
+    },
+    {
+      "fact": "leke:return-1481-mehmed-death",
+      "category": "event",
+      "difficulty": "master",
+      "q": "Whose death in 1481 led Lekë Dukagjini and his brother to return from Italy and try to start an uprising?",
+      "answers": ["Sultan Mehmed II", "Sultan Murad II", "Pope Sixtus IV", "Skanderbeg's son Gjon"],
+      "explanation": "Lekë and his brother returned from Italy after Mehmed II died in 1481, but their uprising failed. No later records of Lekë are known.",
+      "evidence": "He and his brother returned from Italy after Mehmed II's death, but their attempt to spark an uprising failed"
+    }
+  ]
+}

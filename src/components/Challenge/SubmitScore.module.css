@@ -1,0 +1,127 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 560px;
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(200, 164, 94, 0.08) 0%, transparent 70%),
+    rgba(13, 10, 10, 0.8);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-text);
+  transition: border-color 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-dim);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.input[aria-invalid] {
+  border-color: var(--wrong);
+}
+
+.submit {
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d9b876 0%, var(--gold) 60%, #a8853f 100%);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1a1206;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.submit:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-dim);
+}
+
+.error {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f19a9d;
+}
+
+.done {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.done strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--gold-bright);
+}
+
+.places {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-line);
+  text-underline-offset: 4px;
+}

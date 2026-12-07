@@ -1,0 +1,79 @@
+{
+  "topic": "lura-1921",
+  "period": "interwar",
+  "source": "story:the-last-battle-lura-october-1921",
+  "questions": [
+    {
+      "fact": "lura:serbian-army",
+      "category": "military",
+      "difficulty": "easy",
+      "q": "Whose army did the fighters of Dibra and Lura hold back at Lura in October 1921?",
+      "answers": ["The Serbian army", "The Greek army", "The Italian army", "The Ottoman army"],
+      "explanation": "In autumn 1921, 12 regiments of the Serbian army advanced into Albania. Dibran and Lurian fighters drove them back across the Drin, and the Serbian army withdrew fully on 8 December.",
+      "evidence": "12 regiments of the Serbian army advanced into Albanian territory"
+    },
+    {
+      "fact": "lura:elez-isufi",
+      "category": "person",
+      "difficulty": "medium",
+      "q": "Who was commander-in-chief of the Dibran forces against the Serbian army at Lura in 1921?",
+      "answers": ["Elez Isufi", "Bajram Curri", "Hasan Prishtina", "Hakik Mena"],
+      "explanation": "At an assembly in August 1920 the Dibrans elected a war staff and named Elez Isufi commander-in-chief. He led the fighters at Lura from the front.",
+      "evidence": "Elez Isufi was named commander-in-chief"
+    },
+    {
+      "fact": "lura:seven-to-seventy",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Under Lura's old rule of \"seven to seventy\", who could be mobilized to fight?",
+      "answers": ["Every male of a family aged seven to seventy", "Seven men from every seventy households", "Seventy men from each of seven villages", "Men who owned at least seven rifles"],
+      "explanation": "Under the rule of 'seven to seventy', males of every family from age seven to seventy could be mobilized. The elders also ended blood feuds to face the enemy together.",
+      "evidence": "males of every family from age seven to seventy could be mobilized"
+    },
+    {
+      "fact": "lura:serbian-force-5400",
+      "category": "military",
+      "difficulty": "medium",
+      "q": "According to accounts, roughly how many Serbian troops pushed toward Lura in October 1921?",
+      "answers": ["About 5,400", "About 1,200", "About 540", "About 54,000"],
+      "explanation": "Accounts put the Serbian force at about 5,400 troops with more than 30 artillery pieces carried by mules. One source gives about 1,200 Albanian fighters.",
+      "evidence": "Accounts put the Serbian force at about 5,400 troops"
+    },
+    {
+      "fact": "lura:qafa-e-gelqeres",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "Which pass were the Serbian troops at Lura not to be allowed to cross?",
+      "answers": ["Qafa e Gëlqeres", "Qafa e Koçiut", "Qafa e Kishës", "Qafa e Thanës"],
+      "explanation": "The order was firm: the Serbian troops must not cross Qafa e Gëlqeres. The fighting lasted hours and at times became hand to hand.",
+      "evidence": "the Serbian troops must not cross Qafa e Gëlqeres"
+    },
+    {
+      "fact": "lura:honor-of-the-nation",
+      "category": "consequence",
+      "difficulty": "hard",
+      "q": "What did Albania's president decree Lura on the 100th anniversary of the battle?",
+      "answers": ["An \"Honor of the Nation\"", "A national park", "A UNESCO candidate site", "A city of heroes"],
+      "explanation": "On the battle's 100th anniversary, the then president decreed Lura an 'Honor of the Nation'. Yet the battle is still not mentioned in school textbooks.",
+      "evidence": "the then president decreed Lura a \"Honor of the Nation.\""
+    },
+    {
+      "fact": "lura:arras-assembly",
+      "category": "place",
+      "difficulty": "master",
+      "q": "Where did the Dibrans hold the assembly of 13 August 1920 that named Elez Isufi commander-in-chief?",
+      "answers": ["Arras", "Peshkopi", "Lura", "Kodëresh"],
+      "explanation": "The Dibrans convened an assembly at Arras on 13 August 1920, elected a war staff and named Elez Isufi commander-in-chief.",
+      "evidence": "the Dibrans convened an assembly at Arras on August 13, 1920"
+    },
+    {
+      "fact": "lura:conference-of-ambassadors",
+      "category": "politics",
+      "difficulty": "master",
+      "q": "In December 1921, beyond which border did the Serbian army decide to withdraw?",
+      "answers": ["The border set by the Conference of Ambassadors in London", "The line of the Treaty of San Stefano", "The border of the 1878 Congress of Berlin", "The armistice line of 1918"],
+      "explanation": "In December 1921 the Serbian army decided to withdraw beyond the border set by the Conference of Ambassadors in London, and it fully withdrew on 8 December.",
+      "evidence": "withdraw beyond the border set by the Conference of Ambassadors in London"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "topic": "albanian-language",
+  "period": "culture",
+  "source": "story:the-unbroken-voice-how-albanian-survived-the-millennia",
+  "questions": [
+    {
+      "fact": "language:manastir-alphabet-1908",
+      "period": "renaissance",
+      "category": "culture",
+      "difficulty": "easy",
+      "q": "At which congress was the unified Albanian alphabet adopted in 1908?",
+      "answers": ["The Congress of Manastir", "The League of Prizren", "The Congress of Lushnjë", "The Assembly of Vlora"],
+      "explanation": "The unified alphabet adopted at the Congress of Manastir in 1908 was more than a linguistic decision: it was a declaration of identity that united Albanians across regions and religions.",
+      "evidence": "The unified alphabet adopted at the Congress of Manastir in 1908"
+    },
+    {
+      "fact": "language:ottoman-suppression",
+      "period": "ottoman",
+      "category": "politics",
+      "difficulty": "easy",
+      "q": "Under Ottoman rule, what happened to the use of Albanian in schools and official settings?",
+      "answers": ["It was discouraged or forbidden", "It became an official language of the empire", "It was required in every school", "It replaced Turkish in the army"],
+      "explanation": "Albanian became a symbol of resistance under Ottoman rule, when its use in schools and official settings was discouraged or forbidden. Families spoke it at home and patriots risked their lives to teach it.",
+      "evidence": "when the use of Albanian in schools and official settings was discouraged or forbidden"
+    },
+    {
+      "fact": "language:homeric-geg-tosk",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Which Albanian dialects does Elena Kocaqi find woven through the Homeric language?",
+      "answers": ["Both Geg and Tosk", "Only Geg", "Only Tosk", "Only Arbëresh"],
+      "explanation": "Kocaqi studied the Homeric lexicon of 8,844 words and found words from both Geg and Tosk, the dialects Albanians still speak today, suggesting an unbroken continuity.",
+      "evidence": "words from both Geg and Tosk dialects"
+    },
+    {
+      "fact": "language:pogradec-settlement",
+      "period": "ancient",
+      "category": "place",
+      "difficulty": "medium",
+      "q": "Near which Albanian town was a submerged prehistoric settlement uncovered in 2023?",
+      "answers": ["Pogradec", "Butrint", "Shkodër", "Durrës"],
+      "explanation": "Albanian and Swiss archaeologists uncovered a submerged prehistoric settlement near Pogradec in 2023. Its sediments are about 2,000 years older than comparable finds in Switzerland.",
+      "evidence": "a submerged prehistoric settlement was uncovered near Pogradec in Albania in 2023"
+    },
+    {
+      "fact": "language:speakers-7-million",
+      "category": "culture",
+      "difficulty": "medium",
+      "q": "Roughly how many people speak Albanian worldwide today?",
+      "answers": ["Over 7 million", "About 2 million", "About 15 million", "Over 30 million"],
+      "explanation": "Spoken by over 7 million people worldwide, Albanian survived invasions, suppression and forced displacement, and remains a living testament to continuity.",
+      "evidence": "spoken by over 7 million people worldwide"
+    },
+    {
+      "fact": "language:max-planck-gray-heggarty",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "At which institute did Russell Gray and Paul Heggarty lead the study that challenged the main theories of Indo-European origins?",
+      "answers": ["The Max Planck Institute", "The University of Bern", "The Smithsonian Institution", "The University of Oxford"],
+      "explanation": "In 2015 Russell Gray and Paul Heggarty of the Max Planck Institute brought together over 80 experts. Their findings were published in Science in July 2023.",
+      "evidence": "Russell Gray and Paul Heggarty from the Max Planck Institute"
+    },
+    {
+      "fact": "language:e-v13-kosovo",
+      "category": "culture",
+      "difficulty": "hard",
+      "q": "Which genetic subgroup, widespread in Europe, is most concentrated among the Albanians of Kosovo?",
+      "answers": ["E-V13", "R1b", "I2a", "J2"],
+      "explanation": "The E-V13 subgroup carries the ancient genetic heritage of the Albanians. Albanians from Kosovo show the highest concentration, about 45%, followed by mainland Albanians at 36%.",
+      "evidence": "The E-V13 genetic subgroup"
+    },
+    {
+      "fact": "language:bern-hafner",
+      "period": "ancient",
+      "category": "place",
+      "difficulty": "hard",
+      "q": "Archaeologists from which Swiss university, led by Professor Albert Hafner, worked on the settlement near Pogradec?",
+      "answers": ["The University of Bern", "The University of Zurich", "The University of Geneva", "The University of Basel"],
+      "explanation": "The excavation was a collaboration between Albanian archaeologists and Swiss archaeologists from the University of Bern, led by Professor Albert Hafner.",
+      "evidence": "Swiss archaeologists from the University of Bern, led by Professor Albert Hafner"
+    },
+    {
+      "fact": "language:origin-south-caucasus",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "According to the study published in Science in July 2023, where did the Indo-European languages originate?",
+      "answers": ["With early farmers south of the Caucasus, over 8,100 years ago", "With horse-riding herders on the Eurasian steppe", "Among hunter-gatherers in Scandinavia", "In the Indus Valley, about 4,000 years ago"],
+      "explanation": "The study found that Indo-European languages began with early farmers native to lands south of the Caucasus more than 8,100 years ago. The spread across the steppe was a later, secondary migration.",
+      "evidence": "the Indo-European languages originated and expanded with early farmers native to lands south of the Caucasus more than 8,100 years ago"
+    },
+    {
+      "fact": "language:archaic-branch-armenian-greek",
+      "category": "culture",
+      "difficulty": "master",
+      "q": "According to Paul Heggarty, Albanian's archaic branch is one of the first in the Indo-European tree, ahead of which two languages?",
+      "answers": ["Armenian and ancient Greek", "Latin and Sanskrit", "Gothic and Old Irish", "Hittite and Old Persian"],
+      "explanation": "Heggarty said the Albanian language itself is not 8,000 years old, but its archaic branch is one of the first in the Indo-European tree, surpassing both Armenian and ancient Greek.",
+      "evidence": "its archaic branch is one of the first in the Indo-European language tree, surpassing both Armenian and ancient Greek"
+    }
+  ]
+}
