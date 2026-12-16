@@ -1,101 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useState } from "react";
 import { fetchLeaderboard } from "@/lib/challenge/client";
-import { BOARDS, BOARD_LABELS, type Board, type BoardEntry, type Leaderboard as BoardData } from "@/lib/challenge/quiz";
+import type { BoardEntry, Leaderboard as BoardData } from "@/lib/challenge/quiz";
 import { formatDate } from "./time";
 import styles from "./Leaderboard.module.css";
 
-const EMPTY: Record<Board, { title: string; text: string }> = {
-  weekly: {
-    title: "The week's board is waiting",
-    text: "Take a quiz and be the first name on it this week.",
-  },
-  alltime: {
-    title: "The board is waiting for its first name",
-    text: "Take a quiz and put your score on it.",
-  },
-};
-
 /**
- * The leaderboards behind tabs. Each lists every player once, with their best result there,
- * and the visitor's own place even when it is below the top. `compact` is the short version for
- * the Challenge's front page.
+ * The all-time leaderboard. It lists every player once, with their best result, and the
+ * visitor's own place even when it is below the top. `compact` is the short version for the
+ * Challenge's front page.
  */
 export default function Leaderboard({
-  initialBoard = "weekly",
   limit,
   compact = false,
   onTakeQuiz,
 }: {
-  initialBoard?: Board;
   limit: number;
   compact?: boolean;
   /** Start a quiz from an empty board; links to /challenge if not given. */
   onTakeQuiz?: () => void;
 }) {
-  const [board, setBoard] = useState<Board>(initialBoard);
-  const [boards, setBoards] = useState<Partial<Record<Board, BoardData>>>({});
-  const [failed, setFailed] = useState<Partial<Record<Board, boolean>>>({});
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [data, setData] = useState<BoardData | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (boards[board] || failed[board]) return;
+    if (data || failed) return;
     let live = true;
-    fetchLeaderboard(board, limit).then(
-      (data) => live && setBoards((loaded) => ({ ...loaded, [board]: data })),
-      () => live && setFailed((failures) => ({ ...failures, [board]: true })),
+    fetchLeaderboard("alltime", limit).then(
+      (loaded) => live && setData(loaded),
+      () => live && setFailed(true),
     );
     return () => {
       live = false;
     };
-  }, [board, limit, boards, failed]);
-
-  function onTabKey(event: KeyboardEvent<HTMLDivElement>) {
-    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    if (!step) return;
-    event.preventDefault();
-    const next = (BOARDS.indexOf(board) + step + BOARDS.length) % BOARDS.length;
-    setBoard(BOARDS[next]);
-    tabs.current[next]?.focus();
-  }
-
-  const data = boards[board];
-  const id = compact ? "board-preview" : "board";
+  }, [limit, data, failed]);
 
   return (
     <div className={styles.board} data-compact={compact || undefined}>
-      <div className={styles.tabs} role="tablist" aria-label="Leaderboards" onKeyDown={onTabKey}>
-        {BOARDS.map((name, index) => (
-          <button
-            key={name}
-            ref={(element) => {
-              tabs.current[index] = element;
-            }}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${name}`}
-            aria-selected={board === name}
-            aria-controls={`${id}-panel`}
-            tabIndex={board === name ? 0 : -1}
-            className={styles.tab}
-            onClick={() => setBoard(name)}
-          >
-            {BOARD_LABELS[name]}
-          </button>
-        ))}
-      </div>
-
-      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${board}`} className={styles.panel}>
-        {failed[board] ? (
+      <div className={styles.panel}>
+        {failed ? (
           <div className={styles.message}>
             <p>We couldn&rsquo;t load the leaderboard.</p>
-            <button
-              type="button"
-              className={styles.retry}
-              onClick={() => setFailed((failures) => ({ ...failures, [board]: false }))}
-            >
+            <button type="button" className={styles.retry} onClick={() => setFailed(false)}>
               Try again
             </button>
           </div>
@@ -107,8 +55,8 @@ export default function Leaderboard({
           </ol>
         ) : data.entries.length === 0 ? (
           <div className={styles.empty}>
-            <p className={styles.emptyTitle}>{EMPTY[board].title}</p>
-            <p>{EMPTY[board].text}</p>
+            <p className={styles.emptyTitle}>The board is waiting for its first name</p>
+            <p>Take a quiz and put your score on it.</p>
             <EmptyAction onTakeQuiz={onTakeQuiz} />
           </div>
         ) : (
@@ -140,7 +88,7 @@ function BoardTable({ data, compact }: { data: BoardData; compact: boolean }) {
     <>
       <table className={styles.table}>
         <caption className="visually-hidden">
-          {BOARD_LABELS[data.board]}: {data.players} {data.players === 1 ? "player" : "players"}
+          All time: {data.players} {data.players === 1 ? "player" : "players"}
         </caption>
         <thead>
           <tr>
@@ -178,8 +126,7 @@ function BoardTable({ data, compact }: { data: BoardData; compact: boolean }) {
         </tbody>
       </table>
       <p className={styles.meta}>
-        {data.players.toLocaleString("en")} {data.players === 1 ? "player" : "players"}
-        {data.board === "weekly" && " this week"} · ranked by score, then time
+        {data.players.toLocaleString("en")} {data.players === 1 ? "player" : "players"} · ranked by score, then time
       </p>
     </>
   );

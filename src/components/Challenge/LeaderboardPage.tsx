@@ -1,13 +1,12 @@
 import Link from "next/link";
 import EagleMark from "@/components/EagleMark/EagleMark";
 import { ArrowIcon } from "@/components/BattleMap/icons";
-import type { Board } from "@/lib/challenge/quiz";
 import Leaderboard from "./Leaderboard";
 import root from "./Challenge.module.css";
 import styles from "./LeaderboardPage.module.css";
 
-/** The full leaderboards at /challenge/leaderboard. */
-export default function LeaderboardPage({ initialBoard }: { initialBoard: Board }) {
+/** The full leaderboard at /challenge/leaderboard. */
+export default function LeaderboardPage() {
   return (
     <div className={root.root}>
       <section className={styles.hero}>
@@ -18,7 +17,7 @@ export default function LeaderboardPage({ initialBoard }: { initialBoard: Board 
           </span>
           <h1 className={styles.title}>Leaderboard</h1>
           <p className={styles.lead}>
-            Who knows Albanian history best, this week and all time.
+            Who knows Albanian history best, of all time.
           </p>
           <div className={styles.links}>
             <Link href="/challenge" className={styles.primary}>
@@ -29,12 +28,11 @@ export default function LeaderboardPage({ initialBoard }: { initialBoard: Board 
         </div>
       </section>
 
-      <section className={`container ${styles.board}`} aria-label="Leaderboards">
+      <section className={`container ${styles.board}`} aria-label="Leaderboard">
         <div className={styles.boardInner}>
-          <Leaderboard initialBoard={initialBoard} limit={50} />
+          <Leaderboard limit={50} />
           <ul className={styles.notes}>
             <li>Each player appears once, with their best result. Equal scores go to the faster time.</li>
-            <li>Weeks follow Albanian time. A new week begins on Monday.</li>
           </ul>
         </div>
       </section>
