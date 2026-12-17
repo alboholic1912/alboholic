@@ -249,6 +249,107 @@
   }
 }
 
+/* ---------- Several battles at one spot ---------- */
+
+.group {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+@media (hover: hover) {
+  .group:hover {
+    z-index: 3;
+  }
+}
+
+.groupOpen {
+  z-index: 4;
+}
+
+/* The same red pin, large enough to carry the count. */
+.dotCount {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+/* The list names every battle, so the place tag steps aside, hover included. */
+.groupOpen .pin .pinLabel {
+  opacity: 0;
+}
+
+.groupOpen .dot {
+  transform: scale(1.25);
+}
+
+.menu {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 20px);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  max-width: min(280px, 70vw);
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--color-accent-bright);
+  background: rgba(20, 12, 12, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transform: translateY(-50%);
+}
+
+.groupOpen .menu {
+  display: flex;
+  animation: appear 0.15s ease;
+}
+
+.menuItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  outline: none;
+  background: rgba(239, 64, 69, 0.22);
+}
+
+.menuItem[aria-current="true"] {
+  background: rgba(239, 64, 69, 0.35);
+}
+
+.menuYear {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
 /* ---------- Map credit ---------- */
 
 /* The credit keeps clear of whatever is open over the map; the Battles page sets these. */

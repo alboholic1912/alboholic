@@ -5,7 +5,7 @@ import type { LngLatBoundsLike, Map as MapLibreMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { loadMapLibre, type MapLibre } from "@/lib/maplibre";
 import type { Battle } from "@/lib/content/public";
-import { isDesktop, PANEL_SPACE, PEEK_FRACTION, placeOf, DESKTOP_QUERY } from "./layout";
+import { isDesktop, PANEL_SPACE, PEEK_FRACTION, placeOf, DESKTOP_QUERY, yearLabel } from "./layout";
 import { HOME_BOUNDS, MAP_LABELS, MAP_STYLE, MAX_BOUNDS } from "./mapStyle";
 import styles from "./MapCanvas.module.css";
 
@@ -66,6 +66,115 @@ function boundsOf(battles: Battle[], anchorHome: boolean): LngLatBoundsLike {
   ];
 }
 
+/** Battles that share the exact same spot, earliest first. They get one pin between them. */
+function groupBySpot(battles: Battle[]): Battle[][] {
+  const spots = new Map<string, Battle[]>();
+  for (const battle of battles) {
+    const key = `${battle.lng},${battle.lat}`;
+    const group = spots.get(key);
+    if (group) group.push(battle);
+    else spots.set(key, [battle]);
+  }
+  return [...spots.values()].map((group) => group.toSorted((a, b) => a.year - b.year));
+}
+
+/** Calls `callback` on a click or key press, but not for a pan that happened to start on the element. */
+function onTap(element: HTMLElement, callback: () => void) {
+  let pressedAt: [number, number] | null = null;
+  element.addEventListener("pointerdown", (event) => {
+    pressedAt = [event.clientX, event.clientY];
+  });
+  element.addEventListener("click", (event) => {
+    // Otherwise the map would also see a click on empty ground and close the card again.
+    event.stopPropagation();
+    const travelled = pressedAt ? Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) : 0;
+    // `detail` is 0 for a keyboard press, which has no position to compare.
+    if (event.detail === 0 || travelled <= TAP_SLOP) callback();
+  });
+}
+
+/** One pin for several battles at the same spot: it shows how many, and opens a list to choose from. */
+function createGroupPin(
+  battles: Battle[],
+  choose: (slug: string) => void,
+  reveal: (menu: HTMLElement) => void
+): HTMLDivElement {
+  const place = placeOf(battles[0].location);
+  const group = document.createElement("div");
+  group.className = styles.group;
+
+  const pin = document.createElement("button");
+  pin.type = "button";
+  pin.className = styles.pin;
+  pin.setAttribute("aria-label", `${battles.length} battles here`);
+  pin.setAttribute("aria-expanded", "false");
+
+  const dot = document.createElement("span");
+  dot.className = `${styles.dot} ${styles.dotCount}`;
+  dot.textContent = String(battles.length);
+
+  const label = document.createElement("span");
+  label.className = styles.pinLabel;
+  label.textContent = place || `${battles.length} battles`;
+
+  pin.append(dot, label);
+
+  const menu = document.createElement("div");
+  menu.className = styles.menu;
+
+  const setOpen = (open: boolean) => {
+    group.classList.toggle(styles.groupOpen, open);
+    pin.setAttribute("aria-expanded", String(open));
+  };
+
+  for (const battle of battles) {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = styles.menuItem;
+    item.dataset.slug = battle.slug;
+
+    const name = document.createElement("span");
+    name.textContent = battle.name;
+    item.append(name);
+
+    const year = yearLabel(battle.year);
+    if (year) {
+      const when = document.createElement("span");
+      when.className = styles.menuYear;
+      when.textContent = year;
+      item.append(when);
+    }
+
+    onTap(item, () => {
+      setOpen(false);
+      choose(battle.slug);
+    });
+    menu.append(item);
+  }
+
+  onTap(pin, () => {
+    const open = !group.classList.contains(styles.groupOpen);
+    setOpen(open);
+    if (open) reveal(menu);
+  });
+  group.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !group.classList.contains(styles.groupOpen)) return;
+    event.stopPropagation();
+    setOpen(false);
+    pin.focus();
+  });
+
+  group.append(pin, menu);
+  return group;
+}
+
+/** Closes a group pin's list, if it has one open. */
+function closeGroup(element: HTMLElement) {
+  if (!element.classList.contains(styles.groupOpen)) return;
+  element.classList.remove(styles.groupOpen);
+  element.querySelector("button")?.setAttribute("aria-expanded", "false");
+}
+
 function createPin(battle: Battle): HTMLButtonElement {
   const pin = document.createElement("button");
   pin.type = "button";
@@ -95,7 +204,8 @@ export default function MapCanvas({
   onReady,
 }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const pins = useRef(new Map<string, { marker: Marker; element: HTMLButtonElement }>());
+  /** One pin per spot, keyed by the slugs of the battles it stands for. */
+  const pins = useRef(new Map<string, { marker: Marker; element: HTMLElement; slugs: string[] }>());
   const framedOnce = useRef(false);
   const [engine, setEngine] = useState<{ lib: MapLibre; map: MapLibreMap } | null>(null);
   /** Bumped to throw the map away and build a fresh one. */
@@ -104,6 +214,22 @@ export default function MapCanvas({
 
   const select = useEffectEvent(onSelect);
   const ready = useEffectEvent(onReady);
+
+  /** Moves the map just enough that a group pin's open list is not cut off at an edge. */
+  const revealMenu = useEffectEvent((menu: HTMLElement) => {
+    const map = engine?.map;
+    if (!map) return;
+    const box = menu.getBoundingClientRect();
+    const frame = map.getContainer().getBoundingClientRect();
+    const area = visibleArea(map, covered);
+    const top = frame.top + area.top - box.top;
+    const bottom = box.bottom - (frame.bottom - area.bottom);
+    const left = frame.left + area.left - box.left;
+    const right = box.right - (frame.right - area.right);
+    const dx = left > 0 ? -left : right > 0 ? right : 0;
+    const dy = top > 0 ? -top : bottom > 0 ? bottom : 0;
+    if (dx || dy) map.panBy([dx, dy], { duration: 300 });
+  });
 
   useImperativeHandle(
     ref,
@@ -184,7 +310,10 @@ export default function MapCanvas({
         map.on("zoom", syncZoom);
         syncZoom();
 
-        map.on("click", () => select(null));
+        map.on("click", () => {
+          for (const { element } of registry.values()) closeGroup(element);
+          select(null);
+        });
 
         // A tile that fails is just a gap; log it so a broken map can be explained.
         map.on("error", (event) => console.warn("[map]", event.error?.message ?? event));
@@ -254,37 +383,35 @@ export default function MapCanvas({
     };
   }, [attempt]);
 
-  // Keep one pin per visible battle.
+  // Keep one pin per spot with a visible battle. Battles at the same spot share a numbered pin.
   useEffect(() => {
     if (!engine) return;
     const { lib, map } = engine;
     const registry = pins.current;
-    const wanted = new Set(battles.map((battle) => battle.slug));
+    const groups = groupBySpot(battles);
+    const wanted = new Set(groups.map((group) => group.map((battle) => battle.slug).join("|")));
 
-    for (const [slug, pin] of registry) {
-      if (wanted.has(slug)) continue;
+    for (const [key, pin] of registry) {
+      if (wanted.has(key)) continue;
       pin.marker.remove();
-      registry.delete(slug);
+      registry.delete(key);
     }
 
-    for (const battle of battles) {
-      if (registry.has(battle.slug)) continue;
+    for (const group of groups) {
+      const slugs = group.map((battle) => battle.slug);
+      const key = slugs.join("|");
+      if (registry.has(key)) continue;
 
-      const element = createPin(battle);
-      let pressedAt: [number, number] | null = null;
-      element.addEventListener("pointerdown", (event) => {
-        pressedAt = [event.clientX, event.clientY];
-      });
-      element.addEventListener("click", (event) => {
-        // Otherwise the map would also see a click on empty ground and close the card again.
-        event.stopPropagation();
-        const travelled = pressedAt ? Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) : 0;
-        // `detail` is 0 for a keyboard press, which has no position to compare.
-        if (event.detail === 0 || travelled <= TAP_SLOP) select(battle.slug);
-      });
+      let element: HTMLElement;
+      if (group.length === 1) {
+        element = createPin(group[0]);
+        onTap(element, () => select(group[0].slug));
+      } else {
+        element = createGroupPin(group, (slug) => select(slug), (menu) => revealMenu(menu));
+      }
 
-      const marker = new lib.Marker({ element }).setLngLat([battle.lng, battle.lat]).addTo(map);
-      registry.set(battle.slug, { marker, element });
+      const marker = new lib.Marker({ element }).setLngLat([group[0].lng, group[0].lat]).addTo(map);
+      registry.set(key, { marker, element, slugs });
     }
   }, [engine, battles]);
 
@@ -293,10 +420,17 @@ export default function MapCanvas({
     if (!engine) return;
     const { map } = engine;
 
-    for (const [slug, { element }] of pins.current) {
-      const active = slug === selected?.slug;
+    for (const { element, slugs } of pins.current.values()) {
+      const active = selected ? slugs.includes(selected.slug) : false;
       element.classList.toggle(styles.pinSelected, active);
-      element.setAttribute("aria-pressed", String(active));
+      if (slugs.length === 1) {
+        element.setAttribute("aria-pressed", String(active));
+        continue;
+      }
+      closeGroup(element);
+      for (const item of element.querySelectorAll<HTMLElement>("[data-slug]")) {
+        item.setAttribute("aria-current", String(item.dataset.slug === selected?.slug));
+      }
     }
     if (!selected) return;
 
